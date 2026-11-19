@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F6B2F" />
+    <meta
+      name="description"
+      content="Jelajahi katalog kitab digital dari koleksi Maktabah Kitab."
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/maktabah-assets/button-effects.css" />
+    <link rel="preload" as="image" href="/icons/icon-512.png" fetchpriority="high" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <style>
+      .maktabah-splash{position:fixed;z-index:2147483000;inset:0;display:grid;place-items:center;overflow:hidden;padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));color:#fff1b8;background:radial-gradient(circle at 50% 43%,#14803a 0%,#0f6b2f 48%,#0a4a22 100%);opacity:1;transform:scale(1);transition:opacity 450ms ease,transform 450ms cubic-bezier(.22,1,.36,1);isolation:isolate}
+      .maktabah-splash[hidden]{display:none}.maktabah-splash.is-leaving{opacity:0;transform:scale(1.04);pointer-events:none}
+      .maktabah-splash__ornament{position:absolute;z-index:-1;inset:0;width:100%;height:100%;opacity:.07}
+      .maktabah-splash__content{display:flex;flex-direction:column;align-items:center;width:min(100%,360px);text-align:center}
+      .maktabah-splash__emblem{position:relative;display:grid;width:min(46vw,220px);aspect-ratio:1;place-items:center;animation:maktabah-breathe 3s ease-in-out infinite;will-change:transform}
+      .maktabah-splash__icon{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.86);animation:maktabah-arrive 500ms cubic-bezier(.22,1,.36,1) 40ms forwards}
+      .maktabah-splash__glow{position:absolute;z-index:0;left:20%;top:34%;width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd84dbd 0%,#ffd84d00 70%);animation:maktabah-lantern 2.2s ease-in-out infinite;pointer-events:none}
+      .maktabah-splash__orbit{position:absolute;z-index:2;inset:3%;width:94%;height:94%;overflow:visible;pointer-events:none}
+      .maktabah-splash__orbit path{fill:none;stroke:#f5d56b;stroke-width:1.15;stroke-dasharray:12 58;stroke-linecap:round;opacity:.85;transform-origin:center;animation:maktabah-orbit 6s linear infinite}
+      .maktabah-splash__sparkles{position:absolute;z-index:3;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+      .maktabah-splash__sparkles path{fill:#f5d56b;transform-box:fill-box;transform-origin:center;animation:maktabah-twinkle 1.8s ease-in-out infinite}
+      .maktabah-splash__sparkles path:nth-child(2){animation-delay:320ms}.maktabah-splash__sparkles path:nth-child(3){animation-delay:680ms}.maktabah-splash__sparkles path:nth-child(4){animation-delay:1s}
+      .maktabah-splash__arabic,.maktabah-splash__name{margin:0;opacity:0;transform:translateY(8px);animation:maktabah-text-in 420ms cubic-bezier(.22,1,.36,1) forwards}
+      .maktabah-splash__arabic{margin-top:12px;color:#f5d56b;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:clamp(24px,7vw,32px);line-height:1.35;animation-delay:200ms}
+      .maktabah-splash__name{margin-top:1px;color:#fff1b8e0;font-size:14px;letter-spacing:.025em;animation-delay:320ms}
+      .maktabah-splash__progress{position:relative;width:140px;height:3px;margin-top:22px;overflow:hidden;border-radius:999px;background:#fff1b833}
+      .maktabah-splash__progress span{position:absolute;inset:0 auto 0 0;width:42%;border-radius:inherit;background:#f5d56b;transform:translateX(-110%);animation:maktabah-progress 1.25s ease-in-out infinite}
+      @keyframes maktabah-arrive{to{opacity:1;transform:scale(1)}}@keyframes maktabah-text-in{to{opacity:1;transform:translateY(0)}}
+      @keyframes maktabah-breathe{50%{transform:translateY(-4px)}}@keyframes maktabah-lantern{50%{opacity:.9;transform:scale(1.08)}}
+      @keyframes maktabah-twinkle{0%,100%{opacity:.35;transform:scale(.78)}50%{opacity:1;transform:scale(1.12)}}
+      @keyframes maktabah-orbit{to{transform:rotate(360deg)}}@keyframes maktabah-progress{to{transform:translateX(350%)}}
+      @media(max-width:380px){.maktabah-splash__content{width:100%}.maktabah-splash__emblem{width:min(46vw,180px)}}
+      @media(max-height:480px) and (orientation:landscape){.maktabah-splash{padding-block:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}.maktabah-splash__emblem{width:min(34vw,150px)}.maktabah-splash__arabic{margin-top:4px;font-size:24px}.maktabah-splash__progress{margin-top:12px}}
+      @media(prefers-reduced-motion:reduce){.maktabah-splash,.maktabah-splash.is-leaving{transform:none;transition-duration:150ms}.maktabah-splash *,.maktabah-splash *::before,.maktabah-splash *::after{animation:none!important;will-change:auto}.maktabah-splash__icon,.maktabah-splash__arabic,.maktabah-splash__name{opacity:1;transform:none}}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Maktabah Kitab — Perpustakaan digital</title>
+  </head>
+  <body>
+    <div id="maktabah-splash" class="maktabah-splash" role="status" aria-live="polite" aria-label="Memuat Maktabah">
+      <svg class="maktabah-splash__ornament" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="arabesque" width="104" height="104" patternUnits="userSpaceOnUse"><path d="M52 4C68 20 84 20 100 4M52 4C36 20 20 20 4 4M52 100C68 84 84 84 100 100M52 100C36 84 20 84 4 100M4 52C20 36 20 20 4 4M4 52C20 68 20 84 4 100M100 52C84 36 84 20 100 4M100 52C84 68 84 84 100 100M52 4C36 36 36 68 52 100C68 68 68 36 52 4Z" fill="none" stroke="#D8E9B7" stroke-width="1"/></pattern></defs>
+        <rect width="320" height="320" fill="url(#arabesque)"/>
+      </svg>
+      <div class="maktabah-splash__content">
+        <div class="maktabah-splash__emblem">
+          <img class="maktabah-splash__icon" src="/icons/icon-512.png" width="512" height="512" alt="" />
+          <span class="maktabah-splash__glow" aria-hidden="true"></span>
+          <svg class="maktabah-splash__orbit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C78 7 96 24 96 50S77 92 50 97C23 92 4 75 4 50S22 8 50 3Z"/></svg>
+          <svg class="maktabah-splash__sparkles" viewBox="0 0 100 100" aria-hidden="true"><path d="M19 18 21 24 27 26 21 28 19 34 17 28 11 26 17 24Z"/><path d="M80 24 82 29 87 31 82 33 80 38 78 33 73 31 78 29Z"/><path d="M17 70 19 75 24 77 19 79 17 84 15 79 10 77 15 75Z"/><path d="M83 68 85 73 90 75 85 77 83 82 81 77 76 75 81 73Z"/></svg>
+        </div>
+        <p class="maktabah-splash__arabic" dir="rtl" lang="ar">المكتبية</p>
+        <p class="maktabah-splash__name" lang="id">Maktabah Kitab</p>
+        <div class="maktabah-splash__progress" role="progressbar" aria-label="Memuat Maktabah"><span></span></div>
+      </div>
+    </div>
+    <a class="skip-link" href="#main" data-i18n="skip.catalog">Langsung ke katalog</a>
+    <div id="app"></div>
+    <script type="module" src="/maktabah-assets/button-effects.js"></script>
+    <script type="module" src="/src/main.js"></script>
+    <script>
+      (() => {
+        const splash = document.getElementById("maktabah-splash");
+        if (!splash) return;
+        const startedAt = performance.now();
+        const previousOverflow = document.body.style.overflow;
+        const siblings = [...document.body.children].filter((element) => element !== splash);
+        const previousInert = siblings.map((element) => element.inert);
+        document.body.style.overflow = "hidden";
+        siblings.forEach((element) => { element.inert = true; });
+        let exiting = false;
+        const removeSplash = () => {
+          if (exiting) return;
+          exiting = true;
+          splash.classList.add("is-leaving");
+          window.setTimeout(() => {
+            splash.remove();
+            document.body.style.overflow = previousOverflow;
+            siblings.forEach((element, index) => { element.inert = previousInert[index]; });
+          }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 170 : 480);
+        };
+        const dismiss = (force = false) => {
+          if (exiting) return;
+          const delay = Math.max(0, 700 - (performance.now() - startedAt));
+          if (!force && delay) {
+            window.setTimeout(() => removeSplash(), delay);
+            return;
+          }
+          removeSplash();
+        };
+        window.addEventListener("load", () => dismiss(), { once: true });
+        if (document.readyState === "complete") dismiss();
+        window.setTimeout(() => dismiss(true), 7500);
+      })();
+    </script>
+  </body>
+</html>

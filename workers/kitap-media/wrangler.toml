@@ -1,0 +1,9 @@
+name = "maktabah-kitab-media"
+main = "src/index.js"
+compatibility_date = "2026-10-27"
+workers_dev = true
+account_id = "e186cdc35ed63a79d8d5714b1bf2494b"
+
+[[r2_buckets]]
+binding = "VIDEO_BUCKET"
+bucket_name = "maktabah-kitab-videos"

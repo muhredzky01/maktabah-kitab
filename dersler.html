@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0F6B2F" />
+    <meta
+      name="description"
+      content="Jelajahi video pelajaran, PDF Mektubat Kırk Mana, dan koleksi kitab."
+    />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/maktabah-assets/button-effects.css" />
+    <link rel="preload" as="image" href="/icons/icon-512.png" fetchpriority="high" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/brand/loading-screen.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+2:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Dersler — Maktabah Kitab</title>
+  </head>
+  <body class="dersler-page">
+    <div id="maktabah-splash" class="maktabah-splash" role="status" aria-live="polite" aria-label="Memuat Maktabah">
+      <svg class="maktabah-splash__ornament" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="arabesque" width="104" height="104" patternUnits="userSpaceOnUse"><path d="M52 4C68 20 84 20 100 4M52 4C36 20 20 20 4 4M52 100C68 84 84 84 100 100M52 100C36 84 20 84 4 100M4 52C20 36 20 20 4 4M4 52C20 68 20 84 4 100M100 52C84 36 84 20 100 4M100 52C84 68 84 84 100 100M52 4C36 36 36 68 52 100C68 68 68 36 52 4Z" fill="none" stroke="#D8E9B7" stroke-width="1"/></pattern></defs>
+        <rect width="320" height="320" fill="url(#arabesque)"/>
+      </svg>
+      <div class="maktabah-splash__content">
+        <div class="maktabah-splash__emblem">
+          <img class="maktabah-splash__icon" src="/icons/icon-512.png" width="512" height="512" alt="" />
+          <span class="maktabah-splash__glow" aria-hidden="true"></span>
+          <svg class="maktabah-splash__orbit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C78 7 96 24 96 50S77 92 50 97C23 92 4 75 4 50S22 8 50 3Z"/></svg>
+          <svg class="maktabah-splash__sparkles" viewBox="0 0 100 100" aria-hidden="true"><path d="M19 18 21 24 27 26 21 28 19 34 17 28 11 26 17 24Z"/><path d="M80 24 82 29 87 31 82 33 80 38 78 33 73 31 78 29Z"/><path d="M17 70 19 75 24 77 19 79 17 84 15 79 10 77 15 75Z"/><path d="M83 68 85 73 90 75 85 77 83 82 81 77 76 75 81 73Z"/></svg>
+        </div>
+        <p class="maktabah-splash__arabic" dir="rtl" lang="ar">المكتبية</p>
+        <p class="maktabah-splash__name" lang="id">Maktabah Kitab</p>
+        <div class="maktabah-splash__progress" role="progressbar" aria-label="Memuat Maktabah"><span></span></div>
+      </div>
+    </div>
+    <a class="skip-link" href="#main" data-i18n="skip.dersler">Langsung ke dersler</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/index.html#top" data-i18n-aria-label="dersler.site.home" aria-label="Maktabah Kitab, beranda">
+          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="brand-name">Maktabah <b>Kitab</b></span>
+        </a>
+        <nav class="main-nav" data-i18n-aria-label="dersler.navigation.main" aria-label="Navigasi utama">
+          <a href="/index.html#katalog" data-i18n="navigation.catalog">Katalog kitab</a>
+          <a href="/quran" data-i18n="quran.navigation">Al-Qur'an</a>
+          <a class="nav-current" href="/dersler.html" aria-current="page" data-i18n="navigation.dersler">Dersler</a>
+          <a href="/mutaalaa.html" data-i18n="navigation.mutaalaa">Belajar</a>
+        </nav>
+        <label class="locale-selector" for="locale-select">
+          <span class="visually-hidden" data-i18n="language.label">Bahasa</span>
+          <select id="locale-select" name="locale" data-i18n-aria-label="language.label" aria-label="Bahasa">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select>
+        </label>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Aktifkan tema gelap" title="Aktifkan tema gelap">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="dersler-hero" aria-labelledby="dersler-title">
+        <div class="dersler-copy">
+          <p class="eyebrow"><span class="eyebrow-rule"></span><span data-i18n="dersler.hero.eyebrow">Ruang Belajar</span></p>
+          <h1 id="dersler-title" data-i18n="navigation.dersler">Dersler</h1>
+          <p class="dersler-description" data-i18n="dersler.hero.summary">
+            Jelajahi 367 pelajaran video, 479 berkas Mektubat Kırk Mana, dan 5 tautan koleksi.
+          </p>
+        </div>
+        <div class="dersler-hero-books" aria-hidden="true">
+          <span class="dersler-hero-book dersler-hero-book--back"><span>الكتب</span></span>
+          <span class="dersler-hero-book dersler-hero-book--middle"><span>Kitab</span></span>
+          <span class="dersler-hero-book dersler-hero-book--front"><span lang="ar" dir="rtl">درس</span></span>
+        </div>
+      </section>
+
+      <div class="lesson-discovery-sticky">
+        <div class="hero-search-container">
+          <div class="lesson-toolbar">
+            <label class="lesson-search search-box" for="resource-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+              <span class="visually-hidden" data-i18n="dersler.search.label">Cari pelajaran atau kategori</span>
+              <input id="resource-search" type="search" name="q" data-i18n-placeholder="dersler.search.placeholder" placeholder="Cari kitab, nomor pelajaran, atau kategori…" autocomplete="off" />
+            </label>
+            <label class="lesson-category" for="resource-category">
+              <span class="visually-hidden" data-i18n="dersler.category.label">Kategori</span>
+              <select id="resource-category" name="category">
+                <option value="" data-i18n="dersler.category.all">Semua kategori</option>
+              </select>
+            </label>
+          </div>
+          <div id="quick-filter-pills" class="lesson-pills" role="toolbar" data-i18n-aria-label="dersler.quickFilters.aria" aria-label="Filter cepat pelajaran dan koleksi kitap">
+            <button class="lesson-pill is-active" type="button" data-category="" data-i18n="dersler.quickFilters.all">Semua Materi</button>
+            <button class="lesson-pill" type="button" data-category="Emsile">Kitap Amsilah</button>
+            <button class="lesson-pill" type="button" data-category="Bina">Bina</button>
+            <button class="lesson-pill" type="button" data-category="Maksud">Maksud</button>
+            <button class="lesson-pill" type="button" data-category="Awamil">Awamil</button>
+            <button class="lesson-pill" type="button" data-category="Kafiyah">Kafiyah</button>
+            <button class="lesson-pill" type="button" data-category="Alaka">Alaka</button>
+            <button class="lesson-pill" type="button" data-category="Amali">Amali</button>
+            <button class="lesson-pill" type="button" data-category="İsagoci">İsagoci</button>
+            <button class="lesson-pill" type="button" data-category="Menar">Menar</button>
+            <button class="lesson-pill" type="button" data-category="Metn-i Akaid">Metn-i Akaid</button>
+            <button class="lesson-pill" type="button" data-category="Nuru'l İzah">Nuru'l İzah</button>
+            <button class="lesson-pill" type="button" data-category="İzhar">İzhar</button>
+            <button class="lesson-pill" type="button" data-category="Kuduri Şerif">Kuduri Şerif</button>
+            <button class="lesson-pill" type="button" data-category="Talhis">Talhis</button>
+            <button class="lesson-pill" type="button" data-category="Mektubat KIRK MANA">Mektubat Kırk Mana</button>
+            <button class="lesson-pill collection-pill" type="button" data-category="telegram" data-i18n="dersler.quickFilters.collections">Koleksi Kitap</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="lesson-section" data-i18n-aria-label="dersler.catalog.aria" aria-label="Daftar kelas dan koleksi">
+        <div class="lesson-content">
+          <section class="lesson-collection-panel" aria-label="Katalog video dan koleksi belajar">
+            <div class="lesson-results-bar">
+              <div class="lesson-results-heading">
+                <h2 class="lesson-results-title" data-i18n="dersler.catalog.title">Katalog Materi Video &amp; Kitab</h2>
+                <p id="resource-count" class="results-count" aria-live="polite"></p>
+              </div>
+              <div class="lesson-results-actions">
+                <button id="dersler-saved-toggle" class="dersler-saved-toggle" type="button" data-i18n-aria-label="dersler.saved.aria" aria-label="Filter saved Dersler materials" aria-pressed="false">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
+                  <span data-i18n="dersler.saved.label">Materi tersimpan</span>
+                  <span id="dersler-saved-count">0</span>
+                </button>
+                <button id="toggle-all-courses" class="drive-toggle-all text-button" type="button" data-i18n="dersler.courses.openAll">Buka Semua Kelas</button>
+              </div>
+            </div>
+
+            <div class="local-media-tools">
+              <section id="continue-watching" class="local-media-panel" aria-labelledby="continue-watching-title" hidden>
+                <h2 id="continue-watching-title" data-i18n="dersler.continue.title">Lanjutkan menonton</h2>
+                <p id="progress-status" role="status" aria-live="polite">
+                  <span data-i18n="dersler.continue.status">Riwayat menonton disimpan di perangkat ini.</span>
+                </p>
+                <ul id="continue-watching-list" class="local-media-list"></ul>
+              </section>
+              <section class="local-media-panel" aria-labelledby="offline-downloads-title">
+                <h2 id="offline-downloads-title" data-i18n="dersler.offline.title">Unduhan di perangkat ini</h2>
+                <p id="offline-download-summary" role="status" aria-live="polite">
+                  <span data-i18n="dersler.offline.initial">Unduhan hanya tersedia pada perangkat dan browser ini.</span>
+                </p>
+                <ul id="offline-download-list" class="local-media-list"></ul>
+              </section>
+            </div>
+
+            <div id="mektubat-search-tools" class="mektubat-search-tools" hidden>
+              <label for="mektubat-volume-filter">
+                <span data-i18n="dersler.mektubat.volume.label">Filter cilt</span>
+                <select id="mektubat-volume-filter" name="mektubat-volume">
+                  <option value="" data-i18n="dersler.mektubat.volume.all">Semua cilt</option>
+                  <option value="cilt-1" data-i18n="dersler.mektubat.volume1">Cilt 1</option>
+                  <option value="cilt-2" data-i18n="dersler.mektubat.volume2">Cilt 2</option>
+                  <option value="cilt-3" data-i18n="dersler.mektubat.volume3">Cilt 3</option>
+                </select>
+              </label>
+              <label class="mektubat-number-search" for="mektubat-number-search">
+                <span data-i18n="dersler.mektubat.search.label">Cari nama atau nomor Mektub</span>
+                <input
+                  id="mektubat-number-search"
+                  name="mektubat-number"
+                  type="search"
+                  inputmode="search"
+                  data-i18n-placeholder="dersler.mektubat.search.placeholder"
+                  placeholder="Contoh: Mektub 12 atau judul PDF…"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
+
+            <div class="lesson-collections">
+              <details class="drive-video-course lesson-collection-disclosure emsile-collection" id="emsile-collection">
+                <summary class="drive-video-course-summary">
+                  <span class="collection-cover collection-cover--emsile" aria-hidden="true">
+                    <span>الكتب</span>
+                  </span>
+                  <span class="drive-video-course-title" data-i18n="dersler.emsile.title">Kitap Amsilah</span>
+                  <span class="drive-video-course-count" data-i18n="dersler.label.lessonCount" data-count="8">8 pelajaran</span>
+                </summary>
+                <div class="lesson-collection-content">
+                  <p class="emsile-intro">
+                    <span data-i18n="dersler.emsile.intro">Dasar tasrif &amp; bina kata. Total berkas sekitar 239 MiB. Putar langsung dari cloud atau simpan offline.</span>
+                  </p>
+                  <p id="offline-status" class="offline-status" role="status" aria-live="polite">
+                    <span data-i18n="dersler.emsile.offline">Simpan offline menggunakan ruang penyimpanan browser di perangkat ini.</span>
+                  </p>
+                  <div id="emsile-video-list" class="emsile-video-grid"></div>
+                </div>
+              </details>
+              <div id="drive-video-courses" class="lesson-collection-list"></div>
+              <div id="mektubat-kirk-mana-courses" class="mektubat-pdf-course-list"></div>
+              <div id="resource-groups" class="resource-groups"></div>
+            </div>
+
+            <div id="resource-empty" class="resource-empty" hidden>
+              <h2 data-i18n="dersler.empty.title">Tidak ada hasil</h2>
+              <p data-i18n="dersler.empty.body">Coba kata kunci lain atau tampilkan semua koleksi.</p>
+              <button id="reset-resource-filters" class="text-button" type="button" data-i18n="dersler.empty.reset">Hapus filter</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="drive-video-dialog" class="drive-video-dialog" aria-labelledby="drive-player-title">
+      <div class="drive-video-dialog-heading">
+        <h2 id="drive-player-title"></h2>
+        <button id="drive-player-close" class="drive-player-close" type="button" data-i18n-aria-label="dersler.dialog.close" aria-label="Tutup pemutar video" data-i18n="dersler.action.close">Tutup</button>
+      </div>
+      <div id="drive-video-dialog-content"></div>
+      <p class="drive-video-dialog-note" data-i18n="dersler.dialog.note">Video diputar langsung dari penyimpanan cloud. Unduhan tersimpan pada perangkat yang digunakan.</p>
+    </dialog>
+
+    <dialog id="mektubat-pdf-dialog" class="drive-video-dialog mektubat-pdf-dialog" aria-labelledby="mektubat-pdf-dialog-title">
+      <div class="drive-video-dialog-heading">
+        <h2 id="mektubat-pdf-dialog-title"></h2>
+        <button id="mektubat-pdf-dialog-close" class="drive-player-close" type="button" data-i18n-aria-label="dersler.dialog.close" aria-label="Tutup pembaca PDF" data-i18n="dersler.action.close">Tutup</button>
+      </div>
+      <iframe id="mektubat-pdf-frame" title="PDF offline" loading="eager" referrerpolicy="no-referrer"></iframe>
+      <p id="mektubat-pdf-dialog-status" role="status" aria-live="polite"></p>
+    </dialog>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/index.html#top">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">Maktabah <b>Kitab</b></span>
+      </a>
+      <p data-i18n="dersler.footer">Video yang tersedia dapat disimpan offline di perangkat ini.</p>
+    </footer>
+    <div class="toast" id="theme-toast" role="status" aria-live="polite"></div>
+    <div class="toast" id="dersler-toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/maktabah-assets/button-effects.js"></script>
+    <script type="module" src="/src/dersler.js"></script>
+    <script>
+      (() => {
+        const splash = document.getElementById("maktabah-splash");
+        if (!splash) return;
+        const startedAt = performance.now();
+        const previousOverflow = document.body.style.overflow;
+        const siblings = [...document.body.children].filter((element) => element !== splash);
+        const previousInert = siblings.map((element) => element.inert);
+        document.body.style.overflow = "hidden";
+        siblings.forEach((element) => { element.inert = true; });
+        let exiting = false;
+        const removeSplash = () => {
+          if (exiting) return;
+          exiting = true;
+          splash.classList.add("is-leaving");
+          window.setTimeout(() => {
+            splash.remove();
+            document.body.style.overflow = previousOverflow;
+            siblings.forEach((element, index) => { element.inert = previousInert[index]; });
+          }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 170 : 480);
+        };
+        const dismiss = (force = false) => {
+          if (exiting) return;
+          const delay = Math.max(0, 700 - (performance.now() - startedAt));
+          if (!force && delay) {
+            window.setTimeout(() => removeSplash(), delay);
+            return;
+          }
+          removeSplash();
+        };
+        window.addEventListener("load", () => dismiss(), { once: true });
+        if (document.readyState === "complete") dismiss();
+        window.setTimeout(() => dismiss(true), 7500);
+      })();
+    </script>
+  </body>
+</html>

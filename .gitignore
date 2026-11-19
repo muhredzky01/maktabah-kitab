@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.vercel
+.playwright-mcp/
+.superpowers/
+.env*
+!.env.example
+pdf-source/
+public/data/quran/v1/tafsir/tabari/pdfs/

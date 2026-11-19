@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/quran", "destination": "/index.html" },
+    { "source": "/quran/:path*", "destination": "/index.html" }
+  ]
+}

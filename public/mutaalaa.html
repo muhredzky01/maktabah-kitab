@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F6B2F" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" as="image" href="/icons/icon-512.png" fetchpriority="high" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/brand/loading-screen.css" />
+    <title>Dersiam · درس عام</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;600;700&family=Baloo+2:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/mutaalaa-assets/dersiam.js"></script>
+    <link rel="stylesheet" crossorigin href="/mutaalaa-assets/dersiam.css" />
+    <link rel="stylesheet" href="/mutaalaa-assets/maktabah-link.css" />
+    <link rel="stylesheet" href="/maktabah-assets/button-effects.css" />
+    <script type="module" src="/maktabah-assets/button-effects.js"></script>
+  </head>
+  <body>
+    <div id="maktabah-splash" class="maktabah-splash" role="status" aria-live="polite" aria-label="Memuat Maktabah">
+      <svg class="maktabah-splash__ornament" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="arabesque" width="104" height="104" patternUnits="userSpaceOnUse"><path d="M52 4C68 20 84 20 100 4M52 4C36 20 20 20 4 4M52 100C68 84 84 84 100 100M52 100C36 84 20 84 4 100M4 52C20 36 20 20 4 4M4 52C20 68 20 84 4 100M100 52C84 36 84 20 100 4M100 52C84 68 84 84 100 100M52 4C36 36 36 68 52 100C68 68 68 36 52 4Z" fill="none" stroke="#D8E9B7" stroke-width="1"/></pattern></defs>
+        <rect width="320" height="320" fill="url(#arabesque)"/>
+      </svg>
+      <div class="maktabah-splash__content">
+        <div class="maktabah-splash__emblem">
+          <img class="maktabah-splash__icon" src="/icons/icon-512.png" width="512" height="512" alt="" />
+          <span class="maktabah-splash__glow" aria-hidden="true"></span>
+          <svg class="maktabah-splash__orbit" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 3C78 7 96 24 96 50S77 92 50 97C23 92 4 75 4 50S22 8 50 3Z"/></svg>
+          <svg class="maktabah-splash__sparkles" viewBox="0 0 100 100" aria-hidden="true"><path d="M19 18 21 24 27 26 21 28 19 34 17 28 11 26 17 24Z"/><path d="M80 24 82 29 87 31 82 33 80 38 78 33 73 31 78 29Z"/><path d="M17 70 19 75 24 77 19 79 17 84 15 79 10 77 15 75Z"/><path d="M83 68 85 73 90 75 85 77 83 82 81 77 76 75 81 73Z"/></svg>
+        </div>
+        <p class="maktabah-splash__arabic" dir="rtl" lang="ar">المكتبية</p>
+        <p class="maktabah-splash__name" lang="id">Maktabah Kitab</p>
+        <div class="maktabah-splash__progress" role="progressbar" aria-label="Memuat Maktabah"><span></span></div>
+      </div>
+    </div>
+    <div id="app"></div>
+    <script defer src="/mutaalaa-assets/maktabah-link.js"></script>
+    <script>
+      (() => {
+        const splash = document.getElementById("maktabah-splash");
+        if (!splash) return;
+        const startedAt = performance.now();
+        const previousOverflow = document.body.style.overflow;
+        const siblings = [...document.body.children].filter((element) => element !== splash);
+        const previousInert = siblings.map((element) => element.inert);
+        document.body.style.overflow = "hidden";
+        siblings.forEach((element) => { element.inert = true; });
+        let exiting = false;
+        const removeSplash = () => {
+          if (exiting) return;
+          exiting = true;
+          splash.classList.add("is-leaving");
+          window.setTimeout(() => {
+            splash.remove();
+            document.body.style.overflow = previousOverflow;
+            siblings.forEach((element, index) => { element.inert = previousInert[index]; });
+          }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 170 : 480);
+        };
+        const dismiss = (force = false) => {
+          if (exiting) return;
+          const delay = Math.max(0, 700 - (performance.now() - startedAt));
+          if (!force && delay) {
+            window.setTimeout(() => removeSplash(), delay);
+            return;
+          }
+          removeSplash();
+        };
+        window.addEventListener("load", () => dismiss(), { once: true });
+        if (document.readyState === "complete") dismiss();
+        window.setTimeout(() => dismiss(true), 7500);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,127 @@
+.maktabah-catalog-menu {
+  position: relative;
+  flex: none;
+}
+
+.maktabah-book-card-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.maktabah-saved-book-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  inset-inline-end: 12px;
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.maktabah-saved-book-toggle:hover {
+  border-color: var(--accent-primary, #2F7A40);
+  background: var(--accent-surface, #DCEAD2);
+}
+
+.maktabah-saved-book-toggle:focus-visible {
+  outline: 3px solid var(--focus, #155EEF);
+  outline-offset: 2px;
+}
+
+.maktabah-catalog-menu-trigger {
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+}
+
+.maktabah-catalog-menu-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.maktabah-catalog-menu-panel {
+  position: absolute;
+  z-index: 1000;
+  top: calc(100% + 10px);
+  inset-inline-end: 0;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(70vh, 500px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--border-subtle, #D6E5CC);
+  border-radius: 16px;
+  background: var(--bg-surface-elevated, #FFFFFF);
+  color: var(--text-primary, #1F3324);
+  box-shadow: 0 12px 32px rgba(8, 24, 13, .24);
+}
+
+.maktabah-catalog-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.maktabah-catalog-links a,
+.maktabah-search-form input,
+.maktabah-search-form select {
+  min-width: 0;
+  min-height: 42px;
+  border: 1px solid var(--border-subtle, #D6E5CC);
+  border-radius: 10px;
+  background: var(--bg-surface, #FFFFFF);
+  color: inherit;
+}
+
+.maktabah-catalog-links a {
+  display: flex;
+  align-items: center;
+  padding: 8px 10px;
+  color: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.maktabah-catalog-links a:hover,
+.maktabah-catalog-links a:focus-visible {
+  border-color: var(--accent-primary, #2F7A40);
+  background: var(--accent-surface, #DCEAD2);
+}
+
+.maktabah-search-form {
+  display: grid;
+  gap: 7px;
+}
+
+.maktabah-search-form label {
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.maktabah-search-form input,
+.maktabah-search-form select {
+  width: 100%;
+  padding: 0 10px;
+  font: inherit;
+}
+
+.maktabah-search-submit {
+  min-height: 44px;
+  justify-self: start;
+  margin-top: 3px;
+}
+
+.maktabah-catalog-menu :focus-visible {
+  outline: 3px solid var(--focus, #155EEF);
+  outline-offset: 2px;
+}
+
+@media (max-width: 680px) {
+  .maktabah-catalog-menu-panel {
+    position: fixed;
+    top: 64px;
+    inset-inline-start: 12px;
+    inset-inline-end: auto;
+    width: min(340px, calc(100vw - 24px));
+  }
+}

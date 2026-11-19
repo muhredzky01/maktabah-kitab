@@ -1,0 +1,159 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import vm from "node:vm";
+
+test("Mutaalaa bridge saves a kitab and opens it from its saved-item hash", async () => {
+  const bridge = await readFile(
+    new URL("../public/mutaalaa-assets/maktabah-link.js", import.meta.url),
+    "utf8"
+  );
+  const observers = [];
+  const values = new Map();
+  values.set(
+    "maktabah-saved-items-v1",
+    JSON.stringify({
+      version: 1,
+      items: [{ type: "book", id: "book-1", savedAt: 1 }]
+    })
+  );
+  const card = createNode("article");
+  card.setAttribute("data-book-id", "quduri");
+  card.click = () => {
+    card.clicked = true;
+  };
+  const cards = [card];
+  const grid = createNode("div");
+  grid.append(card);
+  const headerTools = createNode("div");
+  const document = {
+    documentElement: { lang: "tr" },
+    querySelector(selector) {
+      if (selector === "#header-bar .header-tools") return headerTools;
+      if (selector === '.book-card[data-book-id="quduri"]') return card;
+      return null;
+    },
+    querySelectorAll(selector) {
+      return selector === ".book-card[data-book-id]" ? cards : [];
+    },
+    createElement: createNode
+  };
+  class MutationObserver {
+    constructor(callback) {
+      this.callback = callback;
+      observers.push(this);
+    }
+
+    observe() {}
+  }
+  const window = {
+    location: { hash: "", pathname: "/mutaalaa.html", search: "" },
+    history: {
+      replaceState(_state, _title, url) {
+        window.location.hash = new URL(url, "https://example.test").hash;
+      }
+    },
+    localStorage: {
+      getItem(key) {
+        return values.get(key) ?? null;
+      },
+      setItem(key, value) {
+        values.set(key, String(value));
+      }
+    }
+  };
+
+  vm.runInNewContext(bridge, {
+    document,
+    MutationObserver,
+    URL,
+    URLSearchParams,
+    window,
+    console
+  });
+
+  const saveButton = findNode(grid, "maktabah-saved-book-toggle");
+  assert.ok(saveButton, "expected a save control on the Quduri book card");
+  assert.equal(saveButton.textContent, "Kaydet");
+  assert.match(saveButton.attributes["aria-label"], /Kaydet/u);
+  saveButton.listeners.click({ stopPropagation() {} });
+  assert.equal(saveButton.textContent, "Kaydedildi");
+  const savedState = JSON.parse(values.get("maktabah-saved-items-v1"));
+  assert.equal(savedState.version, 1);
+  assert.deepEqual(
+    savedState.items.map(({ type, id }) => ({ type, id })),
+    [
+      { type: "book", id: "book-1" },
+      { type: "belajar-book", id: "quduri" }
+    ]
+  );
+  assert.ok(Number.isFinite(savedState.items[1].savedAt));
+
+  window.location.hash = "#quduri";
+  observers[0].callback();
+  assert.equal(card.clicked, true);
+  assert.equal(window.location.hash, "");
+});
+
+function createNode(tagName) {
+  const node = {
+    tagName,
+    children: [],
+    attributes: {},
+    listeners: {},
+    dataset: {},
+    classList: {
+      contains(className) {
+        return this.owner.className?.split(/\s+/u).includes(className) ?? false;
+      },
+      owner: null
+    },
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    },
+    getAttribute(name) {
+      return this.attributes[name] ?? null;
+    },
+    append(...nodes) {
+      for (const node of nodes) {
+        node.parentElement?.removeChild(node);
+      }
+      this.children.push(...nodes);
+      for (const node of nodes) node.parentElement = this;
+    },
+    insertBefore(node, reference) {
+      const index = this.children.indexOf(reference);
+      if (index < 0) throw new Error("Reference node missing.");
+      node.parentElement?.removeChild(node);
+      this.children.splice(index, 0, node);
+      node.parentElement = this;
+    },
+    removeChild(node) {
+      const index = this.children.indexOf(node);
+      if (index >= 0) this.children.splice(index, 1);
+      node.parentElement = null;
+    },
+    prepend(node) {
+      this.children.unshift(node);
+      node.parentElement = this;
+    },
+    addEventListener(type, handler) {
+      this.listeners[type] = handler;
+    },
+    querySelector(selector) {
+      const className = selector.slice(1);
+      return findNode(this, className);
+    }
+  };
+  node.classList.owner = node;
+  return node;
+}
+
+function findNode(node, className) {
+  for (const child of node.children) {
+    if (child.className?.split(/\s+/u).includes(className)) return child;
+    const nested = findNode(child, className);
+    if (nested) return nested;
+  }
+  return null;
+}
