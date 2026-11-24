@@ -54,6 +54,9 @@ const initialLocale = getLocale();
 applyLocale(initialLocale);
 const isQuranPath = window.location.pathname === "/quran" ||
   window.location.pathname.startsWith("/quran/");
+// Scopes the modern segmented navigation and Quran controls to this module,
+// so the kitab, dersler and mutaalaa pages keep their existing look.
+document.documentElement.classList.toggle("quran-route", isQuranPath);
 let quranController = null;
 let languages = getLanguageLabels();
 const pageSize = 48;

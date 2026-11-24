@@ -24,14 +24,20 @@ function makeRoute(state) {
 }
 
 function makeSelect(document, className, labelText, options, value, onChange) {
-  const label = createElement(document, "label", "quran-tafsir-label", labelText);
-  const select = createElement(document, "select", className);
+  const label = createElement(document, "label", "quran-tafsir-label quran-select-field", labelText);
+  const select = createElement(document, "select", `${className} quran-select`);
   for (const option of options) {
     const item = createElement(document, "option", "", option.label);
     item.value = String(option.value);
     select.append(item);
   }
   select.value = String(value);
+  // A select with a single option has nothing to choose: show it as locked so
+  // the dependency on the parent picker is obvious.
+  if (options.length <= 1) {
+    select.disabled = true;
+    label.classList?.add("is-locked");
+  }
   select.addEventListener("change", onChange);
   label.append(select);
   return { label, select };
@@ -243,40 +249,110 @@ export function mountQuranTafsir({
 
     const pageControls = createElement(document, "nav", "quran-tafsir-page-controls");
     pageControls.setAttribute("aria-label", translate("quran.tafsir.pageNavigation"));
+    const pageCount = part?.pageCount ?? 0;
+    const goToPage = (nextPage) => {
+      if (!Number.isInteger(nextPage) || nextPage < 1 || nextPage > pageCount) return;
+      navigate({ ...state, page: nextPage });
+    };
     const previous = createElement(
       document,
       "button",
-      "quran-tafsir-previous",
-      translate("quran.tafsir.previous")
+      "quran-tafsir-previous quran-btn quran-btn-secondary"
     );
     previous.type = "button";
     previous.disabled = state.page <= 1;
-    previous.addEventListener("click", () => navigate({ ...state, page: state.page - 1 }));
+    previous.append(createElement(
+      document,
+      "span",
+      "quran-btn-label",
+      translate("quran.tafsir.previous")
+    ));
+    previous.addEventListener("click", () => goToPage(state.page - 1));
+
+    const pager = createElement(document, "div", "quran-tafsir-pager");
+    const minus = createElement(document, "button", "quran-tafsir-step quran-tafsir-step-down", "−");
+    minus.type = "button";
+    minus.setAttribute("aria-label", translate("quran.tafsir.previous"));
+    minus.disabled = state.page <= 1;
+    minus.addEventListener("click", () => goToPage(state.page - 1));
+
     const pageLabel = createElement(document, "label", "quran-tafsir-page-label");
     pageLabel.append(document.createTextNode(translate("quran.tafsir.pageLabel")));
     const pageInput = createElement(document, "input", "quran-tafsir-page");
     pageInput.type = "number";
     pageInput.min = "1";
-    pageInput.max = String(part?.pageCount ?? 1);
+    pageInput.max = String(pageCount || 1);
     pageInput.value = String(state.page);
     pageInput.setAttribute("aria-label", translate("quran.tafsir.pageLabel"));
     pageInput.addEventListener("change", () => {
       const pageNumber = Number(pageInput.value);
-      if (Number.isInteger(pageNumber) && pageNumber >= 1 && pageNumber <= (part?.pageCount ?? 0)) {
+      if (Number.isInteger(pageNumber) && pageNumber >= 1 && pageNumber <= pageCount) {
         navigate({ ...state, page: pageNumber });
       }
     });
     pageLabel.append(pageInput);
+    pageLabel.append(createElement(
+      document,
+      "span",
+      "quran-tafsir-page-total",
+      `/ ${formatNumber(pageCount || 1)}`
+    ));
+
+    const plus = createElement(document, "button", "quran-tafsir-step quran-tafsir-step-up", "+");
+    plus.type = "button";
+    plus.setAttribute("aria-label", translate("quran.tafsir.next"));
+    plus.disabled = state.page >= pageCount;
+    plus.addEventListener("click", () => goToPage(state.page + 1));
+    pager.append(minus, pageLabel, plus);
+
     const next = createElement(
       document,
       "button",
-      "quran-tafsir-next",
-      translate("quran.tafsir.next")
+      "quran-tafsir-next quran-btn quran-btn-secondary"
     );
     next.type = "button";
-    next.disabled = state.page >= (part?.pageCount ?? 0);
-    next.addEventListener("click", () => navigate({ ...state, page: state.page + 1 }));
-    pageControls.append(previous, pageLabel, next);
+    next.disabled = state.page >= pageCount;
+    next.append(createElement(
+      document,
+      "span",
+      "quran-btn-label",
+      translate("quran.tafsir.next")
+    ));
+    next.addEventListener("click", () => goToPage(state.page + 1));
+
+    const progress = createElement(document, "div", "quran-tafsir-progress");
+    progress.setAttribute("role", "progressbar");
+    progress.setAttribute("aria-valuemin", "1");
+    progress.setAttribute("aria-valuemax", String(pageCount || 1));
+    progress.setAttribute("aria-valuenow", String(state.page));
+    const progressFill = createElement(document, "span", "quran-tafsir-progress-fill");
+    const ratio = pageCount > 1 ? (state.page - 1) / (pageCount - 1) : 1;
+    if (progressFill.style) {
+      progressFill.style.width = `${Math.round(ratio * 100)}%`;
+    }
+    progress.append(progressFill);
+    const progressText = createElement(
+      document,
+      "p",
+      "quran-tafsir-progress-text",
+      translate("quran.tafsir.pageOf", {
+        page: formatNumber(state.page),
+        total: formatNumber(pageCount || 1)
+      })
+    );
+
+    pageControls.addEventListener("keydown", (event) => {
+      if (event.target === pageInput) return;
+      if (event.key === "ArrowLeft") {
+        event.preventDefault?.();
+        goToPage(state.page - 1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault?.();
+        goToPage(state.page + 1);
+      }
+    });
+
+    pageControls.append(previous, pager, next, progress, progressText);
     section.append(pageControls);
 
     if (!part || !page) {

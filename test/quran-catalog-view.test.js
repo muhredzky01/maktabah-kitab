@@ -1,6 +1,26 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { mountQuranCatalog } from "../src/quran/catalogView.js";
+import { readFile } from "node:fs/promises";
+import { mountQuranCatalog, QURAN_MUSHAF_PDF_URL } from "../src/quran/catalogView.js";
+
+test("Quran controls meet the shared 44px minimum touch target", async () => {
+  const css = await readFile(new URL("../src/quran/quran.css", import.meta.url), "utf8");
+  const interactiveSelectors = [
+    ".quran-ayah-menu-button",
+    ".quran-study-tab",
+    ".quran-history-chip",
+    ".quran-history-clear",
+    ".quran-main .quran-segmented > button",
+    ".quran-main .quran-btn-sm.quran-btn-sm"
+  ];
+
+  for (const selector of interactiveSelectors) {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+    const rule = css.match(new RegExp(`${escaped}\\s*\\{[^}]*min-height:\\s*(\\d+)px`, "su"));
+    assert.ok(rule, `${selector} must define a minimum height`);
+    assert.equal(Number(rule[1]), 44, `${selector} must meet the 44px touch target`);
+  }
+});
 
 function createTestDocument() {
   function createElement(tagName) {
@@ -66,6 +86,25 @@ test("Quran catalog view shows the provider-unavailable state and retries on req
   assert.equal(findByClass(root, "quran-catalog-message").textContent, "Catalog unavailable");
   findByClass(root, "quran-catalog-retry").dispatch("click");
   assert.equal(retries, 1);
+});
+
+test("Quran catalog links to the owner-supplied mushaf PDF instead of extracting its text", () => {
+  const document = createTestDocument();
+  const root = document.createElement("main");
+
+  mountQuranCatalog({
+    root,
+    status: "ready",
+    translate: (key) => (key === "quran.mushaf.open" ? "Open mushaf PDF" : key),
+    formatNumber: String
+  });
+
+  const link = findByClass(root, "quran-catalog-mushaf-link");
+  assert.ok(link);
+  assert.equal(findByClass(link, "quran-btn-label").textContent, "Open mushaf PDF");
+  assert.equal(link.attributes.href, QURAN_MUSHAF_PDF_URL);
+  assert.equal(link.attributes.target, "_blank");
+  assert.equal(link.attributes.rel, "noopener noreferrer");
 });
 
 test("Quran catalog view renders provider names as text and omits absent metadata", () => {

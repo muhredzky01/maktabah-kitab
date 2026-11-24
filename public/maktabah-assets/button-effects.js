@@ -32,10 +32,17 @@ export function initializeButtonEffects({ document, window }) {
   let audioUnavailableReported = false;
   let audioResumeReported = false;
   let toggle = null;
+  let renderedToggleState = "";
 
   function updateToggle() {
     if (!toggle) return;
     const label = getCopy(document, muted);
+    // The document-wide MutationObserver below also sees changes we make here,
+    // so identical writes must be skipped or the observer would re-enter
+    // forever and freeze the page before the first paint.
+    const state = `${muted}|${label}`;
+    if (renderedToggleState === state) return;
+    renderedToggleState = state;
     toggle.setAttribute("aria-label", label);
     toggle.setAttribute("title", label);
     toggle.setAttribute("aria-pressed", String(!muted));
@@ -65,6 +72,7 @@ export function initializeButtonEffects({ document, window }) {
       toggle.className = "maktabah-sound-toggle";
       toggle.type = "button";
       toggle.addEventListener("click", () => setMuted(!muted));
+      renderedToggleState = "";
 
       const placement = header.querySelector(".theme-toggle") ??
         header.querySelector("#theme-toggle") ??
@@ -172,7 +180,12 @@ export function initializeButtonEffects({ document, window }) {
   document.addEventListener("change", handleChange);
   window.addEventListener("storage", handleStorage);
 
-  const treeObserver = new window.MutationObserver(mountToggle);
+  // Only re-mount when the toggle itself is missing or was removed from the
+  // document; otherwise every unrelated DOM change would rewrite the button.
+  const treeObserver = new window.MutationObserver(() => {
+    if (toggle?.isConnected) return;
+    mountToggle();
+  });
   treeObserver.observe(document.documentElement, { childList: true, subtree: true });
   const languageObserver = new window.MutationObserver(updateToggle);
   languageObserver.observe(document.documentElement, {

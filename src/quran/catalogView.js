@@ -7,6 +7,37 @@ const CATALOG_TABS = ["surah", "juz", "revelation"];
 const REVELATION_PLACES = ["all", "makkah", "madinah"];
 const DEFAULT_PROMOTED_SURAH_IDS = [2, 36, 67, 55, 56, 18, 73];
 
+// Small inline icons keep the controls scannable without an icon font or a
+// network request. They are decorative: every control keeps its text label.
+const ICONS = {
+  search: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>',
+  close: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v16l-5-3.6L7 20Z"></path></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5V21"></path></svg>',
+  mushaf: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg>',
+  sort: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"></path></svg>',
+  arrowUp: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5m0 0-6 6m6-6 6 6"></path></svg>',
+  arrowRight: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14m0 0-6-6m6 6-6 6"></path></svg>'
+};
+
+function appendIcon(document, container, markup, className = "quran-icon") {
+  const icon = createElement(document, "span", className);
+  icon.setAttribute("aria-hidden", "true");
+  if (typeof markup === "string") icon.innerHTML = markup;
+  container.append(icon);
+  return icon;
+}
+
+function activateTabButton(button, buttons, onChange) {
+  const index = buttons.indexOf(button);
+  if (index < 0) return;
+  buttons.forEach((candidate, position) => {
+    candidate.tabIndex = position === index ? 0 : -1;
+  });
+  button.focus?.();
+  onChange?.(button);
+}
+
 export function getQuranSavedItemIdentity(tab, item) {
   const isJuz = tab === "juz";
   if (!isJuz && tab !== "surah" && tab !== "revelation") return null;
@@ -161,7 +192,7 @@ function makeCatalogItem(document, item, state, {
         ? `/quran/surah/${surahId}/${targetAyah}`
         : `/quran/surah/${surahId}`;
     const label = isJuz ? translate("quran.openJuz") : translate("quran.openSurah");
-    const link = createElement(document, "a", "quran-catalog-open", label);
+    const link = createElement(document, "a", "quran-catalog-open quran-btn quran-btn-primary quran-btn-sm", label);
     link.setAttribute("href", target);
     link.setAttribute("aria-label", `${label}: ${latin}`);
     if (typeof onNavigate === "function") {
@@ -182,7 +213,7 @@ function makeCatalogItem(document, item, state, {
     const saveButton = createElement(
       document,
       "button",
-      "quran-catalog-save",
+      "quran-catalog-save quran-btn quran-btn-secondary quran-btn-sm",
       translate(saved ? "quran.saved.remove" : "quran.saved.save")
     );
     saveButton.type = "button";
@@ -220,11 +251,31 @@ function makeTabButton(document, tab, state, { translate, onChange }) {
   button.type = "button";
   button.dataset.tab = tab;
   button.setAttribute("aria-pressed", String(state.tab === tab));
+  button.tabIndex = state.tab === tab ? 0 : -1;
   button.addEventListener("click", () => {
     state.tab = tab;
     onChange({ ...state });
   });
   return button;
+}
+
+// Arrow keys move through a segmented group and select the next option, the
+// pattern screen-reader users expect from a radio-style control.
+function bindSegmentKeyboard(group, buttons) {
+  group.addEventListener?.("keydown", (event) => {
+    const index = buttons.indexOf(event.target);
+    if (index < 0) return;
+    const step = event.key === "ArrowRight" || event.key === "ArrowDown"
+      ? 1
+      : event.key === "ArrowLeft" || event.key === "ArrowUp"
+        ? -1
+        : 0;
+    if (!step) return;
+    event.preventDefault?.();
+    const next = buttons[(index + step + buttons.length) % buttons.length];
+    next.focus?.();
+    next.click?.();
+  });
 }
 
 function makePlaceButton(document, place, state, { translate, onChange }) {
@@ -237,6 +288,7 @@ function makePlaceButton(document, place, state, { translate, onChange }) {
   button.type = "button";
   button.dataset.place = place;
   button.setAttribute("aria-pressed", String(state.revelationPlace === place));
+  button.tabIndex = state.revelationPlace === place ? 0 : -1;
   button.addEventListener("click", () => {
     state.revelationPlace = place;
     onChange({ ...state });
@@ -308,28 +360,33 @@ export function mountQuranCatalog({
   const bookmarksLink = createElement(
     document,
     "a",
-    "quran-catalog-bookmarks-link",
-    translate("quran.bookmarks.title")
+    "quran-catalog-bookmarks-link quran-btn quran-btn-secondary quran-btn-sm"
   );
   bookmarksLink.setAttribute("href", "/quran/bookmarks");
 
   const tafsirLink = createElement(
     document,
     "a",
-    "quran-catalog-tafsir-link",
-    translate("quran.tafsir.open")
+    "quran-catalog-tafsir-link quran-btn quran-btn-primary quran-btn-sm"
   );
   tafsirLink.setAttribute("href", "/quran/tafsir");
 
   const mushafLink = createElement(
     document,
     "a",
-    "quran-catalog-mushaf-link",
-    translate("quran.mushaf.open")
+    "quran-catalog-mushaf-link quran-btn quran-btn-secondary quran-btn-sm"
   );
   mushafLink.setAttribute("href", QURAN_MUSHAF_PDF_URL);
   mushafLink.setAttribute("target", "_blank");
   mushafLink.setAttribute("rel", "noopener noreferrer");
+  for (const [link, markup, key] of [
+    [bookmarksLink, ICONS.bookmark, "quran.bookmarks.title"],
+    [tafsirLink, ICONS.book, "quran.tafsir.open"],
+    [mushafLink, ICONS.mushaf, "quran.mushaf.open"]
+  ]) {
+    appendIcon(document, link, markup);
+    appendText(link, "span", "quran-btn-label", translate(key));
+  }
   const headerActions = createElement(document, "nav", "quran-catalog-header-actions");
   headerActions.setAttribute("aria-label", translate("quran.title"));
   headerActions.append(bookmarksLink, tafsirLink, mushafLink);
@@ -338,35 +395,55 @@ export function mountQuranCatalog({
   const continueHost = createElement(document, "div", "quran-continue-host");
 
   const controls = createElement(document, "div", "quran-catalog-controls");
-  const searchForm = createElement(document, "form", "quran-catalog-search-form");
+  const searchForm = createElement(document, "form", "quran-catalog-search-form quran-searchbar");
   searchForm.setAttribute("role", "search");
   const searchLabel = createElement(
     document,
     "label",
-    "quran-catalog-search-label",
-    translate("quran.search.label")
+    "quran-catalog-search-label quran-searchbar-field"
   );
+  searchLabel.setAttribute("for", "quran-search-input");
+  appendText(searchLabel, "span", "visually-hidden", translate("quran.search.label"));
   const searchInput = createElement(document, "input", "quran-catalog-search");
   searchInput.type = "search";
+  searchInput.id = "quran-search-input";
   searchInput.value = state.query;
   searchInput.setAttribute("name", "q");
   searchInput.setAttribute("placeholder", translate("quran.search.placeholder"));
   searchInput.setAttribute("autocomplete", "off");
+  const searchIcon = appendIcon(document, searchLabel, ICONS.search, "quran-icon quran-searchbar-icon");
+  searchIcon.setAttribute("aria-hidden", "true");
   searchLabel.append(searchInput);
+  const searchClear = createElement(document, "button", "quran-searchbar-clear");
+  searchClear.type = "button";
+  searchClear.setAttribute("aria-label", translate("quran.search.clear"));
+  searchClear.setAttribute("title", translate("quran.search.clear"));
+  searchClear.hidden = state.query.length === 0;
+  searchClear.innerHTML = ICONS.close;
+  searchClear.addEventListener("click", () => {
+    state.query = "";
+    searchInput.value = "";
+    searchClear.hidden = true;
+    searchInput.focus?.();
+    renderResults();
+    onChange({ ...state });
+  });
+  searchLabel.append(searchClear);
   const searchSubmit = createElement(
     document,
     "button",
-    "quran-catalog-search-submit",
-    translate("quran.search.submit")
+    "quran-catalog-search-submit quran-btn quran-btn-primary"
   );
   searchSubmit.type = "submit";
+  appendIcon(document, searchSubmit, ICONS.search);
+  appendText(searchSubmit, "span", "quran-btn-label", translate("quran.search.submit"));
   searchForm.append(searchLabel, searchSubmit);
   searchForm.addEventListener("submit", (event) => {
     event?.preventDefault?.();
     if (typeof onSearchSubmit === "function") onSearchSubmit(state.query);
   });
 
-  const tabGroup = createElement(document, "div", "quran-catalog-tabs");
+  const tabGroup = createElement(document, "div", "quran-catalog-tabs quran-segmented");
   tabGroup.setAttribute("role", "group");
   tabGroup.setAttribute("aria-label", translate("quran.tab.surah"));
   const tabButtons = CATALOG_TABS.map((id) => {
@@ -382,10 +459,12 @@ export function mountQuranCatalog({
     tabGroup.append(button);
     return button;
   });
+  bindSegmentKeyboard(tabGroup, tabButtons);
 
-  const placeGroup = createElement(document, "div", "quran-catalog-places");
+  const placeGroup = createElement(document, "div", "quran-catalog-places quran-filter-chips");
   placeGroup.setAttribute("role", "group");
   placeGroup.setAttribute("aria-label", translate("quran.place.label"));
+  const placeCounts = new Map();
   const placeButtons = REVELATION_PLACES.map((place) => {
     const button = makePlaceButton(document, place, state, {
       translate,
@@ -396,20 +475,26 @@ export function mountQuranCatalog({
         onChange({ ...state });
       }
     });
+    const count = createElement(document, "span", "quran-filter-count");
+    button.append(count);
+    placeCounts.set(place, count);
     placeGroup.append(button);
     return button;
   });
+  bindSegmentKeyboard(placeGroup, placeButtons);
 
-  const sortButton = createElement(
-    document,
-    "button",
-    "quran-catalog-sort",
+  const sortButton = createElement(document, "button", "quran-catalog-sort quran-btn quran-btn-ghost quran-btn-sm");
+  sortButton.type = "button";
+  appendIcon(document, sortButton, ICONS.sort);
+  const sortLabel = appendText(
+    sortButton,
+    "span",
+    "quran-catalog-sort-label",
     translate(`quran.sort.${state.sortDirection === "asc" ? "ascending" : "descending"}`)
   );
-  sortButton.type = "button";
   sortButton.addEventListener("click", () => {
     state.sortDirection = state.sortDirection === "asc" ? "desc" : "asc";
-    sortButton.textContent = translate(
+    sortLabel.textContent = translate(
       `quran.sort.${state.sortDirection === "asc" ? "ascending" : "descending"}`
     );
     sortButton.setAttribute("aria-pressed", String(state.sortDirection === "desc"));
@@ -417,7 +502,10 @@ export function mountQuranCatalog({
     onChange({ ...state });
   });
 
-  controls.append(searchForm, tabGroup, placeGroup, sortButton);
+  const filterRow = createElement(document, "div", "quran-catalog-filter-row");
+  filterRow.append(tabGroup, placeGroup, sortButton);
+
+  controls.append(searchForm, filterRow);
 
   const historyHost = createElement(document, "div", "quran-catalog-history");
   historyHost.hidden = true;
@@ -425,6 +513,29 @@ export function mountQuranCatalog({
   const results = createElement(document, "div", "quran-catalog-results");
   results.setAttribute("aria-live", "polite");
   section.append(header, continueHost, controls, historyHost, results);
+
+  // Floating "back to top" control: out of the filter panel, only visible after
+  // the reader has scrolled past the first screen.
+  const backToTop = createElement(document, "button", "quran-back-to-top");
+  backToTop.type = "button";
+  backToTop.setAttribute("aria-label", translate("quran.backToTop"));
+  backToTop.setAttribute("title", translate("quran.backToTop"));
+  backToTop.innerHTML = ICONS.arrowUp;
+  backToTop.hidden = true;
+  backToTop.addEventListener("click", () => {
+    const view = document.defaultView ?? globalThis;
+    view.scrollTo?.({ top: 0, behavior: "smooth" });
+  });
+  section.append(backToTop);
+  const scrollView = document.defaultView;
+  if (scrollView && typeof scrollView.addEventListener === "function") {
+    const syncBackToTop = () => {
+      backToTop.hidden = (scrollView.scrollY ?? scrollView.pageYOffset ?? 0) < 360;
+    };
+    scrollView.addEventListener("scroll", syncBackToTop, { passive: true });
+    syncBackToTop();
+  }
+
   root.replaceChildren(section);
 
   function renderContinueCard() {
@@ -461,13 +572,14 @@ export function mountQuranCatalog({
       const link = createElement(
         document,
         "a",
-        "quran-continue-link",
-        translate("quran.continue.action")
+        "quran-continue-link quran-btn quran-btn-primary"
       );
       link.setAttribute(
         "href",
         `/quran/surah/${lastRead.surah}/${lastRead.ayah}`
       );
+      appendIcon(document, link, ICONS.arrowRight);
+      appendText(link, "span", "quran-btn-label", translate("quran.continue.action"));
       card.append(copy, link);
       continueHost.append(card);
       return;
@@ -488,10 +600,11 @@ export function mountQuranCatalog({
     const link = createElement(
       document,
       "a",
-      "quran-continue-link",
-      translate("quran.continue.startAction")
+      "quran-continue-link quran-btn quran-btn-primary"
     );
     link.setAttribute("href", "/quran/surah/1");
+    appendIcon(document, link, ICONS.arrowRight);
+    appendText(link, "span", "quran-btn-label", translate("quran.continue.startAction"));
     card.append(copy, link);
     continueHost.append(card);
   }
@@ -536,16 +649,32 @@ export function mountQuranCatalog({
     }
   }
 
+  function updatePlaceCounts() {
+    const chapters = Array.isArray(data.chapters) ? data.chapters : [];
+    const totals = { all: chapters.length, makkah: 0, madinah: 0 };
+    for (const chapter of chapters) {
+      const place = chapter?.revelation_place;
+      if (place === "makkah" || place === "madinah") totals[place] += 1;
+    }
+    for (const [place, node] of placeCounts) {
+      if (!node) continue;
+      node.textContent = chapters.length ? formatNumber(totals[place]) : "";
+      node.hidden = chapters.length === 0;
+    }
+  }
+
   function updatePressed() {
     for (const button of tabButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.tab === state.tab));
+      const active = button.dataset.tab === state.tab;
+      button.setAttribute("aria-pressed", String(active));
+      button.tabIndex = active ? 0 : -1;
     }
     for (const button of placeButtons) {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.place === state.revelationPlace)
-      );
+      const active = button.dataset.place === state.revelationPlace;
+      button.setAttribute("aria-pressed", String(active));
+      button.tabIndex = active ? 0 : -1;
     }
+    updatePlaceCounts();
   }
 
   function renderMessage(kind, message, withRetry = false) {
@@ -656,6 +785,7 @@ export function mountQuranCatalog({
     if (typeof next.query === "string") {
       state.query = next.query;
       searchInput.value = next.query;
+      searchClear.hidden = next.query.length === 0;
     }
     if (next.revelationPlace !== undefined &&
         REVELATION_PLACES.includes(next.revelationPlace)) {
@@ -663,7 +793,7 @@ export function mountQuranCatalog({
     }
     if (next.sortDirection !== undefined) {
       state.sortDirection = next.sortDirection === "desc" ? "desc" : "asc";
-      sortButton.textContent = translate(
+      sortLabel.textContent = translate(
         `quran.sort.${state.sortDirection === "asc" ? "ascending" : "descending"}`
       );
     }
@@ -675,6 +805,7 @@ export function mountQuranCatalog({
 
   searchInput.addEventListener("input", (event) => {
     state.query = event?.target?.value ?? "";
+    searchClear.hidden = state.query.length === 0;
     renderResults();
     onChange({ ...state });
   });

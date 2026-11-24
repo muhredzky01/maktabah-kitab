@@ -436,3 +436,27 @@ test("the Quran module never stores provider verse text and stays a lazy chunk",
   assert.match(mainSource, /import\("\.\/quran\/main\.js"\)/u);
   assert.equal(mainSource.includes('rel="preload"'), false);
 });
+
+test("Quran Arabic text uses the self-hosted Amiri Quran font from the lazy module only", async () => {
+  const css = await readFile(new URL("../src/quran/quran.css", import.meta.url), "utf8");
+  assert.match(css, /@font-face\s*\{[\s\S]*?font-family:\s*"Amiri Quran"/u);
+  assert.match(css, /url\("\.\/fonts\/amiri-quran-arabic\.woff2"\)/u);
+  assert.match(css, /--quran-arabic:\s*"Amiri Quran"/u);
+  for (const selector of [
+    ".quran-ayah-arabic",
+    ".quran-basmalah",
+    ".quran-catalog-arabic",
+    ".quran-study-arabic",
+    ".quran-compare-arabic",
+    ".quran-juz-arabic"
+  ]) {
+    const block = new RegExp(`${selector.replace(/\./gu, "\\.")}\\s*\\{[^}]*font-family:\\s*var\\(--quran-arabic\\)`, "u");
+    assert.match(css, block, `${selector} must use the Quran font`);
+  }
+
+  const shellCss = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
+  assert.equal(shellCss.includes("Amiri Quran"), false);
+
+  const license = await readFile(new URL("../src/quran/fonts/OFL.txt", import.meta.url), "utf8");
+  assert.match(license, /SIL Open Font License/u);
+});

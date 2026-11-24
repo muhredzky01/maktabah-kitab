@@ -49,6 +49,13 @@ test("tablet navigation wraps before the shared header overflows", async () => {
   assert.match(tabletRule, /\.main-nav\s*\{[^}]*width:\s*100%[^}]*order:\s*3/u);
 });
 
+test("shared catalog controls meet 44px touch targets", async () => {
+  const styles = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
+  assert.match(styles, /\.text-button\s*\{[^}]*min-height:\s*44px/u);
+  assert.match(styles, /\.subject-filter-button\s*\{[^}]*min-height:\s*44px/u);
+  assert.match(styles, /\.sort-control select\s*\{[^}]*min-height:\s*44px/u);
+});
+
 test("Kitab exposes local reading history with reopen and remove actions", () => {
   assert.match(page, /createReadingHistoryStore/u);
   assert.match(page, /id="reading-history"/u);

@@ -57,6 +57,12 @@ test("catalog toolbar wraps its controls on narrow mobile screens", () => {
   );
 });
 
+test("Dersler collection and toolbar controls meet 44px touch targets", () => {
+  assert.match(styles, /\.lesson-pill\s*\{[^}]*min-height:\s*44px/u);
+  assert.match(styles, /\.dersler-saved-toggle\s*\{[^}]*min-height:\s*44px/u);
+  assert.match(styles, /\.lesson-category select\s*\{[^}]*min-height:\s*(?:4[4-9]|[5-9]\d|\d{3,})px/u);
+});
+
 test("Dersler reserves the rendered collection height only in the tablet band", () => {
   const tabletRule = styles.match(
     /@media \(min-width:\s*721px\)\s+and\s+\(max-width:\s*980px\)\s*\{\s*\.lesson-collections\s*\{([^}]*)\}\s*\}/

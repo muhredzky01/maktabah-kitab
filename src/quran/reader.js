@@ -237,6 +237,21 @@ function createElement(document, tag, className, text) {
   return node;
 }
 
+const READER_ICONS = {
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 6-6m-6 6 6 6"></path></svg>',
+  bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v16l-5-3.6L7 20Z"></path></svg>',
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5V21"></path></svg>',
+  gear: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1"></path></svg>'
+};
+
+function appendReaderIcon(document, container, markup) {
+  const icon = createElement(document, "span", "quran-icon");
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = markup;
+  container.append(icon);
+  return icon;
+}
+
 function makeTranslationBlock(document, translation, { translate, onFootnote, showSource }) {
   const block = createElement(document, "p", "quran-ayah-translation");
   block.setAttribute("lang", "id");
@@ -555,34 +570,71 @@ export function mountQuranReader({
   const backLink = createElement(
     document,
     "a",
-    "quran-reader-back",
-    translate("quran.reader.back")
+    "quran-reader-back quran-btn quran-btn-ghost"
   );
   backLink.setAttribute("href", "/quran");
+  appendReaderIcon(document, backLink, READER_ICONS.back);
+  const backLabel = createElement(
+    document,
+    "span",
+    "quran-btn-label",
+    translate("quran.reader.back")
+  );
+  backLink.append(backLabel);
+
+  const toolbarActions = createElement(document, "div", "quran-reader-toolbar-actions");
+
   const bookmarksLink = createElement(
     document,
     "a",
-    "quran-reader-bookmarks-link",
-    translate("quran.bookmarks.title")
+    "quran-reader-bookmarks-link quran-btn quran-btn-secondary"
   );
   bookmarksLink.setAttribute("href", "/quran/bookmarks");
+  appendReaderIcon(document, bookmarksLink, READER_ICONS.bookmark);
+  const bookmarksLabel = createElement(
+    document,
+    "span",
+    "quran-btn-label",
+    translate("quran.bookmarks.title")
+  );
+  bookmarksLink.append(bookmarksLabel);
+
   const tafsirLink = createElement(
     document,
     "a",
-    "quran-reader-tafsir-link",
-    translate("quran.tafsir.open")
+    "quran-reader-tafsir-link quran-btn quran-btn-primary quran-btn-lite"
   );
   tafsirLink.setAttribute("href", "/quran/tafsir");
+  appendReaderIcon(document, tafsirLink, READER_ICONS.book);
+  const tafsirLabel = createElement(
+    document,
+    "span",
+    "quran-btn-label",
+    translate("quran.tafsir.open")
+  );
+  tafsirLink.append(tafsirLabel);
+
   const settingsButton = createElement(
     document,
     "button",
-    "quran-reader-settings-toggle",
-    translate("quran.settings.open")
+    "quran-reader-settings-toggle quran-btn quran-btn-secondary quran-settings-trigger"
   );
   settingsButton.type = "button";
   settingsButton.setAttribute("aria-expanded", "false");
   settingsButton.setAttribute("aria-controls", "quran-reader-settings");
-  toolbar.append(backLink, bookmarksLink, tafsirLink, settingsButton);
+  appendReaderIcon(document, settingsButton, READER_ICONS.gear);
+  const settingsLabel = createElement(
+    document,
+    "span",
+    "quran-btn-label",
+    translate("quran.settings.open")
+  );
+  const settingsSummary = createElement(document, "span", "quran-settings-summary");
+  settingsSummary.setAttribute("aria-hidden", "true");
+  settingsButton.append(settingsLabel, settingsSummary);
+
+  toolbarActions.append(bookmarksLink, tafsirLink, settingsButton);
+  toolbar.append(backLink, toolbarActions);
 
   const settingsPanel = createElement(document, "div", "quran-reader-settings");
   settingsPanel.id = "quran-reader-settings";
@@ -590,7 +642,7 @@ export function mountQuranReader({
   settingsPanel.setAttribute("role", "group");
   settingsPanel.setAttribute("aria-label", translate("quran.settings.open"));
 
-  // Reading mode (verse / Arabic only / translation only).
+  // Reading mode (verse / Arabic only / translation only) as a segmented control.
   const modeGroup = createElement(document, "div", "quran-reader-setting quran-reader-mode");
   modeGroup.append(createElement(
     document,
@@ -598,69 +650,120 @@ export function mountQuranReader({
     "quran-reader-setting-label",
     translate("quran.settings.mode")
   ));
+  const modeTrack = createElement(document, "div", "quran-segmented quran-mode-track");
+  const MODE_ICONS = {
+    verse: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6.6" rx="2"></rect><rect x="4" y="13.4" width="16" height="6.6" rx="2"></rect></svg>',
+    arabic: '<span class="quran-mode-glyph" lang="ar" aria-hidden="true">ع</span>',
+    translation: '<span class="quran-mode-glyph" aria-hidden="true">A</span>'
+  };
   const modeButtons = READER_MODES.map((mode) => {
-    const button = createElement(
-      document,
-      "button",
-      "quran-mode-button",
-      translate(`quran.mode.${mode}`)
-    );
+    const button = createElement(document, "button", "quran-mode-button");
     button.type = "button";
     button.dataset.mode = mode;
     button.setAttribute("aria-pressed", "false");
+    appendReaderIcon(document, button, MODE_ICONS[mode]);
+    button.append(createElement(
+      document,
+      "span",
+      "quran-mode-label",
+      translate(`quran.mode.${mode}`)
+    ));
     button.addEventListener("click", () => updatePreference("mode", mode));
-    modeGroup.append(button);
+    modeTrack.append(button);
     return button;
   });
+  modeGroup.append(modeTrack);
 
-  const arabSizeGroup = createElement(document, "div", "quran-reader-setting");
-  arabSizeGroup.append(createElement(
-    document,
-    "span",
-    "quran-reader-setting-label",
+  // Sizes use compact steppers (A- / value / A+) instead of a wide row of
+  // S/M/L/XL pills, so the panel stays on one line per setting.
+  const steppers = [];
+  function makeSizeStepper(sizeKey, sizes, labelText) {
+    const group = createElement(document, "div", "quran-reader-setting quran-size-stepper");
+    group.append(createElement(
+      document,
+      "span",
+      "quran-reader-setting-label",
+      labelText
+    ));
+    const control = createElement(document, "div", "quran-size-stepper-control");
+    const decrease = createElement(
+      document,
+      "button",
+      "quran-size-step quran-size-step-down",
+      "A-"
+    );
+    decrease.type = "button";
+    decrease.setAttribute("aria-label", translate("quran.settings.decrease"));
+    decrease.setAttribute("title", translate("quran.settings.decrease"));
+    const value = createElement(document, "span", "quran-size-value");
+    value.setAttribute("aria-live", "polite");
+    const increase = createElement(
+      document,
+      "button",
+      "quran-size-step quran-size-step-up",
+      "A+"
+    );
+    increase.type = "button";
+    increase.setAttribute("aria-label", translate("quran.settings.increase"));
+    increase.setAttribute("title", translate("quran.settings.increase"));
+    const shift = (delta) => {
+      const index = sizes.indexOf(state.preferences[sizeKey]);
+      const target = sizes[Math.min(sizes.length - 1, Math.max(0, index + delta))];
+      updatePreference(sizeKey, target);
+    };
+    decrease.addEventListener("click", () => shift(-1));
+    increase.addEventListener("click", () => shift(1));
+    control.append(decrease, value, increase);
+    group.append(control);
+    steppers.push({ sizeKey, sizes, value, decrease, increase });
+    return group;
+  }
+
+  const arabSizeGroup = makeSizeStepper(
+    "arabSize",
+    ARABIC_SIZES,
     translate("quran.settings.arabSize")
-  ));
-  const arabButtons = ARABIC_SIZES.map((size) => {
-    const button = createElement(document, "button", "quran-size-button", size);
-    button.type = "button";
-    button.dataset.size = size;
-    button.addEventListener("click", () => updatePreference("arabSize", size));
-    arabSizeGroup.append(button);
-    return button;
-  });
+  );
+  const transSizeGroup = makeSizeStepper(
+    "transSize",
+    TRANSLATION_SIZES,
+    translate("quran.settings.transSize")
+  );
 
-  const transSizeGroup = createElement(document, "div", "quran-reader-setting");
-  transSizeGroup.append(createElement(
+  const translationSetting = createElement(
+    document,
+    "div",
+    "quran-reader-setting quran-translation-setting"
+  );
+  translationSetting.append(createElement(
     document,
     "span",
     "quran-reader-setting-label",
-    translate("quran.settings.transSize")
+    translate("quran.settings.showTranslation")
   ));
-  const transButtons = TRANSLATION_SIZES.map((size) => {
-    const button = createElement(document, "button", "quran-size-button", size);
-    button.type = "button";
-    button.dataset.size = size;
-    button.addEventListener("click", () => updatePreference("transSize", size));
-    transSizeGroup.append(button);
-    return button;
-  });
-
   const translationToggle = createElement(
     document,
     "button",
-    "quran-reader-translation-toggle",
-    translate("quran.settings.showTranslation")
+    "quran-reader-translation-toggle quran-switch"
   );
   translationToggle.type = "button";
+  translationToggle.setAttribute("role", "switch");
+  translationToggle.setAttribute("aria-checked", "true");
+  const translationSwitchLabel = createElement(document, "span", "quran-switch-label");
+  const translationTrack = createElement(document, "span", "quran-switch-track");
+  translationTrack.setAttribute("aria-hidden", "true");
+  translationTrack.append(createElement(document, "span", "quran-switch-thumb"));
+  translationToggle.append(translationSwitchLabel, translationTrack);
   translationToggle.addEventListener("click", () =>
     updatePreference("showTranslation", !state.preferences.showTranslation)
   );
+  translationSetting.append(translationToggle);
 
   settingsPanel.append(
     modeGroup,
     arabSizeGroup,
     transSizeGroup,
-    translationToggle
+    translationSetting
   );
 
   const content = createElement(document, "div", "quran-reader-content");
@@ -918,17 +1021,11 @@ export function mountQuranReader({
     section.className =
       `quran-reader quran-arab-${state.preferences.arabSize} ` +
       `quran-trans-${state.preferences.transSize} quran-mode-${state.preferences.mode}`;
-    for (const button of arabButtons) {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.size === state.preferences.arabSize)
-      );
-    }
-    for (const button of transButtons) {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.size === state.preferences.transSize)
-      );
+    for (const stepper of steppers) {
+      const index = stepper.sizes.indexOf(state.preferences[stepper.sizeKey]);
+      stepper.value.textContent = state.preferences[stepper.sizeKey];
+      stepper.decrease.disabled = index <= 0;
+      stepper.increase.disabled = index >= stepper.sizes.length - 1;
     }
     for (const button of modeButtons) {
       button.setAttribute(
@@ -937,15 +1034,20 @@ export function mountQuranReader({
       );
     }
     translationToggle.setAttribute(
+      "aria-checked",
+      String(state.preferences.showTranslation)
+    );
+    translationToggle.setAttribute(
       "aria-pressed",
       String(state.preferences.showTranslation)
     );
-    translationToggle.textContent = translate(
+    translationSwitchLabel.textContent = translate(
       state.preferences.showTranslation
         ? "quran.settings.hideTranslation"
         : "quran.settings.showTranslation"
     );
-
+    settingsSummary.textContent =
+      `${translate(`quran.mode.${state.preferences.mode}`)} · ${state.preferences.arabSize}`;
   }
 
   function updatePreference(key, value) {
