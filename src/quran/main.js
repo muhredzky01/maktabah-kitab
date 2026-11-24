@@ -822,7 +822,7 @@ export function mountQuran({
           safeCall(() => store.addProgress?.(1), false);
         },
         onLoadMore() {
-          loadMoreVerses(true);
+          return loadMoreVerses(true);
         }
       });
       currentController = reader;

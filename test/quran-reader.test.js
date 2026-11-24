@@ -263,4 +263,22 @@ test("reader UI supports bookmark toggling and Study Mode", () => {
   assert.equal(tafsirLink?.getAttribute("href"), "/quran/tafsir");
   study.dispatch("keydown", { key: "Escape", preventDefault() {} });
   assert.equal(study.hidden, true);
+
+  const settings = collect(root, "quran-reader-settings")[0];
+  const settingsClose = collect(root, "quran-reader-settings-close")[0];
+  assert.ok(settingsClose, "mobile settings drawer needs a visible close button");
+  const settingsTrigger = collect(root, "quran-reader-settings-toggle")[0];
+  settingsTrigger.dispatch("click");
+  assert.equal(settings.hidden, false);
+  assert.equal(settingsTrigger.getAttribute("aria-expanded"), "true");
+  settingsClose.dispatch("click");
+  assert.equal(settings.hidden, true);
+  assert.equal(settingsTrigger.getAttribute("aria-expanded"), "false");
+
+  const pageNav = collect(root, "quran-reader-page-nav")[0];
+  const pagePrevious = collect(root, "quran-reader-page-previous")[0];
+  const pageNext = collect(root, "quran-reader-page-next")[0];
+  assert.ok(pageNav, "reader needs explicit page navigation");
+  assert.ok(pagePrevious);
+  assert.ok(pageNext);
 });

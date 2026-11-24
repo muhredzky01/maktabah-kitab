@@ -628,6 +628,27 @@
 }
 
 @media (max-width: 720px) {
+  .quran-main .quran-reader-page-nav {
+    grid-template-columns: 44px minmax(88px, 1fr) 44px;
+  }
+
+  .quran-main .quran-reader-page-previous.quran-btn,
+  .quran-main .quran-reader-page-next.quran-btn {
+    width: 44px;
+    min-width: 44px;
+    padding-inline: 0;
+    font-size: 0;
+  }
+
+  .quran-main .quran-reader-page-previous.quran-btn::before {
+    content: "‹";
+    font-size: 26px;
+  }
+
+  .quran-main .quran-reader-page-next.quran-btn::before {
+    content: "›";
+    font-size: 26px;
+  }
   .quran-main {
     width: min(100% - 24px, 960px);
     padding-top: 22px;
@@ -2657,6 +2678,37 @@ html[data-theme="dark"].quran-route .main-nav .nav-current:hover {
 
 .quran-main .quran-reader-settings[hidden] {
   display: none;
+}
+
+.quran-main .quran-reader-settings-close {
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  justify-self: end;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+}
+
+.quran-main .quran-reader-page-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.quran-main .quran-reader-page-nav[hidden] {
+  display: none;
+}
+
+.quran-main .quran-reader-page-status {
+  min-width: 92px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .quran-main .quran-reader-setting {

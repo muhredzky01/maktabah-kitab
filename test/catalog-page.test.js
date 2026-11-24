@@ -56,6 +56,24 @@ test("shared catalog controls meet 44px touch targets", async () => {
   assert.match(styles, /\.sort-control select\s*\{[^}]*min-height:\s*44px/u);
 });
 
+test("Kitab Hadith catalog includes the six supplied Google Drive sources", async () => {
+  const catalog = JSON.parse(await readFile(new URL("../src/kumpulanKitap.json", import.meta.url), "utf8"));
+  const links = catalog.filter((book) => book.sourceUrl?.includes("google.com"));
+  assert.equal(links.length, 6);
+  assert.ok(links.every((book) => book.subjectId === "hadis"));
+  assert.ok(links.every((book) => book.format === "pdf"));
+  assert.ok(links.every((book) =>
+    [
+      "16NT29ZIR4wmqo2PaqiiPjYAeL26JAUhu",
+      "1RxrNUHxb-dU4opB44YZgQtxt4zWial-M",
+      "1m7C-GO4h2Fy6UM7JqFzY4Qdb1HwmApG3",
+      "1f2wArm8U5zSadY0uqjZXAvM22qXYtrGm",
+      "1CJhgF0h87zAOPO6b_FIjuCMsj4zZc5jI",
+      "1Kb8nX4TTYNKhFWPkfEpgxbUKwSOLzYs"
+    ].some((id) => book.sourceUrl.includes(id))
+  ));
+});
+
 test("Kitab exposes local reading history with reopen and remove actions", () => {
   assert.match(page, /createReadingHistoryStore/u);
   assert.match(page, /id="reading-history"/u);

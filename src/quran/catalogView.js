@@ -371,25 +371,23 @@ export function mountQuranCatalog({
   );
   tafsirLink.setAttribute("href", "/quran/tafsir");
 
-  const mushafLink = createElement(
+  const kitabLink = createElement(
     document,
     "a",
-    "quran-catalog-mushaf-link quran-btn quran-btn-secondary quran-btn-sm"
+    "quran-catalog-kitap-link quran-btn quran-btn-secondary quran-btn-sm"
   );
-  mushafLink.setAttribute("href", QURAN_MUSHAF_PDF_URL);
-  mushafLink.setAttribute("target", "_blank");
-  mushafLink.setAttribute("rel", "noopener noreferrer");
+  kitabLink.setAttribute("href", "/index.html#katalog");
   for (const [link, markup, key] of [
     [bookmarksLink, ICONS.bookmark, "quran.bookmarks.title"],
     [tafsirLink, ICONS.book, "quran.tafsir.open"],
-    [mushafLink, ICONS.mushaf, "quran.mushaf.open"]
+    [kitabLink, ICONS.book, "navigation.catalog"]
   ]) {
     appendIcon(document, link, markup);
     appendText(link, "span", "quran-btn-label", translate(key));
   }
   const headerActions = createElement(document, "nav", "quran-catalog-header-actions");
   headerActions.setAttribute("aria-label", translate("quran.title"));
-  headerActions.append(bookmarksLink, tafsirLink, mushafLink);
+  headerActions.append(kitabLink, bookmarksLink, tafsirLink);
   header.append(headerActions);
 
   const continueHost = createElement(document, "div", "quran-continue-host");

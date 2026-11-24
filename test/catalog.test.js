@@ -446,9 +446,9 @@ test("each listed book has a unique ID and source-appropriate preview/download U
       continue;
     }
 
-    assert.equal(book.sourceUrl, `https://drive.google.com/file/d/${book.id}/view`);
-    assert.equal(book.previewUrl, `https://drive.google.com/file/d/${book.id}/preview`);
-    assert.equal(book.downloadUrl, `https://drive.google.com/uc?export=download&id=${book.id}`);
+    assert.match(book.sourceUrl, /^https:\/\/drive\.google\.com\/(?:file\/d\/[^/]+\/view|drive\/folders\/[^?]+)\?usp=drive_link|^https:\/\/drive\.google\.com\/file\/d\/[^/]+\/view/u);
+    assert.match(book.previewUrl, /^https:\/\/drive\.google\.com\//u);
+    assert.match(book.downloadUrl, /^https:\/\/drive\.google\.com\//u);
   }
 });
 

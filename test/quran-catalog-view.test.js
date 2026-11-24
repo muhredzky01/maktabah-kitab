@@ -88,7 +88,7 @@ test("Quran catalog view shows the provider-unavailable state and retries on req
   assert.equal(retries, 1);
 });
 
-test("Quran catalog links to the owner-supplied mushaf PDF instead of extracting its text", () => {
+test("Quran catalog keeps only useful header actions and links to Kitab", () => {
   const document = createTestDocument();
   const root = document.createElement("main");
 
@@ -99,12 +99,10 @@ test("Quran catalog links to the owner-supplied mushaf PDF instead of extracting
     formatNumber: String
   });
 
-  const link = findByClass(root, "quran-catalog-mushaf-link");
-  assert.ok(link);
-  assert.equal(findByClass(link, "quran-btn-label").textContent, "Open mushaf PDF");
-  assert.equal(link.attributes.href, QURAN_MUSHAF_PDF_URL);
-  assert.equal(link.attributes.target, "_blank");
-  assert.equal(link.attributes.rel, "noopener noreferrer");
+  assert.equal(findByClass(root, "quran-catalog-mushaf-link"), null);
+  const kitabLink = findByClass(root, "quran-catalog-kitap-link");
+  assert.ok(kitabLink);
+  assert.equal(kitabLink.attributes.href, "/index.html#katalog");
 });
 
 test("Quran catalog view renders provider names as text and omits absent metadata", () => {

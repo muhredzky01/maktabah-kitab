@@ -465,6 +465,7 @@ function makeAyahBlock(document, verse, preferences, options) {
   return block;
 }
 
+const QURAN_PAGE_SIZE = 20;
 const STUDY_TABS = ["ayat", "tafsir", "note"];
 const STUDY_TAB_KEYS = {
   ayat: "quran.study.tab.ayat",
@@ -512,6 +513,7 @@ export function mountQuranReader({
     preferences: getReaderPreferences(initialPreferences),
     verses: Array.isArray(verses) ? verses.slice() : [],
     hasMore,
+    pageIndex: 1,
     footnote: null,
     bookmarkedKeys: new Set(bookmarkedKeys),
     pinnedKeys: new Set(pinnedKeys),
@@ -641,6 +643,19 @@ export function mountQuranReader({
   settingsPanel.hidden = true;
   settingsPanel.setAttribute("role", "group");
   settingsPanel.setAttribute("aria-label", translate("quran.settings.open"));
+  const settingsClose = createElement(
+    document,
+    "button",
+    "quran-reader-settings-close quran-btn quran-btn-secondary",
+    translate("quran.close")
+  );
+  settingsClose.type = "button";
+  settingsClose.setAttribute("aria-label", translate("quran.close"));
+  settingsClose.addEventListener("click", () => {
+    settingsPanel.hidden = true;
+    settingsButton.setAttribute("aria-expanded", "false");
+    settingsLabel.textContent = translate("quran.settings.open");
+  });
 
   // Reading mode (verse / Arabic only / translation only) as a segmented control.
   const modeGroup = createElement(document, "div", "quran-reader-setting quran-reader-mode");
@@ -760,6 +775,7 @@ export function mountQuranReader({
   translationSetting.append(translationToggle);
 
   settingsPanel.append(
+    settingsClose,
     modeGroup,
     arabSizeGroup,
     transSizeGroup,
@@ -794,6 +810,24 @@ export function mountQuranReader({
   retryButton.addEventListener("click", () => onRetry());
 
   content.append(statusBox, list, moreButton, retryButton, announcement);
+  const pageNav = createElement(document, "nav", "quran-reader-page-nav");
+  pageNav.setAttribute("aria-label", translate("quran.reader.pageNavigation"));
+  const pagePrevious = createElement(
+    document,
+    "button",
+    "quran-reader-page-previous quran-btn quran-btn-secondary",
+    translate("quran.reader.pagePrevious")
+  );
+  pagePrevious.type = "button";
+  const pageStatus = createElement(document, "span", "quran-reader-page-status");
+  const pageNext = createElement(
+    document,
+    "button",
+    "quran-reader-page-next quran-btn quran-btn-primary",
+    translate("quran.reader.pageNext")
+  );
+  pageNext.type = "button";
+  pageNav.append(pagePrevious, pageStatus, pageNext);
 
   const footnotePanel = createElement(document, "div", "quran-footnote-panel");
   footnotePanel.hidden = true;
@@ -1003,6 +1037,7 @@ export function mountQuranReader({
     toolbar,
     settingsPanel,
     content,
+    pageNav,
     footnotePanel,
     study,
     navigation,
@@ -1147,7 +1182,9 @@ export function mountQuranReader({
 
   function renderVerses() {
     list.replaceChildren();
-    for (const verse of state.verses) {
+    const pageStart = (state.pageIndex - 1) * QURAN_PAGE_SIZE;
+    const pageVerses = state.verses.slice(pageStart, pageStart + QURAN_PAGE_SIZE);
+    for (const verse of pageVerses) {
       list.append(makeAyahBlock(document, verse, state.preferences, {
         translate,
         showTranslationSource: true,
@@ -1176,8 +1213,25 @@ export function mountQuranReader({
           : translate("quran.reader.error")
         : "";
     moreButton.hidden = !state.hasMore || status === "loading";
+    moreButton.hidden = true;
     retryButton.hidden = status !== "error";
     statusBox.hidden = !statusBox.textContent;
+
+    const loadedPageCount = Math.max(
+      1,
+      Math.ceil(state.verses.length / QURAN_PAGE_SIZE)
+    );
+    pageStatus.textContent = translate("quran.reader.pageStatus", {
+      page: formatNumber(state.pageIndex),
+      total: formatNumber(
+        state.hasMore ? loadedPageCount + 1 : loadedPageCount
+      )
+    });
+    pagePrevious.disabled = state.pageIndex <= 1;
+    pageNext.disabled =
+      state.pageIndex >= loadedPageCount && !state.hasMore;
+    pageNav.hidden =
+      state.verses.length <= QURAN_PAGE_SIZE && !state.hasMore;
 
     if (Number.isInteger(routeAyah) && !scrolledToRoute) {
       const target = list.querySelector?.(`#quran-ayah-${chapter?.id}-${routeAyah}`);
@@ -1189,12 +1243,69 @@ export function mountQuranReader({
     }
   }
 
+  async function goToReaderPage(direction) {
+    if (direction < 0 && state.pageIndex > 1) {
+      state.pageIndex -= 1;
+      renderVerses();
+      content.scrollIntoView?.({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      return;
+    }
+    if (direction > 0) {
+      const loadedPageCount = Math.ceil(state.verses.length / QURAN_PAGE_SIZE);
+      if (state.pageIndex >= loadedPageCount && state.hasMore) {
+        pageNext.disabled = true;
+        try {
+          await onLoadMore();
+        } finally {
+          pageNext.disabled = false;
+        }
+      }
+      const nextLoadedCount = Math.max(
+        1,
+        Math.ceil(state.verses.length / QURAN_PAGE_SIZE)
+      );
+      if (state.pageIndex < nextLoadedCount) {
+        state.pageIndex += 1;
+        renderVerses();
+        content.scrollIntoView?.({ block: "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      }
+    }
+  }
+
+  pagePrevious.addEventListener("click", () => void goToReaderPage(-1));
+  pageNext.addEventListener("click", () => void goToReaderPage(1));
+
+  let touchStartX = null;
+  content.addEventListener("touchstart", (event) => {
+    touchStartX = event.touches?.[0]?.clientX ?? null;
+  }, { passive: true });
+  content.addEventListener("touchend", (event) => {
+    if (touchStartX === null) return;
+    const endX = event.changedTouches?.[0]?.clientX;
+    if (!Number.isFinite(endX)) {
+      touchStartX = null;
+      return;
+    }
+    const delta = endX - touchStartX;
+    touchStartX = null;
+    if (Math.abs(delta) < 48) return;
+    if (delta < 0) void goToReaderPage(1);
+    if (delta > 0) void goToReaderPage(-1);
+  }, { passive: true });
+
   settingsButton.addEventListener("click", () => {
     settingsPanel.hidden = !settingsPanel.hidden;
     settingsButton.setAttribute("aria-expanded", String(!settingsPanel.hidden));
-    settingsButton.textContent = translate(
+    settingsLabel.textContent = translate(
       settingsPanel.hidden ? "quran.settings.open" : "quran.settings.close"
     );
+  });
+  settingsPanel.addEventListener("keydown", (event) => {
+    if (event?.key !== "Escape") return;
+    event.preventDefault?.();
+    settingsPanel.hidden = true;
+    settingsButton.setAttribute("aria-expanded", "false");
+    settingsLabel.textContent = translate("quran.settings.open");
   });
 
   const priorSurah = chapter?.id > 1 ? chapter.id - 1 : null;
