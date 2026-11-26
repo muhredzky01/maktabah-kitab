@@ -6,11 +6,24 @@ const SOURCE_KEYS = {
 };
 const LOW_CONFIDENCE_THRESHOLD = 50;
 
+const ICONS = {
+  back: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 6-6m-6 6 6 6"></path></svg>',
+  external: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-8 8"></path><path d="M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"></path></svg>'
+};
+
 function createElement(document, tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function appendIcon(document, container, markup) {
+  const icon = createElement(document, "span", "quran-icon");
+  icon.setAttribute("aria-hidden", "true");
+  icon.innerHTML = markup;
+  container.append(icon);
+  return icon;
 }
 
 function makeRoute(state) {
@@ -193,10 +206,16 @@ export function mountQuranTafsir({
     const back = createElement(
       document,
       "a",
-      "quran-tafsir-back",
-      translate("quran.reader.back")
+      "quran-tafsir-back quran-btn quran-btn-ghost"
     );
     back.setAttribute("href", "/quran");
+    appendIcon(document, back, ICONS.back);
+    back.append(createElement(
+      document,
+      "span",
+      "quran-btn-label",
+      translate("quran.reader.back")
+    ));
 
     if (part?.pdfUrl) {
       section.append(createElement(
@@ -215,12 +234,18 @@ export function mountQuranTafsir({
       const openPdf = createElement(
         document,
         "a",
-        "quran-tafsir-pdf-open",
-        translate("quran.tafsir.openPdf")
+        "quran-tafsir-pdf-open quran-btn quran-btn-secondary"
       );
       openPdf.setAttribute("href", part.pdfUrl);
       openPdf.setAttribute("target", "_blank");
       openPdf.setAttribute("rel", "noopener noreferrer");
+      appendIcon(document, openPdf, ICONS.external);
+      openPdf.append(createElement(
+        document,
+        "span",
+        "quran-btn-label",
+        translate("quran.tafsir.openPdf")
+      ));
       section.append(back, openPdf);
       root.replaceChildren(section);
 
@@ -240,6 +265,7 @@ export function mountQuranTafsir({
             console.error("Tafsir PDF reader could not be initialized.", error);
             const status = readerRoot.querySelector(".pdfjs-status");
             if (status) status.textContent = translate("reader.pdf.error");
+            readerRoot.hidden = true;
           });
       } else {
         readerRoot.hidden = true;

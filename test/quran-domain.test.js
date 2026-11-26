@@ -21,6 +21,10 @@ test("Quran references reject malformed values and impossible numeric ranges", (
 
 test("Quran routes recognize the catalog, canonical reader, aliases, and invalid paths", () => {
   assert.deepEqual(parseQuranRoute("/quran"), { type: "catalog" });
+  assert.deepEqual(parseQuranRoute("/quran/mushaf?page=604"), {
+    type: "mushaf",
+    page: 604
+  });
   assert.deepEqual(parseQuranRoute("/quran/search?q=baqarah"), {
     type: "search",
     query: "baqarah"

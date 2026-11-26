@@ -11,7 +11,10 @@ const quranMainSource = await readFile(
 );
 
 test("The Quran is a first-class navigation destination inside the shared shell", () => {
-  assert.match(mainSource, /<a href="\/quran"><span data-i18n="quran\.navigation">/u);
+  assert.match(
+    mainSource,
+    /<a href="\/quran">(?:<svg[\s\S]*?<\/svg>)?<span data-i18n="quran\.navigation">/u
+  );
   assert.match(mainSource, /class="quran-entry-card" href="\/quran"/u);
   assert.match(mainSource, /id="quran-main"/u);
   assert.match(mainSource, /import\("\.\/quran\/main\.js"\)/u);

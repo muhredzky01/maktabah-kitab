@@ -133,10 +133,10 @@ app.innerHTML = `
         <span class="brand-name">Maktabah <b>Kitab</b></span>
       </a>
       <nav class="main-nav" data-i18n-aria-label="navigation.main" aria-label="Navigasi utama">
-        <a class="nav-current" href="#katalog" aria-current="page"><span data-i18n="navigation.catalog">Katalog kitab</span></a>
-        <a href="/quran"><span data-i18n="quran.navigation">Al-Qur'an</span></a>
-        <a href="/dersler.html"><span data-i18n="navigation.dersler">Dersler</span></a>
-        <a href="/mutaalaa.html"><span data-i18n="navigation.mutaalaa">Belajar</span></a>
+        <a class="nav-current" href="/index.html#katalog" aria-current="page"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span data-i18n="navigation.catalog">Katalog kitab</span></a>
+        <a href="/quran"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg><span data-i18n="quran.navigation">Al-Qur'an</span></a>
+        <a href="/dersler.html"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="navigation.dersler">Dersler</span></a>
+        <a href="/mutaalaa.html"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h6l3 3 3-3h6v12h-6l-3 3-3-3H3Z"></path></svg><span data-i18n="navigation.mutaalaa">Belajar</span></a>
       </nav>
       <label class="locale-selector" for="locale-select">
         <span class="visually-hidden" data-i18n="language.label">${translate("language.label")}</span>
@@ -616,6 +616,27 @@ function populateSubjectFilters() {
   );
 }
 
+function makeHadithDriveCollection() {
+  const section = element("section", "hadith-drive-collection");
+  const copy = element("div", "hadith-drive-copy");
+  copy.append(element(
+    "h3",
+    "hadith-drive-title",
+    translate("subject.hadithDrive.title")
+  ));
+  copy.append(element(
+    "p",
+    "hadith-drive-text",
+    translate("subject.hadithDrive.description")
+  ));
+  const link = element("a", "hadith-drive-link", translate("subject.hadithDrive.action"));
+  link.href = "https://drive.google.com/drive/u/2/folders/16NT29ZlR4wmqo2PaqiiPjYAeL26JAUhu";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  section.append(copy, link);
+  return section;
+}
+
 function makeQuranSubjectHighlight() {
   const section = element("section", "quran-subject-highlight");
   const copy = element("div", "quran-subject-highlight-copy");
@@ -727,6 +748,9 @@ function render() {
   bookGrid.replaceChildren();
   if (selectedSubjectId === "quran") {
     bookGrid.append(makeQuranSubjectHighlight());
+  }
+  if (selectedSubjectId === "hadis") {
+    bookGrid.append(makeHadithDriveCollection());
   }
   const subjectList = selectedSubjectId ? element("ul", "subject-book-list") : null;
   bookGrid.classList.toggle("is-subject-list", Boolean(selectedSubjectId));
@@ -1303,7 +1327,7 @@ if (isQuranPath) {
   const quranRoot = document.querySelector("#quran-main");
   quranRoot.hidden = false;
   document.querySelector(".skip-link")?.setAttribute("href", "#quran-main");
-  const catalogNavLink = document.querySelector('.main-nav a[href="#katalog"]');
+  const catalogNavLink = document.querySelector('.main-nav a[href="/index.html#katalog"], .main-nav a[href="#katalog"]');
   catalogNavLink?.classList.remove("nav-current");
   catalogNavLink?.removeAttribute("aria-current");
   const quranNavLink = document.querySelector('.main-nav a[href="/quran"]');

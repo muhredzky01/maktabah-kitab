@@ -1,5 +1,8 @@
 # Laporan Fase 2–5 — Baca Lanjutan, Studi Ayat, Personalisasi Lokal, Penyempurnaan
 
+> **Untuk pekerjaan kontrol/UI terbaru (November 2026), lihat
+> `docs/quran-controls-redesign-2026-11.md`.**
+
 > **Arsip historis.** Status API/konten di bawah merekam tahap sebelum
 > instruksi sumber statis terbaru. Untuk sumber, keputusan dan kemajuan aktif,
 > lihat `docs/quran-sources.md`,

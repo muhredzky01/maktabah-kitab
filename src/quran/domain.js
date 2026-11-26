@@ -60,6 +60,13 @@ export function parseQuranRoute(path) {
   const parts = url.pathname.split("/").filter(Boolean);
   if (parts[0] !== "quran") return { type: "not-found" };
   if (parts.length === 1) return { type: "catalog" };
+  if (parts.length === 2 && parts[1] === "mushaf") {
+    const rawPage = parseNumber(url.searchParams.get("page") ?? "1");
+    if (!Number.isInteger(rawPage) || rawPage < 1 || rawPage > 604) {
+      return { type: "mushaf", page: 1 };
+    }
+    return { type: "mushaf", page: rawPage };
+  }
   if (parts.length === 2 && parts[1] === "bookmarks") {
     return { type: "bookmarks" };
   }

@@ -49,6 +49,11 @@ test("tablet navigation wraps before the shared header overflows", async () => {
   assert.match(tabletRule, /\.main-nav\s*\{[^}]*width:\s*100%[^}]*order:\s*3/u);
 });
 
+test("Quran route navigation sends Kitab to the Kitab catalog", () => {
+  assert.match(page, /href="\/index\.html#katalog"/u);
+  assert.match(page, /href="#katalog"[\s\S]*href="\/quran"/u);
+});
+
 test("shared catalog controls meet 44px touch targets", async () => {
   const styles = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
   assert.match(styles, /\.text-button\s*\{[^}]*min-height:\s*44px/u);
@@ -56,22 +61,9 @@ test("shared catalog controls meet 44px touch targets", async () => {
   assert.match(styles, /\.sort-control select\s*\{[^}]*min-height:\s*44px/u);
 });
 
-test("Kitab Hadith catalog includes the six supplied Google Drive sources", async () => {
+test("Kitab Hadith catalog does not show placeholder Google Drive entries", async () => {
   const catalog = JSON.parse(await readFile(new URL("../src/kumpulanKitap.json", import.meta.url), "utf8"));
-  const links = catalog.filter((book) => book.sourceUrl?.includes("google.com"));
-  assert.equal(links.length, 6);
-  assert.ok(links.every((book) => book.subjectId === "hadis"));
-  assert.ok(links.every((book) => book.format === "pdf"));
-  assert.ok(links.every((book) =>
-    [
-      "16NT29ZIR4wmqo2PaqiiPjYAeL26JAUhu",
-      "1RxrNUHxb-dU4opB44YZgQtxt4zWial-M",
-      "1m7C-GO4h2Fy6UM7JqFzY4Qdb1HwmApG3",
-      "1f2wArm8U5zSadY0uqjZXAvM22qXYtrGm",
-      "1CJhgF0h87zAOPO6b_FIjuCMsj4zZc5jI",
-      "1Kb8nX4TTYNKhFWPkfEpgxbUKwSOLzYs"
-    ].some((id) => book.sourceUrl.includes(id))
-  ));
+  assert.equal(catalog.filter((book) => /^Google Drive Hadis \d+$/u.test(book.title)).length, 0);
 });
 
 test("Kitab exposes local reading history with reopen and remove actions", () => {

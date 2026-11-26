@@ -330,6 +330,7 @@ export function mountQuranCatalog({
   onChange = () => {},
   onSearchSubmit,
   onClearSearchHistory,
+  onClearLastRead = () => {},
   onNavigate,
   isSavedItem = () => false,
   onToggleSaved = () => false
@@ -370,24 +371,23 @@ export function mountQuranCatalog({
     "quran-catalog-tafsir-link quran-btn quran-btn-primary quran-btn-sm"
   );
   tafsirLink.setAttribute("href", "/quran/tafsir");
-
-  const kitabLink = createElement(
+  const mushafLink = createElement(
     document,
     "a",
-    "quran-catalog-kitap-link quran-btn quran-btn-secondary quran-btn-sm"
+    "quran-catalog-mushaf-mode quran-btn quran-btn-primary quran-btn-sm"
   );
-  kitabLink.setAttribute("href", "/index.html#katalog");
+  mushafLink.setAttribute("href", "/quran/mushaf");
   for (const [link, markup, key] of [
     [bookmarksLink, ICONS.bookmark, "quran.bookmarks.title"],
     [tafsirLink, ICONS.book, "quran.tafsir.open"],
-    [kitabLink, ICONS.book, "navigation.catalog"]
+    [mushafLink, ICONS.mushaf, "quran.mushaf.openPage"]
   ]) {
     appendIcon(document, link, markup);
     appendText(link, "span", "quran-btn-label", translate(key));
   }
   const headerActions = createElement(document, "nav", "quran-catalog-header-actions");
   headerActions.setAttribute("aria-label", translate("quran.title"));
-  headerActions.append(kitabLink, bookmarksLink, tafsirLink);
+  headerActions.append(mushafLink, bookmarksLink, tafsirLink);
   header.append(headerActions);
 
   const continueHost = createElement(document, "div", "quran-continue-host");
@@ -578,7 +578,27 @@ export function mountQuranCatalog({
       );
       appendIcon(document, link, ICONS.arrowRight);
       appendText(link, "span", "quran-btn-label", translate("quran.continue.action"));
-      card.append(copy, link);
+      const actions = createElement(document, "div", "quran-continue-actions");
+      const clear = createElement(
+        document,
+        "button",
+        "quran-continue-clear quran-btn quran-btn-secondary"
+      );
+      clear.type = "button";
+      clear.append(createElement(
+        document,
+        "span",
+        "quran-btn-label",
+        translate("quran.continue.clear")
+      ));
+      clear.addEventListener("click", () => {
+        const confirmed = typeof globalThis.confirm === "function"
+          ? globalThis.confirm(translate("quran.continue.clearConfirm"))
+          : true;
+        if (confirmed) onClearLastRead();
+      });
+      actions.append(link, clear);
+      card.append(copy, actions);
       continueHost.append(card);
       return;
     }

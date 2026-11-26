@@ -1,0 +1,517 @@
+import {
+  MUSHAF_PAGE_COUNT,
+  clampMushafPage,
+  getMushafJuzPage,
+  getMushafSurahPage,
+  getMushafPageRefs
+} from "./mushafPage.js";
+
+function createElement(document, tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+let mushafPagesCache = null;
+async function fetchMushafPagesData() {
+  if (mushafPagesCache) return mushafPagesCache;
+  try {
+    const res = await fetch("/data/quran/v1/mushaf-pages.json");
+    if (res.ok) {
+      mushafPagesCache = await res.json();
+      return mushafPagesCache;
+    }
+  } catch {}
+  return null;
+}
+
+function padPage(page) {
+  return String(page).padStart(3, "0");
+}
+
+function getPageImageUrl(page) {
+  return `https://android.quran.com/data/width_1024/page${padPage(page)}.png`;
+}
+
+const preloadedPages = new Set();
+function preloadPage(page) {
+  if (page < 1 || page > MUSHAF_PAGE_COUNT || preloadedPages.has(page)) return;
+  preloadedPages.add(page);
+  const img = new Image();
+  img.src = getPageImageUrl(page);
+}
+
+export function mountQuranMushaf({
+  root,
+  chapters = [],
+  juzs = [],
+  page = 1,
+  data,
+  translate = (key) => key,
+  formatNumber = (value) => String(value),
+  onPageChange = () => {},
+  onNavigate = null
+} = {}) {
+  if (!root?.ownerDocument || !data) {
+    throw new TypeError("Pembaca mushaf Al-Qur’an tidak tersedia.");
+  }
+  const document = root.ownerDocument;
+  const urlPage = Number(
+    document.defaultView?.location?.search
+      ? new URLSearchParams(document.defaultView.location.search).get("page")
+      : null
+  );
+  let currentPage = clampMushafPage(
+    Number.isInteger(urlPage) && urlPage >= 1 ? urlPage : page
+  );
+  const verseCache = new Map();
+  let destroyed = false;
+  let renderFrame = null;
+  let keydownListener = null;
+  let pagesMetadata = null;
+
+  // Load 604 pages metadata in background
+  void fetchMushafPagesData().then((metaList) => {
+    if (metaList && !destroyed) {
+      pagesMetadata = metaList;
+      updateHeaderMetadata(currentPage);
+    }
+  });
+
+  const section = createElement(document, "section", "quran-mushaf");
+
+  // Top header
+  const header = createElement(document, "header", "quran-mushaf-header");
+  const title = createElement(document, "h1", "quran-mushaf-title", translate("quran.mushaf.title"));
+  const status = createElement(document, "p", "quran-mushaf-status");
+  header.append(title, status);
+
+  // Top toolbar
+  const toolbar = createElement(document, "div", "quran-mushaf-toolbar");
+  const back = createElement(document, "a", "quran-mushaf-back quran-btn quran-btn-ghost");
+  back.setAttribute("href", "/quran");
+  back.append(createElement(document, "span", "quran-mushaf-back-icon", "← "));
+  back.append(createElement(document, "span", "quran-btn-label", translate("quran.reader.back")));
+  if (typeof onNavigate === "function") {
+    back.addEventListener("click", (e) => {
+      e.preventDefault();
+      onNavigate("/quran");
+    });
+  }
+
+  const controls = createElement(document, "div", "quran-mushaf-controls");
+
+  // Page input
+  const pageGroup = createElement(document, "label", "quran-mushaf-jump");
+  pageGroup.append(createElement(document, "span", "", translate("quran.mushaf.page")));
+  const pageInput = createElement(document, "input", "quran-mushaf-page-input");
+  pageInput.type = "number";
+  pageInput.min = "1";
+  pageInput.max = String(MUSHAF_PAGE_COUNT);
+  pageInput.inputMode = "numeric";
+  pageInput.value = String(currentPage);
+  pageGroup.append(pageInput);
+
+  // Surah select
+  const surahGroup = createElement(document, "label", "quran-mushaf-jump");
+  surahGroup.append(createElement(document, "span", "", translate("quran.mushaf.surah")));
+  const surahSelect = createElement(document, "select", "quran-mushaf-select");
+  for (const chapter of chapters) {
+    const option = createElement(
+      document,
+      "option",
+      "",
+      `${formatNumber(chapter.id)}. ${chapter.name_latin ?? chapter.name_arabic ?? ""}`
+    );
+    option.value = String(chapter.id);
+    surahSelect.append(option);
+  }
+  surahGroup.append(surahSelect);
+
+  // Juz select
+  const juzGroup = createElement(document, "label", "quran-mushaf-jump");
+  juzGroup.append(createElement(document, "span", "", translate("quran.mushaf.juz")));
+  const juzSelect = createElement(document, "select", "quran-mushaf-select");
+  for (let juz = 1; juz <= 30; juz += 1) {
+    const option = createElement(document, "option", "", `${formatNumber(juz)}`);
+    option.value = String(juz);
+    juzSelect.append(option);
+  }
+  juzGroup.append(juzSelect);
+  controls.append(pageGroup, surahGroup, juzGroup);
+  toolbar.append(back, controls);
+
+  // Mushaf stage & viewer (book-like authentic container)
+  const stage = createElement(document, "div", "quran-mushaf-stage");
+
+  // Hotspot navigation click zones (Left = Next page, Right = Previous page in RTL Mushaf)
+  const navLeft = createElement(document, "button", "quran-mushaf-zone quran-mushaf-zone-left");
+  navLeft.type = "button";
+  navLeft.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  navLeft.innerHTML = '<span class="quran-mushaf-zone-icon" aria-hidden="true">‹</span>';
+
+  const navRight = createElement(document, "button", "quran-mushaf-zone quran-mushaf-zone-right");
+  navRight.type = "button";
+  navRight.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  navRight.innerHTML = '<span class="quran-mushaf-zone-icon" aria-hidden="true">›</span>';
+
+  // The Mushaf sheet (matches the video frame layout)
+  const sheet = createElement(document, "article", "quran-mushaf-sheet");
+
+  // Top header inside the sheet: Surah Name | Juz & Hizb info
+  const sheetHeader = createElement(document, "div", "quran-mushaf-sheet-header");
+  const sheetSurah = createElement(document, "span", "quran-mushaf-sheet-surah", "");
+  const sheetJuz = createElement(document, "span", "quran-mushaf-sheet-juz", "");
+  sheetHeader.append(sheetSurah, sheetJuz);
+
+  // Image container
+  const imgWrapper = createElement(document, "div", "quran-mushaf-img-wrapper");
+  const img = createElement(document, "img", "quran-mushaf-page-img");
+  img.alt = `Mushaf Al-Qur'an Halaman ${currentPage}`;
+  img.loading = "eager";
+  img.decoding = "async";
+
+  // Fallback verse list if image fails
+  const fallbackList = createElement(document, "div", "quran-mushaf-fallback-verses");
+  fallbackList.setAttribute("dir", "rtl");
+  fallbackList.hidden = true;
+
+  // Loading spinner indicator
+  const sheetLoader = createElement(document, "div", "quran-mushaf-sheet-loader");
+  sheetLoader.innerHTML = '<span class="quran-mushaf-spinner" aria-hidden="true"></span>';
+
+  imgWrapper.append(img, fallbackList, sheetLoader);
+
+  // Bottom footer inside sheet: Page number
+  const sheetFooter = createElement(document, "div", "quran-mushaf-sheet-footer");
+  const sheetPageNum = createElement(document, "span", "quran-mushaf-sheet-page-num", String(currentPage));
+  sheetFooter.append(sheetPageNum);
+
+  sheet.append(sheetHeader, imgWrapper, sheetFooter);
+  stage.append(navLeft, sheet, navRight);
+
+  // Bottom Pager controls (never overflows on mobile)
+  const pager = createElement(document, "nav", "quran-mushaf-pager");
+  const previous = createElement(
+    document,
+    "button",
+    "quran-mushaf-previous quran-btn quran-btn-secondary",
+    translate("quran.reader.pagePrevious")
+  );
+  previous.type = "button";
+
+  const indicator = createElement(document, "span", "quran-mushaf-indicator");
+
+  const next = createElement(
+    document,
+    "button",
+    "quran-mushaf-next quran-btn quran-btn-primary",
+    translate("quran.reader.pageNext")
+  );
+  next.type = "button";
+  pager.append(previous, indicator, next);
+
+  section.append(header, toolbar, stage, pager);
+  root.replaceChildren(section);
+
+  function getSurahAndJuzForPage(pageNumber) {
+    if (pagesMetadata && pagesMetadata[pageNumber - 1]) {
+      return pagesMetadata[pageNumber - 1];
+    }
+    // Fallback if metadata json not ready
+    let currentSurah = 1;
+    for (let s = 1; s <= 114; s++) {
+      const startP = getMushafSurahPage(chapters, s);
+      if (startP <= pageNumber) currentSurah = s;
+      else break;
+    }
+    const ch = chapters.find((c) => c.id === currentSurah);
+    return {
+      surah: currentSurah,
+      surahName: ch ? `Surah ${ch.name_latin || ch.name_arabic || ""}` : "",
+      juz: Math.min(30, Math.floor((pageNumber - 1) / 20) + 1),
+      hizb: Math.min(60, Math.floor((pageNumber - 1) / 10) + 1),
+      totalVerses: ch?.verses_count || 0
+    };
+  }
+
+  function updateHeaderMetadata(pageNumber) {
+    const meta = getSurahAndJuzForPage(pageNumber);
+    sheetSurah.textContent = meta.surahName || `Surah ${meta.surah}`;
+    const juzText = `${translate("quran.mushaf.juz")} ${formatNumber(meta.juz)}`;
+    const hizbText = meta.hizb ? ` • Hizb ${formatNumber(meta.hizb)}` : "";
+    const ayatText = meta.totalVerses ? ` • ${formatNumber(meta.totalVerses)} ayat` : "";
+    sheetJuz.textContent = `${juzText}${hizbText}${ayatText}`;
+    sheetPageNum.textContent = formatNumber(pageNumber);
+
+    if (surahSelect.value !== String(meta.surah)) {
+      surahSelect.value = String(meta.surah);
+    }
+    if (juzSelect.value !== String(meta.juz)) {
+      juzSelect.value = String(meta.juz);
+    }
+  }
+
+  async function loadVerse(surah, ayah) {
+    const p = Math.floor((ayah - 1) / 20) + 1;
+    const cacheKey = `${surah}:${p}`;
+    if (!verseCache.has(cacheKey)) {
+      verseCache.set(cacheKey, data.loadVersePage(surah, p).catch((err) => {
+        verseCache.delete(cacheKey);
+        throw err;
+      }));
+    }
+    const verses = await verseCache.get(cacheKey);
+    return verses.find((v) => v.chapterId === surah && v.ayah === ayah) ?? null;
+  }
+
+  async function renderFallbackText(pageNumber) {
+    fallbackList.hidden = false;
+    img.hidden = true;
+    fallbackList.replaceChildren(
+      createElement(document, "p", "quran-mushaf-loading", translate("quran.mushaf.loading"))
+    );
+    const refs = getMushafPageRefs(pageNumber, chapters);
+    if (!refs.length) {
+      fallbackList.replaceChildren(
+        createElement(document, "p", "quran-mushaf-empty", translate("quran.mushaf.empty"))
+      );
+      return;
+    }
+    try {
+      const verseResults = await Promise.all(refs.map((r) => loadVerse(r.surah, r.ayah)));
+      if (destroyed || currentPage !== pageNumber) return;
+      fallbackList.replaceChildren();
+      for (const verse of verseResults) {
+        if (!verse) continue;
+        const block = createElement(document, "div", "quran-mushaf-verse");
+        const arabic = createElement(document, "p", "quran-mushaf-arabic", verse.arabic);
+        arabic.setAttribute("lang", "ar");
+        arabic.setAttribute("dir", "rtl");
+        const meta = createElement(document, "span", "quran-mushaf-ayah-meta", `${formatNumber(verse.ayah)}`);
+        block.append(arabic, meta);
+        fallbackList.append(block);
+      }
+    } catch {
+      if (destroyed) return;
+      fallbackList.replaceChildren(
+        createElement(document, "p", "quran-mushaf-empty", translate("quran.mushaf.error"))
+      );
+    }
+  }
+
+  function prefetchNearby(nextPage) {
+    // Preload next and previous images
+    preloadPage(nextPage + 1);
+    preloadPage(nextPage + 2);
+    preloadPage(nextPage - 1);
+
+    // Also prefetch fallback text in background during idle
+    const schedule = globalThis.requestIdleCallback?.bind(globalThis) ??
+      ((cb) => globalThis.setTimeout(cb, 100));
+    schedule(() => {
+      if (destroyed) return;
+      for (const candidate of [nextPage + 1, nextPage - 1]) {
+        if (candidate < 1 || candidate > MUSHAF_PAGE_COUNT) continue;
+        const refs = getMushafPageRefs(candidate, chapters);
+        for (const ref of refs.slice(0, 10)) {
+          void loadVerse(ref.surah, ref.ayah).catch(() => {});
+        }
+      }
+    });
+  }
+
+  function renderPage(nextPage, direction = 0) {
+    currentPage = clampMushafPage(nextPage);
+    pageInput.value = String(currentPage);
+    previous.disabled = currentPage <= 1;
+    next.disabled = currentPage >= MUSHAF_PAGE_COUNT;
+    navRight.disabled = currentPage <= 1;
+    navLeft.disabled = currentPage >= MUSHAF_PAGE_COUNT;
+
+    indicator.textContent = translate("quran.mushaf.indicator", {
+      page: formatNumber(currentPage),
+      total: formatNumber(MUSHAF_PAGE_COUNT)
+    });
+    status.textContent = indicator.textContent;
+    onPageChange(currentPage);
+
+    document.defaultView?.history?.replaceState?.(
+      null,
+      "",
+      `/quran/mushaf?page=${currentPage}`
+    );
+
+    updateHeaderMetadata(currentPage);
+
+    // Image loading with smooth transition
+    fallbackList.hidden = true;
+    img.hidden = false;
+    sheetLoader.hidden = false;
+
+    // Apply directional animation class if direction specified
+    if (direction !== 0) {
+      sheet.classList.remove("is-sliding-next", "is-sliding-prev");
+      void sheet.offsetWidth; // force reflow
+      sheet.classList.add(direction > 0 ? "is-sliding-next" : "is-sliding-prev");
+      window.setTimeout(() => {
+        sheet.classList.remove("is-sliding-next", "is-sliding-prev");
+      }, 260);
+    }
+
+    const targetSrc = getPageImageUrl(currentPage);
+    img.onload = () => {
+      sheetLoader.hidden = true;
+    };
+    img.onerror = () => {
+      sheetLoader.hidden = true;
+      void renderFallbackText(currentPage);
+    };
+    img.src = targetSrc;
+    img.alt = `Mushaf Al-Qur'an Halaman ${currentPage}`;
+
+    prefetchNearby(currentPage);
+  }
+
+  function queueRender(nextPage, direction = 0) {
+    if (renderFrame !== null) globalThis.cancelAnimationFrame?.(renderFrame);
+    renderFrame = globalThis.requestAnimationFrame?.(() => {
+      renderFrame = null;
+      renderPage(nextPage, direction);
+    }) ?? null;
+    if (renderFrame === null) renderPage(nextPage, direction);
+  }
+
+  // Navigation handlers
+  // Note: in RTL Mushaf, Next page is to the LEFT (scroll ke kiri)
+  function goNext() {
+    if (currentPage < MUSHAF_PAGE_COUNT) queueRender(currentPage + 1, 1);
+  }
+  function goPrev() {
+    if (currentPage > 1) queueRender(currentPage - 1, -1);
+  }
+
+  previous.addEventListener("click", goPrev);
+  next.addEventListener("click", goNext);
+  navRight.addEventListener("click", goPrev);
+  navLeft.addEventListener("click", goNext);
+
+  pageInput.addEventListener("change", () => {
+    const val = Number(pageInput.value);
+    if (Number.isInteger(val)) queueRender(val, val > currentPage ? 1 : -1);
+  });
+  surahSelect.addEventListener("change", () => {
+    const p = getMushafSurahPage(chapters, surahSelect.value);
+    queueRender(p, p > currentPage ? 1 : -1);
+  });
+  juzSelect.addEventListener("change", () => {
+    const p = getMushafJuzPage(juzSelect.value);
+    queueRender(p, p > currentPage ? 1 : -1);
+  });
+
+  // Touch Swipe Gesture ("scroll ke kiri" to go to next page)
+  let touchStartX = null;
+  let touchStartY = null;
+  let touchStartTime = 0;
+  let isDragging = false;
+
+  sheet.addEventListener("touchstart", (event) => {
+    if (event.touches?.length !== 1) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+    touchStartTime = Date.now();
+    isDragging = false;
+    sheet.style.transition = "none";
+  }, { passive: true });
+
+  sheet.addEventListener("touchmove", (event) => {
+    if (touchStartX === null || event.touches?.length !== 1) return;
+    const currentX = event.touches[0].clientX;
+    const currentY = event.touches[0].clientY;
+    const deltaX = currentX - touchStartX;
+    const deltaY = currentY - touchStartY;
+
+    if (!isDragging && Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 8) {
+      isDragging = true;
+    }
+
+    if (isDragging) {
+      // 1:1 real-time finger tracking
+      // Resistance at edges (page 1 and 604)
+      let dragOffset = deltaX;
+      if ((currentPage === 1 && deltaX > 0) || (currentPage === MUSHAF_PAGE_COUNT && deltaX < 0)) {
+        dragOffset = deltaX * 0.25;
+      }
+      sheet.style.transform = `translate3d(${dragOffset}px, 0, 0)`;
+    }
+  }, { passive: true });
+
+  sheet.addEventListener("touchend", (event) => {
+    if (touchStartX === null) return;
+    const endX = event.changedTouches?.[0]?.clientX ?? touchStartX;
+    const deltaX = endX - touchStartX;
+    const elapsed = Date.now() - touchStartTime;
+    touchStartX = null;
+    touchStartY = null;
+
+    sheet.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
+    sheet.style.transform = "";
+
+    if (!isDragging && Math.abs(deltaX) < 10) return;
+    isDragging = false;
+
+    // Swipe left (negative deltaX) -> Next page
+    // Swipe right (positive deltaX) -> Previous page
+    const velocity = Math.abs(deltaX) / (elapsed || 1);
+    const threshold = velocity > 0.45 ? 25 : 50;
+
+    if (deltaX < -threshold) {
+      goNext();
+    } else if (deltaX > threshold) {
+      goPrev();
+    }
+  }, { passive: true });
+
+  // Horizontal wheel / trackpad swipe
+  let wheelTimeout = null;
+  sheet.addEventListener("wheel", (event) => {
+    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : 0;
+    if (Math.abs(delta) < 25) return;
+    event.preventDefault();
+    if (wheelTimeout) return;
+    wheelTimeout = setTimeout(() => { wheelTimeout = null; }, 300);
+    if (delta > 0) goNext();
+    else goPrev();
+  }, { passive: false });
+
+  // Keyboard navigation: ArrowLeft = next page (RTL scroll left), ArrowRight = previous page
+  keydownListener = (event) => {
+    if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "SELECT") {
+      return;
+    }
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      goNext();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      goPrev();
+    }
+  };
+  document.defaultView?.addEventListener("keydown", keydownListener);
+
+  // Initial render
+  renderPage(currentPage);
+
+  return {
+    element: section,
+    setPage(nextPage) {
+      queueRender(nextPage, nextPage > currentPage ? 1 : -1);
+    },
+    destroy() {
+      destroyed = true;
+      if (renderFrame !== null) globalThis.cancelAnimationFrame?.(renderFrame);
+      if (keydownListener) document.defaultView?.removeEventListener("keydown", keydownListener);
+    }
+  };
+}

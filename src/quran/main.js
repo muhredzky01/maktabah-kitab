@@ -345,7 +345,11 @@ export function mountQuran({
         promotedAyahBySurah: QURAN_PROMOTED_AYAH_BY_SURAH,
         isSavedItem: isCatalogItemSaved,
         onToggleSaved: toggleCatalogItemSaved,
-        onRetry: loadCatalog
+        onRetry: loadCatalog,
+        onClearLastRead() {
+          safeCall(() => store.clearReadingHistory?.(), false);
+          renderCatalog({ query });
+        }
       });
       loadCatalogData();
       return;
@@ -367,6 +371,10 @@ export function mountQuran({
       isSavedItem: isCatalogItemSaved,
       onToggleSaved: toggleCatalogItemSaved,
       onRetry: loadCatalog,
+      onClearLastRead() {
+        safeCall(() => store.clearReadingHistory?.(), false);
+        renderCatalog({ query });
+      },
       onClearSearchHistory() {
         safeCall(() => store.clearSearchHistory?.(), false);
         renderCatalog({ query });
@@ -720,6 +728,48 @@ export function mountQuran({
     await clipboard.writeText(text);
   }
 
+  async function renderMushafView(route) {
+    setDocumentMeta(
+      `${translate("quran.mushaf.title")} — Maktabah Kitab`,
+      translate("quran.mushaf.description")
+    );
+    renderLoading("quran.mushaf.loading");
+    try {
+      const [chapters, juzs, { mountQuranMushaf }] = await Promise.all([
+        ensureChapters(),
+        ensureJuzs().catch(() => juzsCache),
+        import("./mushafView.js")
+      ]);
+      const storedPage = safeCall(() => store.readMushafPage?.(), 1);
+      const initialPage = Number.isInteger(route.page) ? route.page : storedPage;
+      clearRoot();
+      currentController = mountQuranMushaf({
+        root: content,
+        chapters,
+        juzs,
+        page: initialPage,
+        data,
+        translate,
+        formatNumber,
+        onPageChange(page) {
+          safeCall(() => store.writeMushafPage?.(page), false);
+        },
+        onNavigate(url) {
+          historyImpl?.pushState?.(null, "", url);
+          currentPath = url;
+          void renderRoute();
+        }
+      });
+    } catch (error) {
+      console.error("Mode mushaf 604 halaman gagal dimuat.", error);
+      renderReaderUnavailable({
+        surah: 1,
+        ayah: 1,
+        error: errorState(error)
+      });
+    }
+  }
+
   async function renderReader({ surah, ayah = null }) {
     renderLoading("quran.reader.loading");
     let chapter;
@@ -927,6 +977,10 @@ export function mountQuran({
     }
     if (route.type === "tafsir") {
       await renderTafsirView(route);
+      return;
+    }
+    if (route.type === "mushaf") {
+      await renderMushafView(route);
       return;
     }
     if (route.type === "compare") {

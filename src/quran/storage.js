@@ -1,4 +1,5 @@
 const LAST_READ_KEY = "mk:quran:lastRead";
+const MUSHAF_PAGE_KEY = "mk:quran:mushafPage";
 const SETTINGS_KEY = "mk:quran:settings";
 const BOOKMARKS_KEY = "mk:quran:bookmarks";
 const NOTES_KEY = "mk:quran:notes";
@@ -16,6 +17,7 @@ const MAX_QUERY_LENGTH = 120;
 
 export const QURAN_STORAGE_KEYS = Object.freeze({
   lastRead: LAST_READ_KEY,
+  mushafPage: MUSHAF_PAGE_KEY,
   settings: SETTINGS_KEY,
   bookmarks: BOOKMARKS_KEY,
   notes: NOTES_KEY,
@@ -76,6 +78,7 @@ export function createQuranStore({
 } = {}) {
   let storage = null;
   let lastRead = null;
+  let mushafPage = 1;
   let settings = {};
   let bookmarks = [];
   let notes = {};
@@ -120,6 +123,11 @@ export function createQuranStore({
     } else {
       report(onStorageError, "Data bacaan Al-Qur’an tersimpan tidak valid.");
     }
+  }
+
+  const storedMushafPage = readStored(MUSHAF_PAGE_KEY);
+  if (Number.isInteger(storedMushafPage) && storedMushafPage >= 1 && storedMushafPage <= 604) {
+    mushafPage = storedMushafPage;
   }
 
   const storedSettings = readStored(SETTINGS_KEY);
@@ -229,6 +237,37 @@ export function createQuranStore({
       }
       lastRead = { surah: position.surah, ayah: position.ayah, ts: new Date().toISOString() };
       return persist(LAST_READ_KEY, lastRead);
+    },
+    readMushafPage() {
+      return mushafPage;
+    },
+    writeMushafPage(page) {
+      if (!Number.isInteger(page) || page < 1 || page > 604) return false;
+      mushafPage = page;
+      return persist(MUSHAF_PAGE_KEY, mushafPage);
+    },
+    clearReadingHistory() {
+      lastRead = null;
+      mushafPage = 1;
+      let cleared = true;
+      if (storage?.removeItem) {
+        try {
+          storage.removeItem(LAST_READ_KEY);
+          storage.removeItem(MUSHAF_PAGE_KEY);
+        } catch (error) {
+          report(onStorageError, "Gagal menghapus riwayat bacaan Al-Qur’an.", error);
+          cleared = false;
+        }
+      } else {
+        try {
+          storage?.setItem?.(LAST_READ_KEY, "null");
+          storage?.setItem?.(MUSHAF_PAGE_KEY, "1");
+        } catch (error) {
+          report(onStorageError, "Gagal menghapus riwayat bacaan Al-Qur’an.", error);
+          cleared = false;
+        }
+      }
+      return cleared;
     },
     readSettings() {
       return { ...settings };

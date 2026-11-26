@@ -616,6 +616,20 @@ export function mountQuranReader({
   );
   tafsirLink.append(tafsirLabel);
 
+  const mushafLink = createElement(
+    document,
+    "a",
+    "quran-reader-mushaf-link quran-btn quran-btn-primary quran-btn-lite"
+  );
+  mushafLink.setAttribute("href", "/quran/mushaf");
+  appendReaderIcon(document, mushafLink, READER_ICONS.book);
+  mushafLink.append(createElement(
+    document,
+    "span",
+    "quran-btn-label",
+    translate("quran.mushaf.openPage")
+  ));
+
   const settingsButton = createElement(
     document,
     "button",
@@ -635,7 +649,7 @@ export function mountQuranReader({
   settingsSummary.setAttribute("aria-hidden", "true");
   settingsButton.append(settingsLabel, settingsSummary);
 
-  toolbarActions.append(bookmarksLink, tafsirLink, settingsButton);
+  toolbarActions.append(mushafLink, bookmarksLink, tafsirLink, settingsButton);
   toolbar.append(backLink, toolbarActions);
 
   const settingsPanel = createElement(document, "div", "quran-reader-settings");

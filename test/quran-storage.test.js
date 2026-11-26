@@ -11,6 +11,9 @@ function createStorage() {
     },
     setItem(key, value) {
       values.set(key, value);
+    },
+    removeItem(key) {
+      values.delete(key);
     }
   };
 }
@@ -65,6 +68,19 @@ test("Quran guest state remains usable and reports failures when storage is unav
   assert.equal(store.writeLastRead({ surah: 36, ayah: 1 }), false);
   assert.deepEqual(store.readLastRead(), { surah: 36, ayah: 1, ts: store.readLastRead().ts });
   assert.ok(errors.length > 0);
+});
+
+test("Quran reading history can be cleared back to the initial state", () => {
+  const storage = createStorage();
+  const store = createQuranStore({ getStorage: () => storage });
+
+  assert.equal(store.writeLastRead({ surah: 2, ayah: 255 }), true);
+  assert.equal(store.writeMushafPage(604), true);
+  assert.equal(store.clearReadingHistory(), true);
+  assert.equal(store.readLastRead(), null);
+  assert.equal(store.readMushafPage(), 1);
+  assert.equal(storage.values.has("mk:quran:lastRead"), false);
+  assert.equal(storage.values.has("mk:quran:mushafPage"), false);
 });
 
 test("Quran guest state handles malformed persisted JSON without crashing", () => {

@@ -100,9 +100,35 @@ test("Quran catalog keeps only useful header actions and links to Kitab", () => 
   });
 
   assert.equal(findByClass(root, "quran-catalog-mushaf-link"), null);
-  const kitabLink = findByClass(root, "quran-catalog-kitap-link");
-  assert.ok(kitabLink);
-  assert.equal(kitabLink.attributes.href, "/index.html#katalog");
+  assert.equal(findByClass(root, "quran-catalog-kitap-link"), null);
+});
+
+test("Quran continue card exposes a clear-reading-history action", () => {
+  const document = createTestDocument();
+  const root = document.createElement("main");
+  let cleared = 0;
+
+  mountQuranCatalog({
+    root,
+    chapters: [{ id: 2, name_latin: "Al-Baqara" }],
+    status: "ready",
+    lastRead: { surah: 2, ayah: 255 },
+    translate: (key) => ({
+      "quran.continue.title": "Continue",
+      "quran.continue.action": "Continue",
+      "quran.continue.clear": "Clear history",
+      "quran.continue.clearConfirm": "Clear?",
+      "quran.openSurah": "Read",
+      "quran.noResults": "No results"
+    })[key] ?? key,
+    formatNumber: String,
+    onClearLastRead: () => { cleared += 1; }
+  });
+
+  const clear = findByClass(root, "quran-continue-clear");
+  assert.ok(clear);
+  clear.dispatch("click");
+  assert.equal(cleared, typeof globalThis.confirm === "function" ? 0 : 1);
 });
 
 test("Quran catalog view renders provider names as text and omits absent metadata", () => {

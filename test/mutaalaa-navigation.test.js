@@ -9,7 +9,7 @@ test("catalog and Dersler headers link to Mutaalaa", async () => {
   ]);
 
   assert.ok(
-    /<a href="\/mutaalaa\.html">\s*<span data-i18n="navigation\.mutaalaa">[^<]+<\/span>\s*<\/a>/u.test(catalog),
+    /<a href="\/mutaalaa\.html">(?:<svg[\s\S]*?<\/svg>)?\s*<span data-i18n="navigation\.mutaalaa">[^<]+<\/span>\s*<\/a>/u.test(catalog),
     "catalog header is missing its translated Mutaalaa link"
   );
   assert.ok(
