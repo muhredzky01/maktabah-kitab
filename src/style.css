@@ -3587,6 +3587,18 @@ select {
   transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
 }
 
+@media (max-width: 720px) {
+  .theme-toggle {
+    width: 36px;
+    min-height: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .locale-selector select {
+    line-height: 36px;
+  }
+}
+
 .theme-toggle:active { transform: translateY(2px); }
 .theme-toggle svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .theme-toggle .icon-sun,

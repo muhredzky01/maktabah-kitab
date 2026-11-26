@@ -119,12 +119,16 @@ export function mountQuranMushaf({
   const surahGroup = createElement(document, "label", "quran-mushaf-jump");
   surahGroup.append(createElement(document, "span", "", translate("quran.mushaf.surah")));
   const surahSelect = createElement(document, "select", "quran-mushaf-select");
+  const isArabicLocale = document.documentElement?.lang === "ar" || document.documentElement?.getAttribute("dir") === "rtl";
   for (const chapter of chapters) {
+    const chapterName = isArabicLocale
+      ? (chapter.name_arabic ?? chapter.name_latin ?? "")
+      : (chapter.name_latin ?? chapter.name_arabic ?? "");
     const option = createElement(
       document,
       "option",
       "",
-      `${formatNumber(chapter.id)}. ${chapter.name_latin ?? chapter.name_arabic ?? ""}`
+      `${formatNumber(chapter.id)}. ${chapterName}`
     );
     option.value = String(chapter.id);
     surahSelect.append(option);
