@@ -39,6 +39,7 @@ function preloadPage(page) {
   if (page < 1 || page > MUSHAF_PAGE_COUNT || preloadedPages.has(page)) return;
   preloadedPages.add(page);
   const img = new Image();
+  img.decoding = "async";
   img.src = getPageImageUrl(page);
 }
 
@@ -216,32 +217,41 @@ export function mountQuranMushaf({
   root.replaceChildren(section);
 
   function getSurahAndJuzForPage(pageNumber) {
+    let base = null;
     if (pagesMetadata && pagesMetadata[pageNumber - 1]) {
-      return pagesMetadata[pageNumber - 1];
+      base = pagesMetadata[pageNumber - 1];
+    } else {
+      let currentSurah = 1;
+      for (let s = 1; s <= 114; s++) {
+        const startP = getMushafSurahPage(chapters, s);
+        if (startP <= pageNumber) currentSurah = s;
+        else break;
+      }
+      base = {
+        surah: currentSurah,
+        juz: Math.min(30, Math.floor((pageNumber - 1) / 20) + 1),
+        hizb: Math.min(60, Math.floor((pageNumber - 1) / 10) + 1),
+        totalVerses: 0
+      };
     }
-    // Fallback if metadata json not ready
-    let currentSurah = 1;
-    for (let s = 1; s <= 114; s++) {
-      const startP = getMushafSurahPage(chapters, s);
-      if (startP <= pageNumber) currentSurah = s;
-      else break;
-    }
-    const ch = chapters.find((c) => c.id === currentSurah);
+    const ch = chapters.find((c) => c.id === base.surah);
+    const surahLabel = translate("quran.mushaf.surah");
+    const surahName = ch
+      ? `${surahLabel} ${ch.name_latin ?? ch.name_arabic ?? ""}`
+      : `${surahLabel} ${formatNumber(base.surah)}`;
     return {
-      surah: currentSurah,
-      surahName: ch ? `Surah ${ch.name_latin || ch.name_arabic || ""}` : "",
-      juz: Math.min(30, Math.floor((pageNumber - 1) / 20) + 1),
-      hizb: Math.min(60, Math.floor((pageNumber - 1) / 10) + 1),
-      totalVerses: ch?.verses_count || 0
+      ...base,
+      surahName,
+      totalVerses: ch?.verses_count || base.totalVerses || 0
     };
   }
 
   function updateHeaderMetadata(pageNumber) {
     const meta = getSurahAndJuzForPage(pageNumber);
-    sheetSurah.textContent = meta.surahName || `Surah ${meta.surah}`;
+    sheetSurah.textContent = meta.surahName;
     const juzText = `${translate("quran.mushaf.juz")} ${formatNumber(meta.juz)}`;
     const hizbText = meta.hizb ? ` • Hizb ${formatNumber(meta.hizb)}` : "";
-    const ayatText = meta.totalVerses ? ` • ${formatNumber(meta.totalVerses)} ayat` : "";
+    const ayatText = meta.totalVerses ? ` • ${translate("quran.verses", { count: meta.totalVerses })}` : "";
     sheetJuz.textContent = `${juzText}${hizbText}${ayatText}`;
     sheetPageNum.textContent = formatNumber(pageNumber);
 
@@ -348,7 +358,6 @@ export function mountQuranMushaf({
     // Image loading with smooth transition
     fallbackList.hidden = true;
     img.hidden = false;
-    sheetLoader.hidden = false;
 
     // Apply directional animation class if direction specified
     if (direction !== 0) {
@@ -369,7 +378,14 @@ export function mountQuranMushaf({
       void renderFallbackText(currentPage);
     };
     img.src = targetSrc;
-    img.alt = `Mushaf Al-Qur'an Halaman ${currentPage}`;
+    img.alt = `${translate("quran.mushaf.page")} ${formatNumber(currentPage)}`;
+
+    // If already cached/loaded, avoid spinner flicker for instant page turns
+    if (img.complete && img.naturalWidth > 0) {
+      sheetLoader.hidden = true;
+    } else {
+      sheetLoader.hidden = false;
+    }
 
     prefetchNearby(currentPage);
   }
