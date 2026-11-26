@@ -40,9 +40,31 @@ export function getMushafJuzPage(juz) {
   return JUZ_START_PAGES[number - 1] ?? 1;
 }
 
-export function getMushafPageRefs(page, chapters) {
+export function getMushafPageRefs(page, chapters, pagesMetadata = null) {
   const currentPage = clampMushafPage(page);
   if (!Array.isArray(chapters) || !chapters.length) return [];
+
+  if (Array.isArray(pagesMetadata) && pagesMetadata[currentPage - 1]) {
+    const meta = pagesMetadata[currentPage - 1];
+    if (meta.startVerse && meta.endVerse) {
+      const [startSurah, startAyah] = meta.startVerse.split(":").map(Number);
+      const [endSurah, endAyah] = meta.endVerse.split(":").map(Number);
+      if (Number.isInteger(startSurah) && Number.isInteger(endSurah)) {
+        const refs = [];
+        for (let s = startSurah; s <= endSurah; s += 1) {
+          const ch = chapters.find((c) => c.id === s);
+          const maxAyah = ch?.verses_count ?? 286;
+          const aStart = s === startSurah ? startAyah : 1;
+          const aEnd = s === endSurah ? endAyah : maxAyah;
+          for (let a = aStart; a <= aEnd; a += 1) {
+            refs.push({ surah: s, ayah: a });
+          }
+        }
+        if (refs.length > 0) return refs;
+      }
+    }
+  }
+
   const ayahStart = Math.floor(((currentPage - 1) * QURAN_AYAH_COUNT) / MUSHAF_PAGE_COUNT) + 1;
   const ayahEnd = Math.floor((currentPage * QURAN_AYAH_COUNT) / MUSHAF_PAGE_COUNT);
   const refs = [];

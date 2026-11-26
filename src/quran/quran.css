@@ -2464,6 +2464,7 @@ html[data-theme="dark"].quran-route .main-nav .nav-current:hover {
   box-shadow: none;
   color: var(--ink);
   font-size: 16px;
+  text-overflow: ellipsis;
 }
 
 .quran-main .quran-searchbar-field .quran-catalog-search.quran-catalog-search:focus-visible {
@@ -2605,6 +2606,30 @@ html[data-theme="dark"].quran-route .main-nav .nav-current:hover {
   grid-row: auto;
   margin-left: auto;
   justify-self: auto;
+  min-height: 42px;
+  border: 2px solid var(--q-edge);
+  border-radius: 12px;
+  background: var(--q-panel);
+  box-shadow: 0 2px 0 var(--q-edge);
+  color: var(--q-strong);
+}
+
+.quran-main .quran-catalog-sort.quran-catalog-sort:hover {
+  border-color: var(--q-strong);
+  background: var(--q-panel-soft);
+  box-shadow: 0 3px 0 var(--q-edge);
+  color: var(--q-strong);
+}
+
+.quran-main .quran-catalog-sort.quran-catalog-sort:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--q-edge);
+}
+
+.quran-main .quran-catalog-sort[aria-pressed="true"].quran-catalog-sort {
+  border-color: var(--q-strong);
+  background: var(--green-soft);
+  color: var(--q-strong);
 }
 
 .quran-main .quran-catalog-sort .quran-icon svg {
@@ -2859,19 +2884,22 @@ html[data-theme="dark"].quran-route .main-nav .nav-current:hover {
 }
 
 .quran-main .quran-mushaf-sheet.is-sliding-next {
-  animation: quran-mushaf-slide-next 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: quran-mushaf-slide-next 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 .quran-main .quran-mushaf-sheet.is-sliding-prev {
-  animation: quran-mushaf-slide-prev 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: quran-mushaf-slide-prev 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
 }
 
+/* Next page enters from the left and travels right (swipe right per Section 6). Previous page mirrors it. */
 @keyframes quran-mushaf-slide-next {
-  0% { transform: translate3d(-24px, 0, 0); opacity: 0.75; }
+  0% { transform: translate3d(-36px, 0, 0); opacity: 0.6; }
   100% { transform: translate3d(0, 0, 0); opacity: 1; }
 }
 
 @keyframes quran-mushaf-slide-prev {
-  0% { transform: translate3d(24px, 0, 0); opacity: 0.75; }
+  0% { transform: translate3d(36px, 0, 0); opacity: 0.6; }
   100% { transform: translate3d(0, 0, 0); opacity: 1; }
 }
 
@@ -3066,16 +3094,24 @@ html[data-theme="dark"] .quran-main .quran-mushaf-page-img {
 .quran-main .quran-mushaf-previous,
 .quran-main .quran-mushaf-next {
   min-height: 44px;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
+  min-width: 100px;
   max-width: 180px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding-inline: 12px;
+  padding-inline: 14px;
   font-size: 13px;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+
+.quran-main .quran-mushaf-previous .quran-btn-arrow,
+.quran-main .quran-mushaf-next .quran-btn-arrow {
+  font-size: 15px;
+  line-height: 1;
 }
 
 .quran-main .quran-mushaf-next {
@@ -3121,29 +3157,11 @@ html[data-theme="dark"] .quran-main .quran-mushaf-page-img {
     padding: 6px 12px 8px;
     font-size: 11.5px;
   }
-  /* Icon-only pager buttons on mobile – hide label text, show arrow via pseudo */
-  .quran-main .quran-mushaf-previous,
-  .quran-main .quran-mushaf-next {
-    min-width: 48px;
-    max-width: 54px;
-    flex: 0 0 54px;
-    padding-inline: 0;
-    font-size: 0;
-    overflow: hidden;
-  }
-  .quran-main .quran-mushaf-previous::before {
-    content: "›";
-    font-size: 26px;
-    line-height: 1;
-  }
-  .quran-main .quran-mushaf-next::before {
-    content: "‹";
-    font-size: 26px;
-    line-height: 1;
-  }
   .quran-main .quran-mushaf-indicator {
     flex: 1 1 auto;
     text-align: center;
+    font-size: 12px;
+    white-space: nowrap;
   }
 }
 
@@ -3154,17 +3172,32 @@ html[data-theme="dark"] .quran-main .quran-mushaf-page-img {
   }
   .quran-main .quran-mushaf-pager {
     gap: 6px;
+    padding: 0 4px;
+  }
+  .quran-main .quran-mushaf-previous,
+  .quran-main .quran-mushaf-next {
+    min-height: 42px;
+    min-width: 80px;
+    max-width: 130px;
+    padding: 0 8px;
+    font-size: 12px;
+    gap: 4px;
   }
   .quran-main .quran-mushaf-indicator {
     font-size: 11px;
     padding: 0 2px;
   }
+}
+
+@media (max-width: 350px) {
+  .quran-main .quran-mushaf-previous .quran-btn-text,
+  .quran-main .quran-mushaf-next .quran-btn-text {
+    display: none;
+  }
   .quran-main .quran-mushaf-previous,
   .quran-main .quran-mushaf-next {
-    min-height: 44px;
     min-width: 44px;
-    max-width: 52px;
-    flex: 0 0 52px;
+    padding: 0 10px;
   }
 }
 
@@ -3710,6 +3743,69 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
   }
 }
 
+/* ---- Catalog mobile polish (2026-11-26) --------------------------------
+   Full-width hero actions and a real pill for the sort toggle so no control
+   looks truncated; the search field gets a little more room on small phones. */
+
+@media (max-width: 560px) {
+  .quran-main .quran-catalog-header-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: 100%;
+    gap: 10px;
+  }
+
+  .quran-main .quran-catalog-header-actions .quran-btn.quran-btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .quran-main .quran-catalog-filter-row {
+    align-items: stretch;
+  }
+
+  .quran-main .quran-catalog-sort.quran-catalog-sort {
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 400px) {
+  .quran-main .quran-searchbar-field.quran-searchbar-field {
+    padding-inline: 38px;
+  }
+
+  .quran-main .quran-searchbar-icon.quran-searchbar-icon {
+    left: 12px;
+  }
+
+  .quran-main .quran-searchbar-clear {
+    right: 4px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .quran-main .quran-catalog-search-form.quran-searchbar {
+    gap: 8px;
+  }
+
+  .quran-main .quran-catalog-search-submit.quran-catalog-search-submit {
+    min-width: 48px;
+    padding-inline: 12px;
+  }
+}
+
+/* The shared language select is sized for its longest label; on Quran routes
+   the narrow header was clipping "Bahasa Indonesia" to "Bahasa Ind". */
+@media (min-width: 350px) and (max-width: 720px) {
+  html.quran-route .locale-selector select {
+    width: 142px;
+    max-width: 142px;
+    padding-right: 26px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .quran-main .quran-btn.quran-btn,
   .quran-main .quran-back-to-top,
@@ -3727,6 +3823,13 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
   .quran-main .quran-back-to-top:hover,
   .quran-main .quran-back-to-top:active {
     transform: none;
+  }
+
+  .quran-main .quran-mushaf-sheet,
+  .quran-main .quran-mushaf-sheet.is-sliding-next,
+  .quran-main .quran-mushaf-sheet.is-sliding-prev {
+    animation: none;
+    transition: none;
   }
 }
 

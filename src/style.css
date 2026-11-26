@@ -122,23 +122,21 @@ button, .hero-link, .lesson-link, .reader-file-link {
 [hidden] { display: none !important; }
 
 .main-nav { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-.main-nav .nav-icon {
-  display: inline-block;
-  width: 17px;
-  height: 17px;
+.main-nav .nav-icon,
+svg.nav-icon {
+  display: inline-block !important;
+  width: 18px !important;
+  height: 18px !important;
+  max-width: 18px !important;
+  max-height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
   flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.8 !important;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.main-nav .nav-icon[hidden] {
-  display: none !important;
-}
-html.quran-route .main-nav .nav-icon[hidden],
-html.quran-route .main-nav .nav-icon {
-  display: inline-block !important;
 }
 .main-nav a {
   min-height: 44px;
@@ -3918,4 +3916,110 @@ html[data-theme="dark"] dialog::backdrop {
     margin-left: 0;
     justify-content: center;
   }
+}
+
+/* Cross-catalog search discovery banner */
+.cross-catalog-discovery {
+  grid-column: 1 / -1;
+  margin-bottom: 16px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--green-edge, #cfe0c4);
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  box-shadow: 0 3px 0 var(--green-edge, #cfe0c4);
+}
+.cross-catalog-discovery-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.cross-catalog-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green-soft, #e6f4ea);
+  color: var(--green-deep, #14803a);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.cross-catalog-title {
+  font-size: 14px;
+  color: var(--green-deep, #14803a);
+}
+.cross-catalog-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cross-catalog-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--paper-deep, #f4f6f2);
+}
+.cross-catalog-item-tag {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.cross-catalog-item-tag.tag-quran {
+  background: #104326;
+  color: #fff;
+}
+.cross-catalog-item-tag.tag-dersler {
+  background: #7a5015;
+  color: #fff;
+}
+.cross-catalog-item-info {
+  flex: 1 1 180px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #1f2d26);
+}
+.cross-catalog-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  min-height: 32px;
+  border-radius: 6px;
+  background: var(--green, #1e7040);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+}
+.cross-catalog-link:hover {
+  background: var(--green-deep, #14803a);
+}
+.cross-catalog-link-secondary {
+  background: var(--surface, #fff);
+  color: var(--green-deep, #14803a);
+  border: 1px solid var(--green-edge, #cfe0c4);
+}
+.cross-catalog-link-secondary:hover {
+  background: var(--green-soft, #e6f4ea);
+}
+html[data-theme="dark"] .cross-catalog-discovery {
+  background: var(--surface);
+  border-color: #2c4a35;
+  box-shadow: 0 3px 0 #1b2e21;
+}
+html[data-theme="dark"] .cross-catalog-item {
+  background: #18281e;
+}
+html[data-theme="dark"] .cross-catalog-item-info {
+  color: #e4ebe6;
+}
+html[data-theme="dark"] .cross-catalog-link-secondary {
+  background: #1e3326;
+  color: #a3e6be;
+  border-color: #2c4a35;
 }

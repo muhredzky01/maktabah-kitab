@@ -133,10 +133,10 @@ app.innerHTML = `
         <span class="brand-name">Maktabah <b>Kitab</b></span>
       </a>
       <nav class="main-nav" data-i18n-aria-label="navigation.main" aria-label="Navigasi utama">
-        <a class="nav-current" href="/index.html#katalog" aria-current="page"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span data-i18n="navigation.catalog">Katalog kitab</span></a>
-        <a href="/quran"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg><span data-i18n="quran.navigation">Al-Qur'an</span></a>
-        <a href="/dersler.html"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="navigation.dersler">Dersler</span></a>
-        <a href="/mutaalaa.html"><svg class="nav-icon" hidden viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h6l3 3 3-3h6v12h-6l-3 3-3-3H3Z"></path></svg><span data-i18n="navigation.mutaalaa">Belajar</span></a>
+        <a class="nav-current" href="/index.html#katalog" aria-current="page"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span data-i18n="navigation.catalog">Katalog kitab</span></a>
+        <a href="/quran"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg><span data-i18n="quran.navigation">Al-Qur'an</span></a>
+        <a href="/dersler.html"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="navigation.dersler">Dersler</span></a>
+        <a href="/mutaalaa.html"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h6l3 3 3-3h6v12h-6l-3 3-3-3H3Z"></path></svg><span data-i18n="navigation.mutaalaa">Belajar</span></a>
       </nav>
       <label class="locale-selector" for="locale-select">
         <span class="visually-hidden" data-i18n="language.label">${translate("language.label")}</span>
@@ -637,6 +637,88 @@ function makeHadithDriveCollection() {
   return section;
 }
 
+const knownCrossCatalogSurahs = [
+  { id: 1, name: "Al-Fatihah", arabic: "الفاتحة", page: 1, keywords: ["fatihah", "faatiha", "pembuka"] },
+  { id: 2, name: "Al-Baqarah", arabic: "البقرة", page: 2, keywords: ["baqarah", "baqara", "sapi"] },
+  { id: 3, name: "Ali 'Imran", arabic: "آل عمران", page: 50, keywords: ["imran", "imraan", "ali imran"] },
+  { id: 4, name: "An-Nisa'", arabic: "النساء", page: 77, keywords: ["nisa", "nisaa", "wanita"] },
+  { id: 18, name: "Al-Kahf", arabic: "الكهف", page: 293, keywords: ["kahf", "gua"] },
+  { id: 36, name: "Ya-Sin", arabic: "يس", page: 440, keywords: ["yasin", "ya-sin", "yaseen"] },
+  { id: 55, name: "Ar-Rahman", arabic: "الرحمن", page: 531, keywords: ["rahman", "ar-rahman", "pemurah"] },
+  { id: 56, name: "Al-Waqi'ah", arabic: "الواقعة", page: 534, keywords: ["waqiah", "waqia", "hari kiamat"] },
+  { id: 67, name: "Al-Mulk", arabic: "الملك", page: 562, keywords: ["mulk", "kerajaan", "tabarak"] },
+  { id: 112, name: "Al-Ikhlas", arabic: "الإخلاص", page: 604, keywords: ["ikhlas", "ikhlaas", "qul huwallahu ahad"] },
+  { id: 113, name: "Al-Falaq", arabic: "الفلق", page: 604, keywords: ["falaq", "subuh"] },
+  { id: 114, name: "An-Nas", arabic: "الناس", page: 604, keywords: ["nas", "naas", "manusia"] }
+];
+
+const knownCrossCatalogLessons = [
+  { title: "Kitab Al-Quduri (Fiqih)", href: "/dersler.html", keywords: ["quduri", "kuduri", "fiqih", "fiqh"] },
+  { title: "Mektubat Kırk Mana", href: "/dersler.html", keywords: ["mektubat", "kirk mana", "mana"] },
+  { title: "Emsile (Ilmu Sharaf)", href: "/dersler.html", keywords: ["emsile", "tashrif", "sharaf", "shorof"] },
+  { title: "Talhis Al-Miftah (Balaghah)", href: "/dersler.html", keywords: ["talhis", "balaghah", "maani"] },
+  { title: "Ruang Belajar Mandiri (Muta'alaa)", href: "/mutaalaa.html", keywords: ["belajar", "mutaalaa", "dersiam"] }
+];
+
+function makeCrossCatalogSearchBox(rawQuery) {
+  if (!rawQuery || typeof rawQuery !== "string") return null;
+  const q = rawQuery.trim().toLowerCase();
+  if (q.length < 2) return null;
+
+  const matchedSurahs = knownCrossCatalogSurahs.filter((s) =>
+    s.name.toLowerCase().includes(q) ||
+    s.arabic.includes(q) ||
+    s.keywords.some((k) => k.includes(q))
+  ).slice(0, 2);
+
+  const matchedLessons = knownCrossCatalogLessons.filter((l) =>
+    l.title.toLowerCase().includes(q) ||
+    l.keywords.some((k) => k.includes(q))
+  ).slice(0, 2);
+
+  if (matchedSurahs.length === 0 && matchedLessons.length === 0) return null;
+
+  const box = element("div", "cross-catalog-discovery");
+  box.setAttribute("role", "region");
+  box.setAttribute("aria-label", "Temuan di katalog lain");
+
+  const header = element("div", "cross-catalog-discovery-header");
+  const badge = element("span", "cross-catalog-badge", "Lintas Katalog");
+  const heading = element("strong", "cross-catalog-title", "Temuan Terkait di Ekosistem Maktabah");
+  header.append(badge, heading);
+  box.append(header);
+
+  const list = element("div", "cross-catalog-items");
+  for (const s of matchedSurahs) {
+    const item = element("div", "cross-catalog-item");
+    const tag = element("span", "cross-catalog-item-tag tag-quran", "Al-Qur'an");
+    const textWrap = element("div", "cross-catalog-item-info");
+    const title = element("span", "cross-catalog-item-title", `Surah ${s.name} (${s.arabic})`);
+    const actionSurah = element("a", "cross-catalog-link", "Baca Surah");
+    actionSurah.href = `/quran/surah/${s.id}`;
+    const actionMushaf = element("a", "cross-catalog-link cross-catalog-link-secondary", `Buka Mushaf Hal. ${s.page}`);
+    actionMushaf.href = `/quran/mushaf?page=${s.page}`;
+    textWrap.append(title);
+    item.append(tag, textWrap, actionSurah, actionMushaf);
+    list.append(item);
+  }
+
+  for (const l of matchedLessons) {
+    const item = element("div", "cross-catalog-item");
+    const tag = element("span", "cross-catalog-item-tag tag-dersler", "Dersler");
+    const textWrap = element("div", "cross-catalog-item-info");
+    const title = element("span", "cross-catalog-item-title", l.title);
+    const action = element("a", "cross-catalog-link", "Buka Pelajaran ↗");
+    action.href = l.href;
+    textWrap.append(title);
+    item.append(tag, textWrap, action);
+    list.append(item);
+  }
+
+  box.append(list);
+  return box;
+}
+
 function makeQuranSubjectHighlight() {
   const section = element("section", "quran-subject-highlight");
   const copy = element("div", "quran-subject-highlight-copy");
@@ -751,6 +833,10 @@ function render() {
   }
   if (selectedSubjectId === "hadis") {
     bookGrid.append(makeHadithDriveCollection());
+  }
+  const crossCatalogCard = makeCrossCatalogSearchBox(searchInput.value);
+  if (crossCatalogCard) {
+    bookGrid.append(crossCatalogCard);
   }
   const subjectList = selectedSubjectId ? element("ul", "subject-book-list") : null;
   bookGrid.classList.toggle("is-subject-list", Boolean(selectedSubjectId));

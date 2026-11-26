@@ -151,15 +151,15 @@ export function mountQuranMushaf({
   // Mushaf stage & viewer (book-like authentic container)
   const stage = createElement(document, "div", "quran-mushaf-stage");
 
-  // Hotspot navigation click zones (Left = Next page, Right = Previous page in RTL Mushaf)
+  // Hotspot navigation click zones (Left = Previous page, Right = Next page per Section 6)
   const navLeft = createElement(document, "button", "quran-mushaf-zone quran-mushaf-zone-left");
   navLeft.type = "button";
-  navLeft.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  navLeft.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
   navLeft.innerHTML = '<span class="quran-mushaf-zone-icon" aria-hidden="true">‹</span>';
 
   const navRight = createElement(document, "button", "quran-mushaf-zone quran-mushaf-zone-right");
   navRight.type = "button";
-  navRight.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  navRight.setAttribute("aria-label", translate("quran.reader.pageNext"));
   navRight.innerHTML = '<span class="quran-mushaf-zone-icon" aria-hidden="true">›</span>';
 
   // The Mushaf sheet (matches the video frame layout)
@@ -202,20 +202,22 @@ export function mountQuranMushaf({
   const previous = createElement(
     document,
     "button",
-    "quran-mushaf-previous quran-btn quran-btn-secondary",
-    translate("quran.reader.pagePrevious")
+    "quran-mushaf-previous quran-btn quran-btn-secondary"
   );
   previous.type = "button";
+  previous.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  previous.innerHTML = `<span class="quran-btn-arrow" aria-hidden="true">←</span> <span class="quran-btn-text">${translate("quran.reader.pagePrevious")}</span>`;
 
   const indicator = createElement(document, "span", "quran-mushaf-indicator");
 
   const next = createElement(
     document,
     "button",
-    "quran-mushaf-next quran-btn quran-btn-primary",
-    translate("quran.reader.pageNext")
+    "quran-mushaf-next quran-btn quran-btn-primary"
   );
   next.type = "button";
+  next.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  next.innerHTML = `<span class="quran-btn-text">${translate("quran.reader.pageNext")}</span> <span class="quran-btn-arrow" aria-hidden="true">→</span>`;
   pager.append(previous, indicator, next);
 
   section.append(header, toolbar, stage, pager);
@@ -292,7 +294,7 @@ export function mountQuranMushaf({
     fallbackList.replaceChildren(
       createElement(document, "p", "quran-mushaf-loading", translate("quran.mushaf.loading"))
     );
-    const refs = getMushafPageRefs(pageNumber, chapters);
+    const refs = getMushafPageRefs(pageNumber, chapters, pagesMetadata);
     if (!refs.length) {
       fallbackList.replaceChildren(
         createElement(document, "p", "quran-mushaf-empty", translate("quran.mushaf.empty"))
@@ -334,7 +336,7 @@ export function mountQuranMushaf({
       if (destroyed) return;
       for (const candidate of [nextPage + 1, nextPage - 1]) {
         if (candidate < 1 || candidate > MUSHAF_PAGE_COUNT) continue;
-        const refs = getMushafPageRefs(candidate, chapters);
+        const refs = getMushafPageRefs(candidate, chapters, pagesMetadata);
         for (const ref of refs.slice(0, 10)) {
           void loadVerse(ref.surah, ref.ayah).catch(() => {});
         }
@@ -347,8 +349,8 @@ export function mountQuranMushaf({
     pageInput.value = String(currentPage);
     previous.disabled = currentPage <= 1;
     next.disabled = currentPage >= MUSHAF_PAGE_COUNT;
-    navRight.disabled = currentPage <= 1;
-    navLeft.disabled = currentPage >= MUSHAF_PAGE_COUNT;
+    navLeft.disabled = currentPage <= 1;
+    navRight.disabled = currentPage >= MUSHAF_PAGE_COUNT;
 
     indicator.textContent = translate("quran.mushaf.indicator", {
       page: formatNumber(currentPage),
@@ -427,8 +429,8 @@ export function mountQuranMushaf({
 
   previous.addEventListener("click", goPrev);
   next.addEventListener("click", goNext);
-  navRight.addEventListener("click", goPrev);
-  navLeft.addEventListener("click", goNext);
+  navLeft.addEventListener("click", goPrev);
+  navRight.addEventListener("click", goNext);
 
   pageInput.addEventListener("change", () => {
     const val = Number(pageInput.value);
@@ -443,7 +445,9 @@ export function mountQuranMushaf({
     queueRender(p, p > currentPage ? 1 : -1);
   });
 
-  // Touch Swipe Gesture ("scroll ke kiri" to go to next page)
+  // Touch Swipe Gesture per Section 6:
+  // Swipe ke kiri (←)  : Kembali ke halaman sebelumnya (goPrev / direction -1)
+  // Swipe ke kanan (→) : Membuka halaman berikutnya (goNext / direction 1)
   let touchStartX = null;
   let touchStartY = null;
   let touchStartTime = 0;
@@ -471,9 +475,9 @@ export function mountQuranMushaf({
 
     if (isDragging) {
       // 1:1 real-time finger tracking
-      // Resistance at edges (page 1 and 604)
+      // Resistance at edges (page 1 swipe-left and 604 swipe-right)
       let dragOffset = deltaX;
-      if ((currentPage === 1 && deltaX > 0) || (currentPage === MUSHAF_PAGE_COUNT && deltaX < 0)) {
+      if ((currentPage === 1 && deltaX < 0) || (currentPage === MUSHAF_PAGE_COUNT && deltaX > 0)) {
         dragOffset = deltaX * 0.25;
       }
       sheet.style.transform = `translate3d(${dragOffset}px, 0, 0)`;
@@ -503,9 +507,10 @@ export function mountQuranMushaf({
       return;
     }
 
-    // Continue the gesture in the swipe direction, then bring the new page in
-    // from the opposite edge: every "next" turn travels left, "previous" right.
-    const exitOffset = deltaX - direction * 28;
+    // Continue the gesture in the swipe direction:
+    // deltaX < 0 (left swipe, prev page): exit to the left
+    // deltaX > 0 (right swipe, next page): exit to the right
+    const exitOffset = deltaX + (direction > 0 ? 28 : -28);
     sheet.style.transition =
       "transform 0.11s cubic-bezier(0.4, 0, 1, 1), opacity 0.11s linear";
     sheet.style.transform = `translate3d(${exitOffset}px, 0, 0)`;
@@ -536,15 +541,16 @@ export function mountQuranMushaf({
     }
     isDragging = false;
 
-    // Swipe left (negative deltaX) -> Next page
-    // Swipe right (positive deltaX) -> Previous page
+    // Per Section 6:
+    // Swipe ke kiri (negative deltaX) -> Kembali ke halaman sebelumnya (-1)
+    // Swipe ke kanan (positive deltaX) -> Membuka halaman berikutnya (+1)
     const velocity = Math.abs(deltaX) / (elapsed || 1);
     const threshold = velocity > 0.45 ? 25 : 50;
 
     if (deltaX < -threshold) {
-      commitPageTurn(1, deltaX);
-    } else if (deltaX > threshold) {
       commitPageTurn(-1, deltaX);
+    } else if (deltaX > threshold) {
+      commitPageTurn(1, deltaX);
     } else {
       sheet.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
       sheet.style.transform = "";
@@ -561,7 +567,9 @@ export function mountQuranMushaf({
     sheet.style.opacity = "";
   }, { passive: true });
 
-  // Horizontal wheel / trackpad swipe
+  // Horizontal wheel / trackpad swipe:
+  // Scroll left (negative delta) -> Previous page
+  // Scroll right (positive delta) -> Next page
   let wheelTimeout = null;
   sheet.addEventListener("wheel", (event) => {
     const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : 0;
@@ -573,17 +581,19 @@ export function mountQuranMushaf({
     else goPrev();
   }, { passive: false });
 
-  // Keyboard navigation: ArrowLeft = next page (RTL scroll left), ArrowRight = previous page
+  // Keyboard navigation per Section 6:
+  // ArrowLeft = Halaman sebelumnya (goPrev)
+  // ArrowRight = Halaman berikutnya (goNext)
   keydownListener = (event) => {
     if (document.activeElement?.tagName === "INPUT" || document.activeElement?.tagName === "SELECT") {
       return;
     }
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      goNext();
+      goPrev();
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
-      goPrev();
+      goNext();
     }
   };
   document.defaultView?.addEventListener("keydown", keydownListener);
