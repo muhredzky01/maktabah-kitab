@@ -619,21 +619,36 @@ function populateSubjectFilters() {
 function makeHadithDriveCollection() {
   const section = element("section", "hadith-drive-collection");
   const copy = element("div", "hadith-drive-copy");
-  copy.append(element(
-    "h3",
-    "hadith-drive-title",
-    translate("subject.hadithDrive.title")
-  ));
+  const titleEl = element("h3", "hadith-drive-title");
+  titleEl.innerHTML = translate("subject.hadithDrive.title");
+  copy.append(titleEl);
   copy.append(element(
     "p",
     "hadith-drive-text",
     translate("subject.hadithDrive.description")
   ));
-  const link = element("a", "hadith-drive-link", translate("subject.hadithDrive.action"));
-  link.href = "https://drive.google.com/drive/u/2/folders/16NT29ZlR4wmqo2PaqiiPjYAeL26JAUhu";
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  section.append(copy, link);
+  section.append(copy);
+
+  // Stats pills
+  const stats = element("div", "hadith-drive-stats");
+  const hadisCount = books.filter((b) => b.subjectId === "hadis").length;
+  const usulHadisCount = books.filter((b) => b.subjectId === "usul-hadis").length;
+  const totalHadis = hadisCount + usulHadisCount;
+
+  const statPill = element("span", "hadith-stat-pill");
+  statPill.textContent = translate("subject.hadithDrive.statBooks", { count: formatNumber(totalHadis) });
+  stats.append(statPill);
+
+  const categories = [
+    { key: "hadis-koleksi", label: translate("subject.hadithDrive.catKoleksi") },
+    { key: "hadis-syarah", label: translate("subject.hadithDrive.catSyarah") },
+    { key: "usul-hadis", label: translate("subject.usul-hadis") }
+  ];
+  categories.forEach(({ label }) => {
+    const pill = element("span", "hadith-cat-pill", label);
+    stats.append(pill);
+  });
+  section.append(stats);
   return section;
 }
 
