@@ -69,6 +69,7 @@ export function mountQuranMushaf({
   const verseCache = new Map();
   let destroyed = false;
   let renderFrame = null;
+  let slideToken = 0;
   let keydownListener = null;
   let pagesMetadata = null;
 
@@ -236,8 +237,12 @@ export function mountQuranMushaf({
     }
     const ch = chapters.find((c) => c.id === base.surah);
     const surahLabel = translate("quran.mushaf.surah");
+    const isArabic = document.documentElement?.lang === "ar" || document.documentElement?.getAttribute("dir") === "rtl";
+    const namePart = isArabic
+      ? (ch?.name_arabic || ch?.name_latin || "")
+      : (ch?.name_latin || ch?.name_arabic || "");
     const surahName = ch
-      ? `${surahLabel} ${ch.name_latin ?? ch.name_arabic ?? ""}`
+      ? `${surahLabel} ${namePart}`
       : `${surahLabel} ${formatNumber(base.surah)}`;
     return {
       ...base,
@@ -250,7 +255,8 @@ export function mountQuranMushaf({
     const meta = getSurahAndJuzForPage(pageNumber);
     sheetSurah.textContent = meta.surahName;
     const juzText = `${translate("quran.mushaf.juz")} ${formatNumber(meta.juz)}`;
-    const hizbText = meta.hizb ? ` • Hizb ${formatNumber(meta.hizb)}` : "";
+    const hizbLabel = translate("quran.mushaf.hizb");
+    const hizbText = meta.hizb ? ` • ${hizbLabel} ${formatNumber(meta.hizb)}` : "";
     const ayatText = meta.totalVerses ? ` • ${translate("quran.verses", { count: meta.totalVerses })}` : "";
     sheetJuz.textContent = `${juzText}${hizbText}${ayatText}`;
     sheetPageNum.textContent = formatNumber(pageNumber);
@@ -361,12 +367,19 @@ export function mountQuranMushaf({
 
     // Apply directional animation class if direction specified
     if (direction !== 0) {
+      const token = ++slideToken;
       sheet.classList.remove("is-sliding-next", "is-sliding-prev");
       void sheet.offsetWidth; // force reflow
       sheet.classList.add(direction > 0 ? "is-sliding-next" : "is-sliding-prev");
       window.setTimeout(() => {
+        if (token !== slideToken) return;
         sheet.classList.remove("is-sliding-next", "is-sliding-prev");
-      }, 260);
+        if (touchStartX === null && !isDragging) {
+          sheet.style.transition = "";
+          sheet.style.transform = "";
+          sheet.style.opacity = "";
+        }
+      }, 280);
     }
 
     const targetSrc = getPageImageUrl(currentPage);
@@ -463,6 +476,46 @@ export function mountQuranMushaf({
     }
   }, { passive: true });
 
+  function prefersReducedMotion() {
+    return Boolean(
+      document.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+    );
+  }
+
+  function commitPageTurn(direction, deltaX) {
+    const nextPage = direction > 0 ? currentPage + 1 : currentPage - 1;
+    if (nextPage < 1 || nextPage > MUSHAF_PAGE_COUNT) {
+      sheet.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
+      return;
+    }
+
+    if (prefersReducedMotion()) {
+      sheet.style.transition = "none";
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
+      renderPage(nextPage, direction);
+      return;
+    }
+
+    // Continue the gesture in the swipe direction, then bring the new page in
+    // from the opposite edge: every "next" turn travels left, "previous" right.
+    const exitOffset = deltaX - direction * 28;
+    sheet.style.transition =
+      "transform 0.11s cubic-bezier(0.4, 0, 1, 1), opacity 0.11s linear";
+    sheet.style.transform = `translate3d(${exitOffset}px, 0, 0)`;
+    sheet.style.opacity = "0";
+
+    window.setTimeout(() => {
+      if (destroyed) return;
+      sheet.style.transition = "none";
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
+      renderPage(nextPage, direction);
+    }, 110);
+  }
+
   sheet.addEventListener("touchend", (event) => {
     if (touchStartX === null) return;
     const endX = event.changedTouches?.[0]?.clientX ?? touchStartX;
@@ -471,10 +524,12 @@ export function mountQuranMushaf({
     touchStartX = null;
     touchStartY = null;
 
-    sheet.style.transition = "transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)";
-    sheet.style.transform = "";
-
-    if (!isDragging && Math.abs(deltaX) < 10) return;
+    if (!isDragging && Math.abs(deltaX) < 10) {
+      sheet.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
+      return;
+    }
     isDragging = false;
 
     // Swipe left (negative deltaX) -> Next page
@@ -483,10 +538,23 @@ export function mountQuranMushaf({
     const threshold = velocity > 0.45 ? 25 : 50;
 
     if (deltaX < -threshold) {
-      goNext();
+      commitPageTurn(1, deltaX);
     } else if (deltaX > threshold) {
-      goPrev();
+      commitPageTurn(-1, deltaX);
+    } else {
+      sheet.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+      sheet.style.transform = "";
+      sheet.style.opacity = "";
     }
+  }, { passive: true });
+
+  sheet.addEventListener("touchcancel", () => {
+    touchStartX = null;
+    touchStartY = null;
+    isDragging = false;
+    sheet.style.transition = "transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)";
+    sheet.style.transform = "";
+    sheet.style.opacity = "";
   }, { passive: true });
 
   // Horizontal wheel / trackpad swipe
