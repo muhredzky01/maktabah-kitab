@@ -508,9 +508,11 @@ export function mountQuranCatalog({
   const historyHost = createElement(document, "div", "quran-catalog-history");
   historyHost.hidden = true;
 
+  const tafsirHost = createElement(document, "div", "quran-tafsir-host");
+
   const results = createElement(document, "div", "quran-catalog-results");
   results.setAttribute("aria-live", "polite");
-  section.append(header, continueHost, controls, historyHost, results);
+  section.append(header, continueHost, tafsirHost, controls, historyHost, results);
 
   // Floating "back to top" control: out of the filter panel, only visible after
   // the reader has scrolled past the first screen.
@@ -627,6 +629,120 @@ export function mountQuranCatalog({
     continueHost.append(card);
   }
 
+  function renderTafsirSection() {
+    tafsirHost.replaceChildren();
+    if (data.status !== "ready") return;
+
+    const tafsirItems = [
+      {
+        sourceId: "tabari",
+        titleKey: "quran.tafsir.tabariTitle",
+        arabicKey: "quran.tafsir.tabariArabic",
+        authorKey: "quran.tafsir.tabariAuthor",
+        metaKey: "quran.tafsir.tabariMeta",
+        url: "/quran/tafsir?source=tabari&volume=1&part=1&page=1",
+        tone: "gold",
+        badge: "26 Jilid"
+      },
+      {
+        sourceId: "qurtubi",
+        titleKey: "quran.tafsir.qurtubiTitle",
+        arabicKey: "quran.tafsir.qurtubiArabic",
+        authorKey: "quran.tafsir.qurtubiAuthor",
+        metaKey: "quran.tafsir.qurtubiMeta",
+        url: "/quran/tafsir?source=qurtubi&volume=1&part=1&page=1",
+        tone: "green",
+        badge: "20 Jilid"
+      },
+      {
+        sourceId: "ibn-kathir",
+        titleKey: "quran.tafsir.ibnKathirTitle",
+        arabicKey: "quran.tafsir.ibnKathirArabic",
+        authorKey: "quran.tafsir.ibnKathirAuthor",
+        metaKey: "quran.tafsir.ibnKathirMeta",
+        url: "/quran/tafsir?source=ibn-kathir&volume=1&part=1&page=1",
+        tone: "teal",
+        badge: "8 Jilid / 38 Bagian"
+      }
+    ];
+
+    const q = typeof state.query === "string" ? state.query.trim().toLowerCase() : "";
+    const filtered = q
+      ? tafsirItems.filter((item) => {
+          const t = translate(item.titleKey).toLowerCase();
+          const ar = translate(item.arabicKey);
+          const au = translate(item.authorKey).toLowerCase();
+          return t.includes(q) || ar.includes(q) || au.includes(q) || "tafsir".includes(q);
+        })
+      : tafsirItems;
+
+    if (q && !filtered.length) {
+      tafsirHost.hidden = true;
+      return;
+    }
+    tafsirHost.hidden = false;
+
+    const sectionEl = createElement(document, "section", "quran-tafsir-overview");
+    const overviewHeader = createElement(document, "div", "quran-tafsir-overview-header");
+    const overviewTitle = createElement(
+      document,
+      "h2",
+      "quran-tafsir-overview-title",
+      translate("quran.tafsirSection.title")
+    );
+    const overviewDesc = createElement(
+      document,
+      "p",
+      "quran-tafsir-overview-desc",
+      translate("quran.tafsirSection.description")
+    );
+    overviewHeader.append(overviewTitle, overviewDesc);
+    sectionEl.append(overviewHeader);
+
+    const grid = createElement(document, "div", "quran-tafsir-cards-grid");
+    for (const item of filtered) {
+      const card = createElement(document, "article", `quran-tafsir-card quran-tafsir-card-${item.tone}`);
+      card.setAttribute("data-source-id", item.sourceId);
+
+      const cover = createElement(document, "div", "quran-tafsir-card-cover");
+      const coverArabic = createElement(document, "span", "quran-tafsir-card-cover-arabic", translate(item.arabicKey));
+      coverArabic.setAttribute("dir", "rtl");
+      coverArabic.setAttribute("lang", "ar");
+      const badge = createElement(document, "span", "quran-tafsir-card-badge", item.badge);
+      cover.append(badge, coverArabic);
+
+      const body = createElement(document, "div", "quran-tafsir-card-body");
+      const itemTitle = createElement(document, "h3", "quran-tafsir-card-title", translate(item.titleKey));
+      const author = createElement(document, "p", "quran-tafsir-card-author", translate(item.authorKey));
+      const meta = createElement(document, "p", "quran-tafsir-card-meta", translate(item.metaKey));
+      body.append(itemTitle, author, meta);
+
+      const action = createElement(document, "div", "quran-tafsir-card-action");
+      const link = createElement(
+        document,
+        "a",
+        "quran-tafsir-card-btn quran-btn quran-btn-primary quran-btn-sm",
+        translate("quran.tafsir.readBook")
+      );
+      link.setAttribute("href", item.url);
+      link.setAttribute("aria-label", `${translate("quran.tafsir.readBook")}: ${translate(item.titleKey)}`);
+      if (typeof onNavigate === "function") {
+        link.addEventListener("click", (event) => {
+          if (event?.preventDefault) {
+            event.preventDefault();
+            onNavigate(item.url);
+          }
+        });
+      }
+      action.append(link);
+
+      card.append(cover, body, action);
+      grid.append(card);
+    }
+    sectionEl.append(grid);
+    tafsirHost.append(sectionEl);
+  }
+
   function renderHistory() {
     historyHost.replaceChildren();
     const entries = history.filter((entry) =>
@@ -716,6 +832,7 @@ export function mountQuranCatalog({
   }
 
   function renderResults() {
+    renderTafsirSection();
     const selection = selectQuranCatalog({
       chapters: data.chapters,
       juzs: data.juzs,

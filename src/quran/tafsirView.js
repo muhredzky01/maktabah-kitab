@@ -264,11 +264,41 @@ export function mountQuranTafsir({
             if (destroyed) return;
             console.error("Tafsir PDF reader could not be initialized.", error);
             const status = readerRoot.querySelector(".pdfjs-status");
-            if (status) status.textContent = translate("reader.pdf.error");
-            readerRoot.hidden = true;
+            if (status) {
+              status.textContent = translate("reader.pdf.error");
+            }
+            const fallback = createElement(document, "div", "quran-tafsir-pdf-fallback");
+            fallback.append(createElement(
+              document,
+              "p",
+              "quran-tafsir-pdf-fallback-msg",
+              translate("reader.pdf.error")
+            ));
+            const openDirect = createElement(
+              document,
+              "a",
+              "quran-btn quran-btn-primary quran-tafsir-fallback-btn",
+              translate("quran.tafsir.openPdf")
+            );
+            openDirect.setAttribute("href", part.pdfUrl);
+            openDirect.setAttribute("target", "_blank");
+            openDirect.setAttribute("rel", "noopener noreferrer");
+            fallback.append(openDirect);
+            readerRoot.append(fallback);
           });
       } else {
-        readerRoot.hidden = true;
+        const fallback = createElement(document, "div", "quran-tafsir-pdf-fallback");
+        const openDirect = createElement(
+          document,
+          "a",
+          "quran-btn quran-btn-primary quran-tafsir-fallback-btn",
+          translate("quran.tafsir.openPdf")
+        );
+        openDirect.setAttribute("href", part.pdfUrl);
+        openDirect.setAttribute("target", "_blank");
+        openDirect.setAttribute("rel", "noopener noreferrer");
+        fallback.append(openDirect);
+        readerRoot.append(fallback);
       }
       return;
     }

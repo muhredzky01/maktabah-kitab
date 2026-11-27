@@ -62,7 +62,12 @@
 }
 
 .quran-catalog-header {
-  margin-bottom: 22px;
+  margin-bottom: 26px;
+  padding: 24px 28px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(27, 94, 50, 0.08) 0%, rgba(46, 125, 50, 0.03) 100%), var(--surface);
+  border: 1px solid var(--green-edge, var(--line));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
 }
 
 .quran-catalog-title {
@@ -70,6 +75,7 @@
   font-family: var(--display);
   font-size: clamp(30px, 5vw, 44px);
   color: var(--green-deep);
+  letter-spacing: -0.01em;
 }
 
 .quran-catalog-description {
@@ -237,13 +243,21 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  padding: 13px 16px;
+  padding: 14px 18px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--surface);
   color: var(--ink);
   font-weight: 700;
   line-height: 1.5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.quran-catalog-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--green);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
 .quran-catalog-item > span {
@@ -3960,4 +3974,233 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
     transform: none;
   }
 }
+
+/* -------------------------------------------------------------
+   Tafsir Overview & Classical Tafsir Cards Grid
+   ------------------------------------------------------------- */
+
+.quran-tafsir-overview {
+  margin-top: 24px;
+  margin-bottom: 34px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--surface) 0%, rgba(27, 94, 50, 0.03) 100%);
+  border: 1.5px solid var(--green-edge, var(--line));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+}
+
+.quran-tafsir-overview-header {
+  margin-bottom: 22px;
+}
+
+.quran-tafsir-overview-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(22px, 3.5vw, 28px);
+  color: var(--green-deep);
+  letter-spacing: -0.01em;
+}
+
+.quran-tafsir-overview-desc {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.6;
+  max-width: 68ch;
+}
+
+.quran-tafsir-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.quran-tafsir-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.quran-tafsir-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Individual card tones */
+.quran-tafsir-card--gold {
+  border-top: 4px solid #d97706;
+  background: linear-gradient(180deg, rgba(217, 119, 6, 0.05) 0%, var(--surface) 28%);
+}
+
+.quran-tafsir-card--gold:hover {
+  border-color: #d97706;
+}
+
+.quran-tafsir-card--green {
+  border-top: 4px solid #059669;
+  background: linear-gradient(180deg, rgba(5, 150, 105, 0.05) 0%, var(--surface) 28%);
+}
+
+.quran-tafsir-card--green:hover {
+  border-color: #059669;
+}
+
+.quran-tafsir-card--teal {
+  border-top: 4px solid #0891b2;
+  background: linear-gradient(180deg, rgba(8, 145, 178, 0.05) 0%, var(--surface) 28%);
+}
+
+.quran-tafsir-card--teal:hover {
+  border-color: #0891b2;
+}
+
+.quran-tafsir-card-cover {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px 8px;
+}
+
+.quran-tafsir-card-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.quran-tafsir-card--gold .quran-tafsir-card-badge {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.quran-tafsir-card--green .quran-tafsir-card-badge {
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+
+.quran-tafsir-card--teal .quran-tafsir-card-badge {
+  background: #cffafe;
+  color: #155e75;
+}
+
+.quran-tafsir-card-body {
+  padding: 8px 18px 14px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.quran-tafsir-card-title {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.quran-tafsir-card-author {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  color: var(--muted);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.quran-tafsir-card-meta {
+  margin: auto 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green-deep);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quran-tafsir-card-action {
+  padding: 0 18px 18px;
+  margin-top: 10px;
+}
+
+.quran-tafsir-card-btn {
+  min-height: 44px;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.quran-tafsir-card--gold .quran-tafsir-card-btn {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.quran-tafsir-card--gold .quran-tafsir-card-btn:hover {
+  background: #b45309;
+}
+
+.quran-tafsir-card--green .quran-tafsir-card-btn {
+  background: var(--green);
+  color: #ffffff;
+}
+
+.quran-tafsir-card--green .quran-tafsir-card-btn:hover {
+  background: var(--green-deep);
+}
+
+.quran-tafsir-card--teal .quran-tafsir-card-btn {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.quran-tafsir-card--teal .quran-tafsir-card-btn:hover {
+  background: #0e7490;
+}
+
+.quran-tafsir-card-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
+}
+
+/* Fallback Tafsir PDF */
+.quran-tafsir-pdf-fallback {
+  padding: 32px 20px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  margin-top: 16px;
+}
+
+.quran-tafsir-pdf-fallback-msg {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+
+.quran-tafsir-fallback-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
 
