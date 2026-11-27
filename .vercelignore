@@ -7,3 +7,6 @@ pdf-source/
 .superpowers
 test
 
+public/data/quran/v1/tafsir/tabari/pdfs/*
+!public/data/quran/v1/tafsir/tabari/pdfs/v1.pdf
+!public/data/quran/v1/tafsir/tabari/pdfs/v2.pdf
