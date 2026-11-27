@@ -701,7 +701,11 @@ export function mountQuranCatalog({
 
     const grid = createElement(document, "div", "quran-tafsir-cards-grid");
     for (const item of filtered) {
-      const card = createElement(document, "article", `quran-tafsir-card quran-tafsir-card-${item.tone}`);
+      const card = createElement(
+      document,
+      "article",
+      `quran-tafsir-card quran-tafsir-card-${item.tone} quran-tafsir-card--${item.tone}`
+    );
       card.setAttribute("data-source-id", item.sourceId);
 
       const cover = createElement(document, "div", "quran-tafsir-card-cover");

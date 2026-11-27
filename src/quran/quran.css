@@ -4034,30 +4034,36 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
 }
 
 /* Individual card tones */
-.quran-tafsir-card--gold {
+.quran-tafsir-card--gold,
+.quran-tafsir-card-gold {
   border-top: 4px solid #d97706;
   background: linear-gradient(180deg, rgba(217, 119, 6, 0.05) 0%, var(--surface) 28%);
 }
 
-.quran-tafsir-card--gold:hover {
+.quran-tafsir-card--gold:hover,
+.quran-tafsir-card-gold:hover {
   border-color: #d97706;
 }
 
-.quran-tafsir-card--green {
+.quran-tafsir-card--green,
+.quran-tafsir-card-green {
   border-top: 4px solid #059669;
   background: linear-gradient(180deg, rgba(5, 150, 105, 0.05) 0%, var(--surface) 28%);
 }
 
-.quran-tafsir-card--green:hover {
+.quran-tafsir-card--green:hover,
+.quran-tafsir-card-green:hover {
   border-color: #059669;
 }
 
-.quran-tafsir-card--teal {
+.quran-tafsir-card--teal,
+.quran-tafsir-card-teal {
   border-top: 4px solid #0891b2;
   background: linear-gradient(180deg, rgba(8, 145, 178, 0.05) 0%, var(--surface) 28%);
 }
 
-.quran-tafsir-card--teal:hover {
+.quran-tafsir-card--teal:hover,
+.quran-tafsir-card-teal:hover {
   border-color: #0891b2;
 }
 
@@ -4078,17 +4084,20 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
   letter-spacing: 0.02em;
 }
 
-.quran-tafsir-card--gold .quran-tafsir-card-badge {
+.quran-tafsir-card--gold .quran-tafsir-card-badge,
+.quran-tafsir-card-gold .quran-tafsir-card-badge {
   background: #fef3c7;
   color: #92400e;
 }
 
-.quran-tafsir-card--green .quran-tafsir-card-badge {
+.quran-tafsir-card--green .quran-tafsir-card-badge,
+.quran-tafsir-card-green .quran-tafsir-card-badge {
   background: var(--green-soft);
   color: var(--green-deep);
 }
 
-.quran-tafsir-card--teal .quran-tafsir-card-badge {
+.quran-tafsir-card--teal .quran-tafsir-card-badge,
+.quran-tafsir-card-teal .quran-tafsir-card-badge {
   background: #cffafe;
   color: #155e75;
 }
@@ -4148,30 +4157,36 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
 }
 
-.quran-tafsir-card--gold .quran-tafsir-card-btn {
+.quran-tafsir-card--gold .quran-tafsir-card-btn,
+.quran-tafsir-card-gold .quran-tafsir-card-btn {
   background: #d97706;
   color: #ffffff;
 }
 
-.quran-tafsir-card--gold .quran-tafsir-card-btn:hover {
+.quran-tafsir-card--gold .quran-tafsir-card-btn:hover,
+.quran-tafsir-card-gold .quran-tafsir-card-btn:hover {
   background: #b45309;
 }
 
-.quran-tafsir-card--green .quran-tafsir-card-btn {
+.quran-tafsir-card--green .quran-tafsir-card-btn,
+.quran-tafsir-card-green .quran-tafsir-card-btn {
   background: var(--green);
   color: #ffffff;
 }
 
-.quran-tafsir-card--green .quran-tafsir-card-btn:hover {
+.quran-tafsir-card--green .quran-tafsir-card-btn:hover,
+.quran-tafsir-card-green .quran-tafsir-card-btn:hover {
   background: var(--green-deep);
 }
 
-.quran-tafsir-card--teal .quran-tafsir-card-btn {
+.quran-tafsir-card--teal .quran-tafsir-card-btn,
+.quran-tafsir-card-teal .quran-tafsir-card-btn {
   background: #0891b2;
   color: #ffffff;
 }
 
-.quran-tafsir-card--teal .quran-tafsir-card-btn:hover {
+.quran-tafsir-card--teal .quran-tafsir-card-btn:hover,
+.quran-tafsir-card-teal .quran-tafsir-card-btn:hover {
   background: #0e7490;
 }
 
