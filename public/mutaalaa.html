@@ -3,7 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0F6B2F" />
+    <meta name="theme-color" content="#F7FBF4" />
+    <meta name="description" content="Mütalaa ve dersiam metinleri." />
+    <meta property="og:title" content="Dersiam · Mütalaa — Maktabah Kitab" />
+    <meta property="og:description" content="Mütalaa ve dersiam metinleri." />
+    <meta property="og:image" content="/icons/icon-512.png" />
+    <meta property="og:type" content="website" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preload" as="image" href="/icons/icon-512.png" fetchpriority="high" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -15,13 +20,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Scheherazade+New:wght@400;600;700&family=Baloo+2:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:wght@600;700;800&family=DM+Mono:wght@400;500&family=Fredoka:wght@400;500;600;700&family=Scheherazade+New:wght@400;600;700&display=swap"
       rel="stylesheet"
     />
     <script type="module" crossorigin src="/mutaalaa-assets/dersiam.js"></script>
     <link rel="stylesheet" crossorigin href="/mutaalaa-assets/dersiam.css" />
     <link rel="stylesheet" href="/mutaalaa-assets/maktabah-link.css" />
     <link rel="stylesheet" href="/maktabah-assets/button-effects.css" />
+    <link rel="stylesheet" href="/mutaalaa-assets/mutaalaa-redesign.css" />
     <script type="module" src="/maktabah-assets/button-effects.js"></script>
   </head>
   <body>
@@ -43,6 +49,24 @@
       </div>
     </div>
     <div id="app"></div>
+    <nav class="mk-mobile-nav" aria-label="Navigasi bawah">
+      <a href="/index.html#katalog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg>
+        <span>Katalog</span>
+      </a>
+      <a href="/quran">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"></path><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 1 20 23V5.5Z"></path></svg>
+        <span>Qur'an</span>
+      </a>
+      <a href="/dersler.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg>
+        <span>Lessons</span>
+      </a>
+      <a class="is-current" href="/mutaalaa.html" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5Z"></path><path d="M7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"></path></svg>
+        <span>Study</span>
+      </a>
+    </nav>
     <script defer src="/mutaalaa-assets/maktabah-link.js"></script>
     <script>
       (() => {

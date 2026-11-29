@@ -3608,12 +3608,14 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
   }
 
   .quran-main .quran-reader-toolbar {
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .quran-main .quran-reader-toolbar-actions {
     width: 100%;
     margin-left: 0;
+    flex-wrap: wrap;
   }
 
   .quran-main .quran-reader-toolbar-actions .quran-btn.quran-btn {
@@ -3719,6 +3721,7 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
 
   .quran-main .quran-reader-toolbar-actions {
     gap: 6px;
+    flex-wrap: wrap;
   }
 
   .quran-main .quran-reader-toolbar-actions .quran-btn.quran-btn {
@@ -3726,8 +3729,12 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
     padding-inline: 8px;
   }
 
+  .quran-main .quran-reader-settings-toggle {
+    min-width: 0 !important;
+  }
+
   .quran-main .quran-reader-toolbar-actions .quran-btn-label {
-    display: none;
+    display: none !important;
   }
 
   .quran-main .quran-reader-toolbar-actions .quran-icon svg {
@@ -4219,3 +4226,264 @@ html[data-theme="dark"] .quran-main .quran-select.quran-select {
 }
 
 
+
+
+/* ============================================================
+   MOBILE-ONLY RESPONSIVE RULES (<=720px)
+   Strictly scoped inside media query so desktop (>=721px)
+   remains 100% pixel-identical and untouched.
+   ============================================================ */
+
+@media (max-width: 720px) {
+
+  /* 1. Catalog Cover - Decorative pseudo circle must not expand scrollWidth */
+  .quran-main .quran-catalog-cover {
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .quran-main .quran-catalog-cover::after {
+    inset-inline-end: 0 !important;
+    right: 0 !important;
+  }
+
+  /* 2. Mushaf back button - hide text label to fit 44x44 icon button */
+  .quran-main .quran-mushaf-back .quran-btn-label {
+    display: none !important;
+  }
+  .quran-main .quran-mushaf-back {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 8px !important;
+    display: inline-grid !important;
+    place-items: center !important;
+  }
+
+  /* 3. Visually hidden / screen-reader only elements - font-size 0 prevents scrollWidth leak */
+  .quran-main .visually-hidden,
+  .quran-main .sr-only {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    font-size: 0px !important;
+    line-height: 0 !important;
+  }
+
+  /* 4. Filter chips & Sort button - min 44px touch target */
+  .quran-main .quran-catalog-place-filter,
+  .quran-main .quran-catalog-sort {
+    min-height: 44px !important;
+    padding-block: 10px !important;
+  }
+
+  /* 5. Ayah study reference chips - min 44x44 touch target */
+  .quran-main .quran-ayah-reference {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* 6. Form inputs, select dropdowns & textareas - 16px font + min 44x44 touch target */
+  .quran-main .quran-mushaf-select,
+  .quran-main .quran-reader-jump,
+  .quran-main .quran-tafsir-source,
+  .quran-main .quran-tafsir-volume,
+  .quran-main .quran-tafsir-part,
+  .quran-main .quran-tafsir-page,
+  .quran-main .quran-select,
+  .quran-main .quran-study-note-input,
+  .quran-main input,
+  .quran-main textarea,
+  .quran-main select {
+    font-size: 16px !important;
+  }
+  .quran-main .quran-reader-jump,
+  .quran-main .quran-mushaf-page-input,
+  .quran-main .quran-mushaf-select {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    font-size: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 7. Tafsir Cards Grid & Buttons */
+  .quran-main .quran-tafsir-cards-grid {
+    grid-template-columns: 1fr !important;
+    overflow: hidden !important;
+  }
+  .quran-main .quran-tafsir-card-title,
+  .quran-main .quran-tafsir-card-author,
+  .quran-main .quran-tafsir-card-meta {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  .quran-main .quran-tafsir-card-btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 8. Tafsir PDF Reader Controls & Input */
+  .quran-main .quran-tafsir-pdf-reader .pdfjs-toolbar input {
+    min-height: 44px !important;
+    min-width: 64px !important;
+    box-sizing: border-box !important;
+  }
+  .quran-main .quran-tafsir-pdf-reader .pdfjs-control {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  /* 9. Mushaf Sheet Image & Tap Zones */
+  .quran-main .quran-mushaf-page-img {
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+  }
+  .quran-main .quran-mushaf-img-wrapper,
+  .quran-main .quran-mushaf-sheet,
+  .quran-main .quran-mushaf-stage,
+  .quran-main .quran-mushaf,
+  .quran-main .quran-content {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .quran-main .quran-mushaf-zone {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+
+  /* 10. Catalog Cards & Actions */
+  .quran-main .quran-catalog-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  }
+  .quran-main .quran-catalog-actions {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-bottom: 14px;
+  }
+  .quran-main .quran-catalog-open,
+  .quran-main .quran-catalog-save {
+    width: 100%;
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* 11. Catalog Tabs - Smooth horizontal scrolling with edge indicators */
+  .quran-main .quran-catalog-tabs.quran-segmented {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    gap: 6px;
+    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+    scrollbar-width: none;
+  }
+  .quran-main .quran-catalog-tabs.quran-segmented::-webkit-scrollbar {
+    display: none;
+  }
+  .quran-main .quran-catalog-tabs .quran-mode-button,
+  .quran-main .quran-catalog-tab {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    min-height: 44px;
+  }
+
+  /* 12. Mushaf Pager Previous / Next */
+  .quran-main .quran-mushaf-previous,
+  .quran-main .quran-mushaf-next {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+  @media (max-width: 480px) {
+    .quran-main .quran-mushaf-previous .quran-btn-text,
+    .quran-main .quran-mushaf-next .quran-btn-text {
+      display: none;
+    }
+  }
+
+  /* 13. Tafsir Navigation Buttons */
+  .quran-main .quran-tafsir-previous,
+  .quran-main .quran-tafsir-next {
+    display: inline-flex !important;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  /* 14. Bottom Sheets (Study, Footnote, Settings) - dvh + safe-area-inset */
+  .quran-main .quran-study {
+    max-height: 82dvh;
+    padding-bottom: max(20px, calc(20px + env(safe-area-inset-bottom)));
+    overscroll-behavior: contain;
+  }
+  .quran-main .quran-footnote-panel {
+    max-height: 60dvh;
+    padding-bottom: max(20px, calc(20px + env(safe-area-inset-bottom)));
+    overscroll-behavior: contain;
+  }
+  .quran-main .quran-reader-settings {
+    max-height: 72dvh;
+    padding-bottom: max(16px, calc(16px + env(safe-area-inset-bottom)));
+    overscroll-behavior: contain;
+  }
+
+  /* 15. Back to Top Button */
+  .quran-main .quran-back-to-top {
+    bottom: calc(env(safe-area-inset-bottom) + 72px);
+  }
+
+  /* 16. Text overflow safety */
+  .quran-main .quran-catalog-item-title,
+  .quran-main .quran-catalog-meaning,
+  .quran-main .quran-catalog-cover-arabic {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+}
+
+@media (max-width: 480px) {
+  .quran-main .quran-catalog-list {
+    grid-template-columns: 1fr;
+  }
+  .quran-main .quran-mushaf-toolbar {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    gap: 8px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .quran-main .quran-catalog-header {
+    padding: 16px 14px;
+  }
+  .quran-main .quran-continue {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .quran-main .quran-continue-link {
+    justify-content: center;
+  }
+}
