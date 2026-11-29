@@ -40,46 +40,46 @@
   --wrap-mobile: 28rem;     /* max-w-md */
 
   /* Brand accents aliases */
-  --mk-primary: var(--green);
-  --mk-primary-bright: var(--green-lime);
-  --mk-primary-lip: var(--green-edge);
-  --mk-primary-soft: var(--green-soft);
+  --mk-primary: #15803D;
+  --mk-primary-bright: #58CC02;
+  --mk-primary-lip: #14532D;
+  --mk-primary-soft: #DCFCE7;
   --mk-on-primary: #FFFFFF;
   --mk-on-primary-bright: #0A2E00;
 
   --mk-secondary: #B45309;
-  --mk-secondary-container: var(--gold);
+  --mk-secondary-container: #FACC15;
   --mk-secondary-soft: #FEF3C7;
   --mk-on-secondary: #FFFFFF;
   --mk-on-secondary-container: #2A1F00;
 
-  --mk-sky: var(--blue);
-  --mk-sky-lip: var(--blue-edge);
-  --mk-sky-soft: var(--blue-soft);
+  --mk-sky: #0284C7;
+  --mk-sky-lip: #075985;
+  --mk-sky-soft: #E0F2FE;
   --mk-on-sky: #131313;
 
-  --mk-fox: var(--orange);
-  --mk-fox-lip: var(--orange-edge);
-  --mk-fox-soft: var(--orange-soft);
+  --mk-fox: #EA580C;
+  --mk-fox-lip: #9A3412;
+  --mk-fox-soft: #FFEDD5;
   --mk-on-fox: #212121;
 
-  --mk-grape: var(--purple);
-  --mk-grape-lip: var(--purple-edge);
-  --mk-grape-soft: var(--purple-soft);
+  --mk-grape: #7C3AED;
+  --mk-grape-lip: #5B21B6;
+  --mk-grape-soft: #EDE9FE;
   --mk-on-grape: #FFFFFF;
 
   /* Surfaces */
-  --mk-bg: var(--bg);
-  --mk-surface: var(--surface);
+  --mk-bg: #F7FBF4;
+  --mk-surface: #FFFFFF;
   --mk-surface-low: #F1F5EE;
   --mk-surface-container: #E8EFE4;
   --mk-surface-high: #DCE6D7;
-  --mk-ink: var(--ink);
-  --mk-ink-soft: var(--ink-2);
+  --mk-ink: #1F3324;
+  --mk-ink-soft: #4F6A55;
   --mk-outline: #5E6B5C;
-  --mk-line: var(--line);
+  --mk-line: #D6E5CC;
   --mk-line-soft: #E2E8E0;
-  --mk-focus: var(--focus);
+  --mk-focus: #155EEF;
 
   /* Shape */
   --mk-radius-xl: var(--r-xl);
@@ -94,25 +94,16 @@
   --mk-font-arabic: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
 
   /* Bridge to the legacy token names used across the existing modules. */
-  --paper: var(--mk-bg);
-  --paper-deep: var(--mk-surface-low);
-  --surface: var(--mk-surface);
-  --ink: var(--mk-ink);
-  --muted: var(--mk-ink-soft);
-  --green: var(--mk-primary);
-  --green-deep: var(--mk-primary-lip);
-  --green-accent: var(--mk-primary);
+  --paper: #F7FBF4;
+  --paper-deep: #F1F5EE;
+  --muted: #4F6A55;
+  --green-deep: #14532D;
+  --green-accent: #15803D;
   --green-accent-hover: #166534;
-  --green-soft: var(--mk-primary-soft);
-  --brass: var(--mk-secondary-container);
+  --brass: #FACC15;
   --brass-light: #FDE68A;
-  --sun: var(--mk-secondary-container);
-  --green-edge: var(--mk-primary-lip);
-  --line: var(--mk-line);
-  --edge: var(--mk-line);
-  --focus: var(--mk-focus);
-  --blue: var(--mk-sky);
-  --blue-soft: var(--mk-sky-soft);
+  --sun: #FACC15;
+  --edge: #D6E5CC;
   --radius-sm: 12px;
   --radius-md: 16px;
   --radius-lg: 22px;
