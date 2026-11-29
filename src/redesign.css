@@ -1,0 +1,3287 @@
+/* ==========================================================================
+   Maktabah Kitab — Bright Duolingo Modern
+   Presentation layer loaded after style.css. It only overrides visuals; all
+   catalogue, reader, offline, lesson and study behaviour stays in the
+   existing modules.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Warna dasar (Single Source of Truth Stitch) */
+  --bg: #F7FBF4;            /* latar halaman */
+  --surface: #FFFFFF;
+  --ink: #1F3324;
+  --ink-2: #4F6A55;
+  --line: #D6E5CC;
+  --green: #15803D;         /* utama */
+  --green-lime: #58CC02;    /* tombol aksi utama di hero */
+  --green-edge: #14532D;    /* "lip" 3D tombol hijau */
+  --blue: #0284C7;  --blue-edge: #075985;
+  --orange: #EA580C; --orange-edge: #9A3412;
+  --purple: #7C3AED; --purple-edge: #5B21B6;
+  --gold: #FACC15;  --gold-edge: #CA8A04;   /* pil bintang, tombol "Ayat Tersimpan" */
+  --green-soft: #DCFCE7; --blue-soft: #E0F2FE; --orange-soft: #FFEDD5; --purple-soft: #EDE9FE;
+  --focus: #155EEF;
+
+  /* Bentuk */
+  --r-md: 16px; --r-lg: 20px; --r-xl: 24px; --r-pill: 999px;
+
+  /* Tombol 3D */
+  --btn-border: 2px;
+  --btn-lip: 4px;           /* 5px untuk tombol besar */
+  --btn-ease: cubic-bezier(.34, 1.56, .64, 1);
+  --btn-dur: 120ms;
+  --card-lift-dur: 180ms;
+
+  /* Tata letak */
+  --page-gutter: 20px;
+  --wrap-desktop: 72rem;    /* max-w-6xl */
+  --wrap-mobile: 28rem;     /* max-w-md */
+
+  /* Brand accents aliases */
+  --mk-primary: var(--green);
+  --mk-primary-bright: var(--green-lime);
+  --mk-primary-lip: var(--green-edge);
+  --mk-primary-soft: var(--green-soft);
+  --mk-on-primary: #FFFFFF;
+  --mk-on-primary-bright: #0A2E00;
+
+  --mk-secondary: #B45309;
+  --mk-secondary-container: var(--gold);
+  --mk-secondary-soft: #FEF3C7;
+  --mk-on-secondary: #FFFFFF;
+  --mk-on-secondary-container: #2A1F00;
+
+  --mk-sky: var(--blue);
+  --mk-sky-lip: var(--blue-edge);
+  --mk-sky-soft: var(--blue-soft);
+  --mk-on-sky: #131313;
+
+  --mk-fox: var(--orange);
+  --mk-fox-lip: var(--orange-edge);
+  --mk-fox-soft: var(--orange-soft);
+  --mk-on-fox: #212121;
+
+  --mk-grape: var(--purple);
+  --mk-grape-lip: var(--purple-edge);
+  --mk-grape-soft: var(--purple-soft);
+  --mk-on-grape: #FFFFFF;
+
+  /* Surfaces */
+  --mk-bg: var(--bg);
+  --mk-surface: var(--surface);
+  --mk-surface-low: #F1F5EE;
+  --mk-surface-container: #E8EFE4;
+  --mk-surface-high: #DCE6D7;
+  --mk-ink: var(--ink);
+  --mk-ink-soft: var(--ink-2);
+  --mk-outline: #5E6B5C;
+  --mk-line: var(--line);
+  --mk-line-soft: #E2E8E0;
+  --mk-focus: var(--focus);
+
+  /* Shape */
+  --mk-radius-xl: var(--r-xl);
+  --mk-radius-lg: var(--r-lg);
+  --mk-radius-md: var(--r-md);
+  --mk-radius-sm: 12px;
+
+  /* Type */
+  --mk-font-display: "Bricolage Grotesque", "Fredoka", "Segoe UI", sans-serif;
+  --mk-font-body: "Fredoka", "Segoe UI", system-ui, sans-serif;
+  --mk-font-mono: "DM Mono", "Cascadia Mono", "Consolas", monospace;
+  --mk-font-arabic: "Amiri", "Scheherazade New", "Traditional Arabic", serif;
+
+  /* Bridge to the legacy token names used across the existing modules. */
+  --paper: var(--mk-bg);
+  --paper-deep: var(--mk-surface-low);
+  --surface: var(--mk-surface);
+  --ink: var(--mk-ink);
+  --muted: var(--mk-ink-soft);
+  --green: var(--mk-primary);
+  --green-deep: var(--mk-primary-lip);
+  --green-accent: var(--mk-primary);
+  --green-accent-hover: #166534;
+  --green-soft: var(--mk-primary-soft);
+  --brass: var(--mk-secondary-container);
+  --brass-light: #FDE68A;
+  --sun: var(--mk-secondary-container);
+  --green-edge: var(--mk-primary-lip);
+  --line: var(--mk-line);
+  --edge: var(--mk-line);
+  --focus: var(--mk-focus);
+  --blue: var(--mk-sky);
+  --blue-soft: var(--mk-sky-soft);
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --raised: 0 4px 0 var(--mk-line);
+  --sans: var(--mk-font-body);
+  --serif: var(--mk-font-arabic);
+  --display: var(--mk-font-display);
+
+  font-family: var(--mk-font-body);
+}
+
+[data-theme="dark"] {
+  --bg: #0F1A13;
+  --surface: #17261C;
+  --ink: #E8F1E6;
+  --ink-2: #A9C0AB;
+  --line: #2A4232;
+  --green: #6CC47C;
+  --focus: #A7D4FF;
+}
+
+/* ==========================================================================
+   Komponen tombol 3D (.btn)
+   ========================================================================== */
+.btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--r-md);
+  border: var(--btn-border) solid var(--edge, var(--green-edge));
+  background: var(--fill, var(--green));
+  color: #fff;
+  font: 600 14px/1 Fredoka, system-ui, sans-serif;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 var(--btn-lip) 0 var(--edge, var(--green-edge));
+  transition: transform var(--btn-dur) var(--btn-ease), box-shadow var(--btn-dur) var(--btn-ease);
+  cursor: pointer;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 calc(var(--btn-lip) + 2px) 0 var(--edge, var(--green-edge));
+}
+.btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--edge, var(--green-edge));
+}
+.btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.btn--lime { --fill: var(--green-lime); --edge: var(--green-edge); color: #0A2E00; }
+.btn--blue { --fill: var(--blue); --edge: var(--blue-edge); color: #fff; }
+.btn--orange { --fill: var(--orange); --edge: var(--orange-edge); color: #fff; }
+.btn--purple { --fill: var(--purple); --edge: var(--purple-edge); color: #fff; }
+.btn--gold { --fill: #FEF9C3; --edge: var(--gold-edge); color: #713F12; }
+.btn--ghost { --fill: var(--surface); --edge: var(--line); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  background-color: var(--mk-bg);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(88, 204, 2, .10) 0%, transparent 38%),
+    radial-gradient(circle at 88% 16%, rgba(2, 132, 199, .08) 0%, transparent 36%),
+    radial-gradient(circle at 18% 88%, rgba(234, 88, 12, .06) 0%, transparent 38%),
+    radial-gradient(rgba(21, 128, 61, .09) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+}
+
+h1, h2, h3, h4, h5, h6,
+.brand-name,
+.section-heading h2,
+.lesson-results-title,
+.lesson-group-title,
+.reader-heading h2,
+.saved-dialog-header h2 {
+  font-family: var(--mk-font-display);
+  letter-spacing: -.02em;
+}
+
+button, input, select, textarea {
+  font-family: var(--mk-font-body);
+}
+
+:focus-visible {
+  outline: 3px solid var(--mk-focus);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  z-index: 120;
+  border: 2px solid var(--mk-primary-lip);
+  border-radius: 12px;
+  background: var(--mk-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   1. App shell / header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 12px;
+  z-index: 60;
+  padding: 0 24px;
+  border: 0;
+  background: transparent;
+}
+
+.header-inner {
+  width: min(1152px, 100%);
+  min-height: 0;
+  margin-inline: auto;
+  padding: 9px 12px 9px 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-lg);
+  background: var(--mk-surface);
+  box-shadow: 0 10px 24px -20px rgba(20, 83, 45, .55);
+}
+
+.brand {
+  min-height: 44px;
+  gap: 10px;
+  flex: none;
+  border-radius: 12px;
+}
+
+.brand-mark {
+  width: 27px;
+  height: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.brand-mark span {
+  width: 7px;
+  height: 21px;
+  display: block;
+  border: 0;
+  border-radius: 2px;
+  background: var(--mk-primary-bright);
+  transform: none;
+}
+
+.brand-mark span:nth-child(2) {
+  height: 27px;
+  background: var(--mk-secondary-container);
+}
+
+.brand-mark span:nth-child(3) {
+  height: 17px;
+  background: var(--mk-sky);
+}
+
+.brand-name {
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.brand-name b {
+  font-weight: 800;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.main-nav a {
+  min-height: 44px;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid transparent;
+  border-radius: var(--mk-radius-md);
+  background: transparent;
+  color: var(--mk-ink-soft);
+  font-family: var(--mk-font-body);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.main-nav a:hover {
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.main-nav a[href="/quran"]:hover {
+  border-color: var(--mk-sky);
+  background: var(--mk-sky-soft);
+  color: var(--mk-sky-lip);
+}
+
+.main-nav a[href="/dersler.html"]:hover {
+  border-color: var(--mk-fox);
+  background: var(--mk-fox-soft);
+  color: var(--mk-fox-lip);
+}
+
+.main-nav a[href="/mutaalaa.html"]:hover {
+  border-color: var(--mk-grape);
+  background: var(--mk-grape-soft);
+  color: var(--mk-grape-lip);
+}
+
+.main-nav .nav-current,
+.main-nav .nav-current:hover {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--mk-primary-lip);
+}
+
+.main-nav .nav-icon,
+svg.nav-icon {
+  width: 18px !important;
+  height: 18px !important;
+  flex: none;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 1.9 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.locale-selector {
+  flex: none;
+}
+
+.locale-selector select {
+  min-height: 42px;
+  max-width: 168px;
+  padding: 0 30px 0 12px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background-color: var(--mk-surface);
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.locale-selector select:hover {
+  border-color: var(--mk-primary);
+}
+
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  min-height: 42px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.theme-toggle:active {
+  transform: translateY(2px);
+}
+
+.saved-toggle {
+  min-height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid var(--mk-secondary-container);
+  border-bottom: 4px solid var(--mk-secondary);
+  border-radius: 999px;
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.saved-toggle:hover,
+.saved-toggle[aria-pressed="true"] {
+  background: #FDE68A;
+  border-color: var(--mk-secondary);
+  color: var(--mk-secondary);
+}
+
+.saved-toggle:active {
+  transform: translateY(2px);
+}
+
+.saved-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.saved-count {
+  min-width: 21px;
+  height: 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+  font-family: var(--mk-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ==========================================================================
+   2. Mobile bottom navigation
+   ========================================================================== */
+
+.mobile-nav {
+  display: none;
+}
+
+/* ==========================================================================
+   3. Home hero
+   ========================================================================== */
+
+.hero {
+  width: min(1152px, calc(100% - 48px));
+  min-height: 0;
+  margin: 24px auto 0;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: center;
+  gap: 32px;
+  border: 2px solid var(--mk-primary);
+  border-bottom: 4px solid var(--mk-primary-lip);
+  border-radius: var(--mk-radius-xl);
+  background:
+    linear-gradient(135deg, var(--mk-surface) 0%, var(--mk-primary-soft) 58%, var(--mk-sky-soft) 100%);
+}
+
+.hero-copy {
+  padding: 0;
+  min-width: 0;
+}
+
+.hero .eyebrow {
+  margin: 0 0 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(21, 128, 61, .35);
+  border-radius: 999px;
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.hero .eyebrow-rule {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mk-primary-bright);
+}
+
+.hero h1 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+  white-space: normal;
+}
+
+.hero-description {
+  max-width: 54ch;
+  margin: 16px 0 24px;
+  color: var(--mk-ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-actions .hero-link {
+  min-height: 48px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px solid var(--mk-primary);
+  border-bottom: 5px solid var(--mk-primary-lip);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 120ms cubic-bezier(.34, 1.56, .64, 1), background-color 120ms ease;
+}
+
+.hero-actions .hero-link:hover {
+  background: #6BDB12;
+  transform: translateY(-1px);
+}
+
+.hero-actions .hero-link:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.hero-actions .hero-link svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.hero-actions .hero-link-secondary {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+.hero-actions .hero-link-secondary:hover {
+  background: #FDE68A;
+}
+
+.hero-panel {
+  min-width: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border: 2px solid var(--mk-primary);
+  border-radius: var(--mk-radius-lg);
+  background: linear-gradient(135deg, var(--mk-primary-soft), var(--mk-surface) 55%, var(--mk-secondary-soft));
+}
+
+.hero-panel-calligraphy {
+  min-height: 116px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  border: 2px solid rgba(21, 128, 61, .3);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-surface);
+  color: var(--mk-primary-lip);
+  font-family: var(--mk-font-arabic);
+  font-size: clamp(30px, 4vw, 44px);
+  line-height: 1.3;
+  text-align: center;
+}
+
+.hero-panel-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-stat {
+  min-width: 0;
+  padding: 9px 6px;
+  border: 2px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  text-align: center;
+}
+
+.hero-stat strong {
+  display: block;
+  font-family: var(--mk-font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-stat span {
+  display: block;
+  margin-top: 2px;
+  color: var(--mk-ink-soft);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+.hero-stat--green { border-color: rgba(21, 128, 61, .35); }
+.hero-stat--green strong { color: var(--mk-primary); }
+.hero-stat--sky { border-color: rgba(2, 132, 199, .35); }
+.hero-stat--sky strong { color: var(--mk-sky-lip); }
+.hero-stat--fox { border-color: rgba(234, 88, 12, .35); }
+.hero-stat--fox strong { color: var(--mk-fox-lip); }
+
+/* ==========================================================================
+   4. Al-Qur'an spotlight
+   ========================================================================== */
+
+.quran-entry-section {
+  width: min(1152px, calc(100% - 48px));
+  margin: 20px auto 0;
+}
+
+.quran-entry-card {
+  min-height: 0;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 2px solid var(--mk-sky);
+  border-bottom: 4px solid var(--mk-sky-lip);
+  border-radius: var(--mk-radius-lg);
+  background: linear-gradient(90deg, var(--mk-sky-soft), var(--mk-surface) 55%, var(--mk-primary-soft));
+  color: var(--mk-ink);
+  text-decoration: none;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.quran-entry-card:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+.quran-entry-ornament {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--mk-sky-lip);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-sky);
+  color: #fff;
+  font-family: var(--mk-font-arabic);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.quran-entry-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.quran-entry-title {
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.quran-entry-description {
+  color: var(--mk-ink-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.quran-entry-cta {
+  flex: none;
+  padding: 12px 18px;
+  border: 2px solid var(--mk-sky);
+  border-bottom: 4px solid var(--mk-sky-lip);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-sky);
+  color: var(--mk-on-sky);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   5. Catalogue
+   ========================================================================== */
+
+.catalog-section {
+  width: min(1152px, calc(100% - 48px));
+  margin: 28px auto 0;
+  padding: 0 0 24px;
+  border: 0;
+  background: transparent;
+}
+
+.section-heading {
+  margin: 0 0 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.section-heading .eyebrow {
+  margin: 0 0 4px;
+  color: var(--mk-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+
+.section-heading .eyebrow-rule {
+  width: 18px;
+  height: 2px;
+  background: var(--mk-primary-bright);
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--mk-ink);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.catalog-layout {
+  display: block;
+}
+
+.filter-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 0 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.filter-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.filter-heading h3 {
+  margin: 0;
+  color: var(--mk-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.catalog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.search-row {
+  margin: 0;
+}
+
+.search-box {
+  min-height: 52px;
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-surface);
+  transition: border-color 120ms ease;
+}
+
+.search-box:focus-within {
+  border-color: var(--mk-primary);
+  box-shadow: none;
+}
+
+.search-box > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: var(--mk-ink-soft);
+  stroke-width: 1.9;
+  stroke-linecap: round;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--mk-ink);
+  font-size: 15px;
+  outline: 0;
+}
+
+.search-box input::placeholder {
+  color: var(--mk-outline);
+  opacity: 1;
+}
+
+.search-box kbd {
+  flex: none;
+  padding: 3px 7px;
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  background: var(--mk-surface-low);
+  color: var(--mk-ink-soft);
+  font-family: var(--mk-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.quick-filters {
+  margin: 0;
+}
+
+.quick-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quick-filter-button {
+  min-height: 40px;
+  padding: 7px 15px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(.34, 1.56, .64, 1), background-color 120ms ease, border-color 120ms ease;
+}
+
+.quick-filter-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.quick-filter-button:active {
+  transform: translateY(2px);
+}
+
+.quick-filter-button[data-subject-id="tafsir"],
+.quick-filter-button[data-subject-id="tanya-jawab-islam"],
+.quick-filter-button[data-subject-id="sejarah-tarikh"] {
+  border-color: var(--mk-fox);
+  border-bottom-color: var(--mk-fox-lip);
+  background: var(--mk-fox-soft);
+  color: var(--mk-fox-lip);
+}
+
+.quick-filter-button[data-subject-id="quran"],
+.quick-filter-button[data-subject-id="tajwid-qiraat"],
+.quick-filter-button[data-subject-id="bahasa-arab"] {
+  border-color: var(--mk-sky);
+  border-bottom-color: var(--mk-sky-lip);
+  background: var(--mk-sky-soft);
+  color: var(--mk-sky-lip);
+}
+
+.quick-filter-button[data-subject-id="hadis"],
+.quick-filter-button[data-subject-id="usul-hadis"],
+.quick-filter-button[data-subject-id="usul-fikih"] {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+.quick-filter-button[data-subject-id="aqidah-kalam"] {
+  border-color: var(--mk-grape);
+  border-bottom-color: var(--mk-grape-lip);
+  background: var(--mk-grape-soft);
+  color: var(--mk-grape-lip);
+}
+
+.quick-filter-button[data-subject-id="fikih-hukum-islam"],
+.quick-filter-button[data-subject-id="dakwah"] {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.quick-filter-button[aria-pressed="true"],
+.quick-filter-button[aria-pressed="true"]:hover {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+}
+
+.quick-filter-button[data-subject-id="tafsir"][aria-pressed="true"],
+.quick-filter-button[data-subject-id="tanya-jawab-islam"][aria-pressed="true"],
+.quick-filter-button[data-subject-id="sejarah-tarikh"][aria-pressed="true"] {
+  border-color: var(--mk-fox-lip);
+  background: var(--mk-fox);
+  color: var(--mk-on-fox);
+}
+
+.quick-filter-button[data-subject-id="quran"][aria-pressed="true"],
+.quick-filter-button[data-subject-id="tajwid-qiraat"][aria-pressed="true"],
+.quick-filter-button[data-subject-id="bahasa-arab"][aria-pressed="true"] {
+  border-color: var(--mk-sky-lip);
+  background: var(--mk-sky);
+  color: var(--mk-on-sky);
+}
+
+.quick-filter-button[data-subject-id="hadis"][aria-pressed="true"],
+.quick-filter-button[data-subject-id="usul-hadis"][aria-pressed="true"],
+.quick-filter-button[data-subject-id="usul-fikih"][aria-pressed="true"] {
+  border-color: var(--mk-secondary);
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+}
+
+.quick-filter-button[data-subject-id="aqidah-kalam"][aria-pressed="true"] {
+  border-color: var(--mk-grape-lip);
+  background: var(--mk-grape);
+  color: var(--mk-on-grape);
+}
+
+.catalog-toolbar {
+  min-height: 0;
+  margin: 2px 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.results-count {
+  margin: 0;
+  color: var(--mk-ink-soft);
+  font-family: var(--mk-font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.saved-filter-toggle {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 2px solid var(--mk-secondary-container);
+  border-bottom: 4px solid var(--mk-secondary);
+  border-radius: 999px;
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.saved-filter-toggle[aria-pressed="true"] {
+  border-color: var(--mk-secondary);
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+}
+
+.sort-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mk-ink-soft);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sort-control select {
+  min-height: 40px;
+  padding: 0 28px 0 10px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background-color: var(--mk-surface);
+  color: var(--mk-ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.view-toggle {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 2px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface-low);
+}
+
+.view-button {
+  width: 40px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--mk-ink-soft);
+  cursor: pointer;
+}
+
+.view-button.is-active {
+  background: var(--mk-primary);
+  color: #fff;
+}
+
+/* ==========================================================================
+   6. Book cards
+   ========================================================================== */
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.book-card {
+  --card-accent: var(--mk-primary);
+  --card-soft: var(--mk-primary-soft);
+  --card-lip: var(--mk-primary-lip);
+  --card-on: var(--mk-on-primary);
+  --card-ink: var(--mk-primary-lip);
+  position: relative;
+  min-width: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  border: 2px solid var(--card-accent);
+  border-bottom: 4px solid var(--card-lip);
+  border-radius: var(--mk-radius-lg);
+  background: linear-gradient(155deg, var(--card-soft) 0%, var(--mk-surface) 58%, var(--mk-surface) 100%);
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), border-color 180ms ease;
+}
+
+.book-card::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset-inline-end: -30px;
+  top: -30px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--card-accent);
+  opacity: .10;
+  pointer-events: none;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -20px rgba(20, 83, 45, .55);
+}
+
+.book-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.book-card[data-subject="tafsir"],
+.book-card[data-subject="tanya-jawab-islam"],
+.book-card[data-subject="sejarah-tarikh"] {
+  --card-accent: var(--mk-fox);
+  --card-soft: var(--mk-fox-soft);
+  --card-lip: var(--mk-fox-lip);
+  --card-on: var(--mk-on-fox);
+  --card-ink: var(--mk-fox-lip);
+}
+
+.book-card[data-subject="quran"],
+.book-card[data-subject="tajwid-qiraat"],
+.book-card[data-subject="bahasa-arab"] {
+  --card-accent: var(--mk-sky);
+  --card-soft: var(--mk-sky-soft);
+  --card-lip: var(--mk-sky-lip);
+  --card-on: var(--mk-on-sky);
+  --card-ink: var(--mk-sky-lip);
+}
+
+.book-card[data-subject="hadis"],
+.book-card[data-subject="usul-hadis"],
+.book-card[data-subject="usul-fikih"] {
+  --card-accent: var(--mk-secondary-container);
+  --card-soft: var(--mk-secondary-soft);
+  --card-lip: var(--mk-secondary);
+  --card-on: var(--mk-on-secondary-container);
+  --card-ink: var(--mk-secondary);
+}
+
+.book-card[data-subject="aqidah-kalam"] {
+  --card-accent: var(--mk-grape);
+  --card-soft: var(--mk-grape-soft);
+  --card-lip: var(--mk-grape-lip);
+  --card-on: var(--mk-on-grape);
+  --card-ink: var(--mk-grape-lip);
+}
+
+.book-card[data-subject="review"] {
+  --card-accent: var(--mk-line);
+  --card-soft: var(--mk-surface-low);
+  --card-lip: var(--mk-outline);
+  --card-on: var(--mk-ink);
+  --card-ink: var(--mk-ink-soft);
+}
+
+.book-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.category-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px 10px;
+  border: 1px solid var(--card-accent);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--card-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.category-label::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--card-accent);
+}
+
+.language-label-small {
+  padding: 4px 8px;
+  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+  font-family: var(--mk-font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.cover-button {
+  width: 100%;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.book-cover {
+  position: relative;
+  width: 100%;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 12px 14px;
+  overflow: hidden;
+  border: 1px solid var(--card-accent);
+  border-radius: 14px;
+  background:
+    linear-gradient(120deg, var(--card-soft), var(--mk-surface));
+  color: var(--card-ink);
+  isolation: isolate;
+}
+
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset-block: 12px;
+  inset-inline-start: 14px;
+  width: 7px;
+  border-radius: 3px;
+  background: var(--card-accent);
+  opacity: .55;
+  box-shadow: 11px 0 0 rgba(0, 0, 0, .06), 22px 0 0 rgba(0, 0, 0, .04);
+}
+
+.book-cover::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -26px;
+  bottom: -34px;
+  width: 92px;
+  height: 92px;
+  border: 10px solid var(--card-accent);
+  border-radius: 50%;
+  opacity: .10;
+}
+
+.cover-title {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.cover-ornament {
+  position: relative;
+  z-index: 1;
+  margin-inline-start: auto;
+  color: var(--card-ink);
+  font-family: var(--mk-font-arabic);
+  font-size: 19px;
+  line-height: 1.3;
+  opacity: .9;
+}
+
+.cover-tone-1, .cover-tone-2, .cover-tone-3,
+.cover-tone-4, .cover-tone-5, .cover-tone-0 {
+  background: linear-gradient(120deg, var(--card-soft), var(--mk-surface));
+}
+
+.book-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+}
+
+.book-title {
+  margin: 0;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.book-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.read-button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--card-accent);
+  border-bottom: 4px solid var(--card-lip);
+  border-radius: var(--mk-radius-sm);
+  background: var(--card-accent);
+  box-shadow: none;
+  color: var(--card-on);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(.34, 1.56, .64, 1), filter 120ms ease;
+}
+
+.read-button:hover {
+  background: var(--card-accent);
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.read-button:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
+}
+
+.favorite-button {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease;
+}
+
+.favorite-button:hover {
+  border-color: var(--mk-secondary-container);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+.favorite-button.is-saved {
+  border-color: var(--mk-secondary);
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+}
+
+.favorite-button.is-saved svg {
+  fill: currentColor;
+}
+
+.favorite-button:active {
+  transform: translateY(2px);
+}
+
+/* List view -------------------------------------------------------------- */
+
+.book-grid.is-list {
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+.book-grid.is-list .book-card {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 6px 16px;
+  padding: 12px;
+}
+
+.book-grid.is-list .book-meta {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  padding: 0;
+}
+
+.book-grid.is-list .cover-button {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  padding: 0;
+  align-self: stretch;
+}
+
+.book-grid.is-list .book-cover {
+  height: 100%;
+  min-height: 112px;
+  aspect-ratio: auto;
+}
+
+.book-grid.is-list .book-card-body {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  padding: 0;
+}
+
+.book-grid.is-list .book-title {
+  grid-column: 1;
+  margin: 0;
+  -webkit-line-clamp: 2;
+}
+
+.book-grid.is-list .book-actions {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin: 0;
+}
+
+.book-grid.is-list .read-button {
+  flex: none;
+  min-width: 132px;
+}
+
+/* Subject list ----------------------------------------------------------- */
+
+.book-grid.is-subject-list {
+  display: block;
+}
+
+.subject-book-list {
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--mk-line);
+  border-radius: var(--mk-radius-lg);
+  background: var(--mk-surface);
+  list-style: none;
+  overflow: hidden;
+}
+
+.subject-book-item {
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--mk-line-soft);
+}
+
+.subject-book-item:last-child {
+  border-bottom: 0;
+}
+
+.subject-book-title {
+  min-width: 0;
+  min-height: 44px;
+  flex: 1;
+  padding: 8px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: start;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.subject-book-title:hover {
+  color: var(--mk-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Discovery, hadith and Qur'an subject helpers --------------------------- */
+
+.cross-catalog-discovery,
+.hadith-drive-collection,
+.quran-subject-highlight {
+  grid-column: 1 / -1;
+  margin-bottom: 8px;
+  padding: 16px;
+  border: 2px solid var(--mk-sky);
+  border-bottom: 4px solid var(--mk-sky-lip);
+  border-radius: var(--mk-radius-lg);
+  background: linear-gradient(120deg, var(--mk-sky-soft), var(--mk-surface));
+}
+
+.hadith-drive-collection {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: linear-gradient(120deg, var(--mk-secondary-soft), var(--mk-surface));
+}
+
+.quran-subject-highlight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cross-catalog-discovery-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cross-catalog-badge,
+.cross-catalog-item-tag,
+.hadith-stat-pill,
+.hadith-cat-pill {
+  padding: 3px 10px;
+  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cross-catalog-title,
+.hadith-drive-title,
+.quran-subject-highlight-title {
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.hadith-drive-text,
+.quran-subject-highlight-text {
+  color: var(--mk-ink-soft);
+  font-size: 14px;
+}
+
+.cross-catalog-items {
+  display: grid;
+  gap: 8px;
+}
+
+.cross-catalog-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+}
+
+.cross-catalog-item-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.cross-catalog-item-title {
+  color: var(--mk-ink);
+  font-weight: 500;
+}
+
+.cross-catalog-link,
+.cross-catalog-link-secondary,
+.quran-subject-highlight-link {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 2px solid var(--mk-sky);
+  border-bottom: 4px solid var(--mk-sky-lip);
+  border-radius: 10px;
+  background: var(--mk-sky);
+  color: var(--mk-on-sky);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cross-catalog-link-secondary {
+  background: var(--mk-surface);
+  color: var(--mk-sky-lip);
+}
+
+.cross-catalog-link:hover,
+.cross-catalog-link-secondary:hover,
+.quran-subject-highlight-link:hover {
+  transform: translateY(-1px);
+}
+
+.hadith-drive-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+/* Recent reading --------------------------------------------------------- */
+
+.recent-reading {
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-lg);
+  background: var(--mk-surface);
+}
+
+.recent-reading-heading h3 {
+  margin: 0 0 8px;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: 18px;
+}
+
+.recent-reading-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-reading-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-surface-low);
+}
+
+.recent-reading-open {
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.recent-reading-remove {
+  width: 34px;
+  height: 34px;
+  margin-inline-end: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--mk-ink-soft);
+  cursor: pointer;
+}
+
+/* Pagination ------------------------------------------------------------- */
+
+.catalog-pagination {
+  margin: 20px 0 0;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-surface);
+}
+
+.catalog-pagination > span {
+  color: var(--mk-ink-soft);
+  font-family: var(--mk-font-mono);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.page-button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+.page-button:hover:not(:disabled) {
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+}
+
+.page-button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.page-button:disabled {
+  opacity: .45;
+  color: var(--mk-ink-soft);
+  cursor: not-allowed;
+}
+
+#next-page:not(:disabled) {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  min-height: 240px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--mk-line);
+  border-radius: var(--mk-radius-lg);
+  background: var(--mk-surface);
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 0;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: 24px;
+}
+
+.empty-state p {
+  max-width: 42ch;
+  margin: 8px 0 14px;
+  color: var(--mk-ink-soft);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   7. Footer
+   ========================================================================== */
+
+.site-footer {
+  width: min(1152px, calc(100% - 48px));
+  min-height: 0;
+  margin: 24px auto 0;
+  padding: 22px 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border: 0;
+  border-top: 2px solid var(--mk-line);
+  background: transparent;
+}
+
+.footer-brand .brand-name {
+  font-size: 16px;
+}
+
+.footer-brand .brand-mark {
+  transform: scale(.82);
+  transform-origin: left center;
+}
+
+.site-footer > p {
+  margin: 0;
+  color: var(--mk-ink-soft);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   8. Dialogs, reader and saved list
+   ========================================================================== */
+
+.reader-dialog,
+.saved-dialog,
+.drive-video-dialog {
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-xl);
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+}
+
+.reader-dialog::backdrop,
+.saved-dialog::backdrop,
+.drive-video-dialog::backdrop {
+  background: rgba(10, 20, 12, .58);
+}
+
+.reader-header {
+  border-bottom: 2px solid var(--mk-line);
+  background: var(--mk-surface);
+}
+
+.reader-heading h2 {
+  color: var(--mk-ink);
+  font-size: clamp(22px, 2.6vw, 30px);
+}
+
+.reader-category {
+  color: var(--mk-ink-soft);
+  font-size: 13px;
+}
+
+.reader-toc-toggle,
+.reader-edition-toggle,
+.reader-original-link,
+.reader-file-link,
+.download-button,
+.offline-pdf-toggle,
+.pdfjs-control,
+.reader-toc-pagination button {
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+  font-weight: 600;
+}
+
+.reader-toc-toggle:hover,
+.reader-original-link:hover,
+.reader-file-link:hover {
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+}
+
+.reader-edition-toggle button[aria-pressed="true"] {
+  border-radius: 8px;
+  background: var(--mk-primary);
+  color: #fff;
+}
+
+.download-button {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary);
+  color: #fff;
+}
+
+.reader-toc {
+  border-inline-end: 2px solid var(--mk-line);
+  background: var(--mk-surface-low);
+}
+
+.reader-toc h3 {
+  font-family: var(--mk-font-display);
+}
+
+.reader-toc-link {
+  border-radius: 8px;
+}
+
+.reader-toc-link:hover {
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.reader-text {
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+}
+
+.reader-text-page-number,
+.reader-text-heading {
+  font-family: var(--mk-font-display);
+}
+
+.saved-dialog {
+  padding: 0;
+}
+
+.saved-dialog-header {
+  padding: 16px 20px;
+  border-bottom: 2px solid var(--mk-line);
+}
+
+.saved-dialog-header h2 {
+  color: var(--mk-ink);
+}
+
+.saved-list-item {
+  border-bottom: 1px solid var(--mk-line-soft);
+}
+
+.saved-list-title {
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+}
+
+.saved-list-remove {
+  border: 1px solid var(--mk-line);
+  border-radius: 8px;
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+}
+
+.saved-empty {
+  color: var(--mk-ink-soft);
+}
+
+.dialog-close,
+.icon-button {
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+}
+
+.dialog-close:hover,
+.icon-button:hover {
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.toast {
+  border: 2px solid var(--mk-primary);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-primary-lip);
+  color: #fff;
+  font-family: var(--mk-font-body);
+  font-weight: 500;
+  box-shadow: 0 8px 20px -14px rgba(10, 30, 15, .6);
+}
+
+/* ==========================================================================
+   9. Lessons / Dersler
+   ========================================================================== */
+
+.dersler-page {
+  background-color: var(--mk-bg);
+}
+
+.dersler-hero {
+  width: min(1152px, calc(100% - 48px));
+  min-height: 0;
+  margin: 24px auto 0;
+  padding: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border: 2px solid var(--mk-fox);
+  border-bottom: 4px solid var(--mk-fox-lip);
+  border-radius: var(--mk-radius-xl);
+  background: linear-gradient(135deg, var(--mk-fox-soft) 0%, var(--mk-surface) 55%, var(--mk-secondary-soft) 100%);
+}
+
+.dersler-copy {
+  min-width: 0;
+}
+
+.dersler-copy .eyebrow {
+  margin: 0 0 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(234, 88, 12, .4);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-fox-lip);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+.dersler-copy .eyebrow-rule {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mk-fox);
+}
+
+.dersler-hero h1 {
+  margin: 0;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.dersler-description {
+  max-width: 58ch;
+  margin: 14px 0 0;
+  color: var(--mk-ink-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.dersler-hero-books {
+  position: relative;
+  width: 190px;
+  height: 132px;
+  flex: none;
+}
+
+.dersler-hero-book {
+  position: absolute;
+  width: 84px;
+  height: 112px;
+  display: grid;
+  place-items: center;
+  border: 2px solid;
+  border-radius: 14px;
+  font-family: var(--mk-font-arabic);
+  font-size: 20px;
+}
+
+.dersler-hero-book--back {
+  left: 4px;
+  top: 10px;
+  transform: rotate(-8deg);
+  border-color: var(--mk-primary-lip);
+  background: var(--mk-primary);
+  color: #fff;
+}
+
+.dersler-hero-book--middle {
+  left: 52px;
+  top: 2px;
+  transform: rotate(3deg);
+  border-color: var(--mk-secondary);
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+}
+
+.dersler-hero-book--front {
+  left: 98px;
+  top: 14px;
+  transform: rotate(9deg);
+  border-color: var(--mk-fox-lip);
+  background: var(--mk-fox);
+  color: var(--mk-on-fox);
+}
+
+.lesson-discovery-sticky {
+  position: static;
+  top: auto;
+  z-index: auto;
+  width: min(1152px, calc(100% - 48px));
+  margin: 20px auto 0;
+  padding: 16px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-lg);
+  background: var(--mk-surface);
+  box-shadow: none;
+}
+
+.hero-search-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.lesson-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lesson-search {
+  flex: 1 1 260px;
+  min-height: 48px;
+  padding: 5px 14px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-surface-low);
+}
+
+.lesson-search:focus-within {
+  border-color: var(--mk-primary);
+  box-shadow: none;
+}
+
+.lesson-search input {
+  font-size: 15px;
+}
+
+.lesson-category {
+  flex: 0 1 240px;
+}
+
+.lesson-category select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 32px 0 12px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-md);
+  background-color: var(--mk-surface);
+  color: var(--mk-ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lesson-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+.lesson-pill {
+  min-height: 40px;
+  padding: 7px 14px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--mk-ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(.34, 1.56, .64, 1), background-color 120ms ease;
+}
+
+.lesson-pill:hover {
+  transform: translateY(-1px);
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.lesson-pill.is-active,
+.lesson-pill.is-active:hover {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+}
+
+.lesson-pill[data-category="Kafiyah"],
+.lesson-pill[data-category="İzhar"] {
+  border-color: var(--mk-sky);
+  border-bottom-color: var(--mk-sky-lip);
+  background: var(--mk-sky-soft);
+  color: var(--mk-sky-lip);
+}
+
+.lesson-pill[data-category="Metn-i Akaid"],
+.lesson-pill[data-category="Talhis"] {
+  border-color: var(--mk-grape);
+  border-bottom-color: var(--mk-grape-lip);
+  background: var(--mk-grape-soft);
+  color: var(--mk-grape-lip);
+}
+
+.lesson-pill[data-category="Mektubat KIRK MANA"],
+.lesson-pill[data-category="Kuduri Şerif"] {
+  border-color: var(--mk-fox);
+  border-bottom-color: var(--mk-fox-lip);
+  background: var(--mk-fox-soft);
+  color: var(--mk-fox-lip);
+}
+
+.lesson-pill[data-category="Menar"],
+.lesson-pill[data-category="Nuru'l İzah"] {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+.lesson-pill.is-active[data-category] {
+  border-color: var(--mk-primary);
+  border-bottom-color: var(--mk-primary-lip);
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+}
+
+.lesson-section {
+  width: min(1152px, calc(100% - 48px));
+  margin: 24px auto 0;
+  padding: 0 0 24px;
+  border: 0;
+  background: transparent;
+}
+
+.lesson-collection-panel {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.lesson-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.lesson-results-title {
+  margin: 0;
+  color: var(--mk-ink);
+  font-size: clamp(22px, 2.6vw, 28px);
+  font-weight: 700;
+}
+
+.lesson-results-bar .results-count {
+  margin-top: 2px;
+}
+
+.lesson-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.dersler-saved-toggle {
+  min-height: 42px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 2px solid var(--mk-secondary-container);
+  border-bottom: 4px solid var(--mk-secondary);
+  border-radius: 999px;
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dersler-saved-toggle[aria-pressed="true"] {
+  border-color: var(--mk-secondary);
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+}
+
+.dersler-saved-toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+}
+
+.drive-toggle-all {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-sm);
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.drive-toggle-all:hover {
+  border-color: var(--mk-primary);
+  background: var(--mk-primary-soft);
+}
+
+.local-media-tools {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.local-media-panel {
+  padding: 14px;
+  border: 2px solid var(--mk-line);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-surface-low);
+}
+
+.local-media-panel h2 {
+  margin: 0 0 4px;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+  font-size: 17px;
+}
+
+.local-media-panel > p {
+  margin: 0;
+  color: var(--mk-ink-soft);
+  font-size: 12px;
+}
+
+.local-media-item {
+  border: 1px solid var(--mk-line);
+  border-radius: 10px;
+  background: var(--mk-surface);
+}
+
+.lesson-collections {
+  display: grid;
+  gap: 12px;
+}
+
+.drive-video-course {
+  --col-accent: var(--mk-primary);
+  --col-soft: var(--mk-primary-soft);
+  --col-lip: var(--mk-primary-lip);
+  --col-on: var(--mk-on-primary);
+  border: 2px solid var(--col-accent);
+  border-bottom: 4px solid var(--col-lip);
+  border-radius: var(--mk-radius-lg);
+  background: linear-gradient(140deg, var(--col-soft), var(--mk-surface) 62%);
+  overflow: hidden;
+}
+
+.lesson-collection-list .drive-video-course:nth-child(3n + 2),
+.telegram-resource-group {
+  --col-accent: var(--mk-sky);
+  --col-soft: var(--mk-sky-soft);
+  --col-lip: var(--mk-sky-lip);
+  --col-on: var(--mk-on-sky);
+}
+
+.lesson-collection-list .drive-video-course:nth-child(3n),
+.mektubat-pdf-course {
+  --col-accent: var(--mk-fox);
+  --col-soft: var(--mk-fox-soft);
+  --col-lip: var(--mk-fox-lip);
+  --col-on: var(--mk-on-fox);
+}
+
+.lesson-collection-list .drive-video-course:nth-child(3n + 1) {
+  --col-accent: var(--mk-primary);
+  --col-soft: var(--mk-primary-soft);
+  --col-lip: var(--mk-primary-lip);
+  --col-on: var(--mk-on-primary);
+}
+
+.drive-video-course-summary {
+  min-height: 76px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.drive-video-course-summary::-webkit-details-marker {
+  display: none;
+}
+
+.drive-video-course-summary:hover {
+  background: rgba(255, 255, 255, .45);
+}
+
+.drive-video-course-summary::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  margin-inline-start: auto;
+  border-right: 2px solid var(--col-lip);
+  border-bottom: 2px solid var(--col-lip);
+  transform: rotate(45deg);
+  transition: transform 180ms ease;
+}
+
+.drive-video-course[open] > .drive-video-course-summary::after {
+  transform: rotate(225deg);
+}
+
+.collection-cover {
+  width: 52px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border: 2px solid var(--col-accent);
+  border-bottom: 4px solid var(--col-lip);
+  border-radius: 12px;
+  background: var(--mk-surface);
+  color: var(--col-lip);
+  font-family: var(--mk-font-arabic);
+  font-size: 18px;
+}
+
+.collection-cover--emsile {
+  background: var(--mk-primary-soft);
+  color: var(--mk-primary-lip);
+}
+
+.drive-video-course-title {
+  min-width: 0;
+  color: var(--mk-ink);
+  font-family: var(--mk-font-body);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.drive-video-course-count {
+  flex: none;
+  margin-inline-start: 4px;
+  padding: 3px 10px;
+  border: 1px solid var(--col-accent);
+  border-radius: 999px;
+  background: var(--mk-surface);
+  color: var(--col-lip);
+  font-family: var(--mk-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.lesson-collection-content {
+  padding: 0 16px 16px;
+}
+
+.emsile-intro,
+.offline-status,
+.mektubat-pdf-note {
+  color: var(--mk-ink-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.emsile-video-grid,
+.drive-video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.emsile-video-card {
+  border: 2px solid var(--mk-line);
+  border-bottom: 4px solid var(--mk-line);
+  border-radius: var(--mk-radius-md);
+  background: var(--mk-surface);
+  overflow: hidden;
+}
+
+.emsile-video-card:hover {
+  border-color: var(--mk-primary);
+}
+
+.emsile-video-number {
+  font-family: var(--mk-font-mono);
+  color: var(--mk-primary);
+}
+
+.emsile-video-title {
+  color: var(--mk-ink);
+  font-weight: 600;
+}
+
+.emsile-play-button,
+.emsile-save-button,
+.emsile-close-player {
+  min-height: 40px;
+  border: 2px solid var(--mk-primary);
+  border-bottom: 4px solid var(--mk-primary-lip);
+  border-radius: 10px;
+  background: var(--mk-primary);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.emsile-save-button {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+.mektubat-pdf-item {
+  border: 1px solid var(--mk-line);
+  border-radius: 12px;
+  background: var(--mk-surface);
+}
+
+.mektubat-pdf-title {
+  color: var(--mk-ink);
+  font-weight: 600;
+}
+
+.lesson-link,
+.mektubat-pdf-download,
+.mektubat-pdf-offline {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 2px solid var(--mk-primary);
+  border-bottom: 4px solid var(--mk-primary-lip);
+  border-radius: 10px;
+  background: var(--mk-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mektubat-pdf-download {
+  border-color: var(--mk-line);
+  border-bottom-color: var(--mk-line);
+  background: var(--mk-surface);
+  color: var(--mk-ink);
+}
+
+.mektubat-pdf-offline {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+.lesson-item {
+  border: 1px solid var(--mk-line);
+  border-radius: 10px;
+  background: var(--mk-surface);
+}
+
+.resource-empty {
+  padding: 28px;
+  border: 2px dashed var(--mk-line);
+  border-radius: var(--mk-radius-lg);
+  background: var(--mk-surface);
+  text-align: center;
+}
+
+.resource-empty h2 {
+  color: var(--mk-ink);
+  font-family: var(--mk-font-display);
+}
+
+.resource-empty p {
+  color: var(--mk-ink-soft);
+}
+
+/* ==========================================================================
+   10. Responsive
+   ========================================================================== */
+
+@media (max-width: 1199px) {
+  .header-inner {
+    gap: 10px;
+  }
+
+  .main-nav a {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .saved-label {
+    display: none;
+  }
+
+  .saved-toggle {
+    padding-inline: 11px;
+  }
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .site-header {
+    top: 0;
+    padding: 0;
+  }
+
+  .header-inner {
+    width: 100%;
+    padding: 8px 12px;
+    gap: 8px;
+    border-width: 0 0 2px;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .header-actions {
+    margin-inline-start: auto;
+    gap: 6px;
+  }
+
+  .locale-selector select {
+    min-height: 40px;
+    max-width: 66px;
+    padding: 0 22px 0 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .theme-toggle {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+  }
+
+  .saved-toggle {
+    min-height: 40px;
+    padding-inline: 10px;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    z-index: 80;
+    inset-inline: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    border-top: 2px solid var(--mk-line);
+    background: var(--mk-surface);
+    box-shadow: 0 -8px 22px -20px rgba(10, 30, 15, .6);
+  }
+
+  .mobile-nav-link {
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    border-radius: 12px;
+    color: var(--mk-ink-soft);
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .mobile-nav-link svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-nav-link.is-current {
+    background: var(--mk-primary-soft);
+    color: var(--mk-primary-lip);
+  }
+
+  .mobile-nav-link:active {
+    transform: scale(.97);
+  }
+
+  .hero {
+    width: calc(100% - 32px);
+    margin-top: 16px;
+    padding: 22px;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    border-radius: var(--mk-radius-lg);
+  }
+
+  .hero-panel {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .quran-entry-section,
+  .catalog-section,
+  .site-footer,
+  .dersler-hero,
+  .lesson-discovery-sticky,
+  .lesson-section {
+    width: calc(100% - 32px);
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .dersler-hero {
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dersler-hero-books {
+    align-self: center;
+  }
+
+  .lesson-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .lesson-pill {
+    flex: none;
+  }
+
+  .quick-filter-list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: thin;
+  }
+
+  .quick-filter-button {
+    flex: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero h1 {
+    font-size: clamp(28px, 8vw, 34px);
+  }
+
+  .hero-description {
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .hero-actions .hero-link {
+    width: 100%;
+  }
+
+  .quran-entry-card {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .quran-entry-cta {
+    width: 100%;
+    text-align: center;
+  }
+
+  .quran-entry-copy {
+    flex-basis: calc(100% - 68px);
+  }
+
+  .catalog-toolbar {
+    align-items: flex-start;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sort-control {
+    flex: 1;
+  }
+
+  .sort-control select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book-grid.is-list .book-card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+
+  .book-grid.is-list .book-card-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .book-grid.is-list .book-actions {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+  }
+
+  .book-grid.is-list .read-button {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .catalog-pagination {
+    flex-wrap: wrap;
+  }
+
+  .catalog-pagination > span {
+    order: -1;
+    width: 100%;
+  }
+
+  .page-button {
+    flex: 1;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .lesson-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .lesson-category {
+    flex: 1 1 auto;
+  }
+
+  .drive-video-course-summary {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .drive-video-course-count {
+    margin-inline-start: 0;
+  }
+
+  .drive-video-course-summary::after {
+    margin-inline-start: auto;
+  }
+
+  .emsile-video-grid,
+  .drive-video-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand-name {
+    font-size: 16px;
+  }
+
+  .brand-mark {
+    width: 23px;
+  }
+
+  .brand-mark span {
+    width: 6px;
+  }
+
+  .header-inner {
+    padding-inline: 10px;
+  }
+
+  .hero,
+  .quran-entry-section,
+  .catalog-section,
+  .site-footer,
+  .dersler-hero,
+  .lesson-discovery-sticky,
+  .lesson-section {
+    width: calc(100% - 24px);
+  }
+
+  .hero {
+    padding: 18px;
+  }
+
+  .hero-panel {
+    padding: 12px;
+  }
+
+  .hero-panel-calligraphy {
+    min-height: 88px;
+    font-size: 28px;
+  }
+
+  .hero-panel-stats {
+    gap: 6px;
+  }
+
+  .hero-stat strong {
+    font-size: 17px;
+  }
+
+  .hero-stat span {
+    font-size: 10px;
+  }
+
+  .catalog-section {
+    margin-top: 22px;
+  }
+
+  .toolbar-actions {
+    flex-wrap: wrap;
+  }
+
+  .view-toggle {
+    margin-inline-start: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .locale-selector select {
+    max-width: 58px;
+  }
+}
+
+/* ==========================================================================
+   11. Dark theme
+   ========================================================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --mk-primary: #58CC02;
+  --mk-primary-bright: #58CC02;
+  --mk-primary-lip: #14532D;
+  --mk-primary-soft: rgba(88, 204, 2, .16);
+  --mk-on-primary: #0A2E00;
+  --mk-on-primary-bright: #0A2E00;
+
+  --mk-secondary: #FFC800;
+  --mk-secondary-container: #D97706;
+  --mk-secondary-soft: rgba(255, 200, 0, .14);
+  --mk-on-secondary: #2A1F00;
+  --mk-on-secondary-container: #2A1F00;
+
+  --mk-sky: #38BDF8;
+  --mk-sky-lip: #0369A1;
+  --mk-sky-soft: rgba(56, 189, 248, .15);
+  --mk-on-sky: #082F49;
+
+  --mk-fox: #FB923C;
+  --mk-fox-lip: #C2410C;
+  --mk-fox-soft: rgba(251, 146, 60, .15);
+  --mk-on-fox: #1C1917;
+
+  --mk-grape: #A78BFA;
+  --mk-grape-lip: #5B21B6;
+  --mk-grape-soft: rgba(167, 139, 250, .16);
+  --mk-on-grape: #2E1065;
+
+  --mk-bg: #111611;
+  --mk-surface: #192019;
+  --mk-surface-low: #1E261E;
+  --mk-surface-container: #263026;
+  --mk-surface-high: #303C30;
+  --mk-ink: #E2E8E0;
+  --mk-ink-soft: #B8C4B6;
+  --mk-outline: #8A9688;
+  --mk-line: #3F4B3E;
+  --mk-line-soft: #2A332A;
+  --mk-focus: #A7D4FF;
+
+  --paper: var(--mk-bg);
+  --paper-deep: var(--mk-surface-low);
+  --surface: var(--mk-surface);
+  --ink: var(--mk-ink);
+  --muted: var(--mk-ink-soft);
+  --green: var(--mk-primary);
+  --green-deep: #86EFAC;
+  --green-accent: var(--mk-primary);
+  --green-accent-hover: #7ED321;
+  --green-soft: var(--mk-primary-soft);
+  --brass: var(--mk-secondary);
+  --sun: var(--mk-secondary);
+  --green-edge: var(--mk-line);
+  --line: var(--mk-line);
+  --edge: var(--mk-line);
+  --focus: var(--mk-focus);
+  --blue: var(--mk-sky);
+  --blue-soft: var(--mk-sky-soft);
+}
+
+html[data-theme="dark"] body {
+  background-color: var(--mk-bg);
+  background-image:
+    radial-gradient(circle at 12% 6%, rgba(88, 204, 2, .08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 16%, rgba(56, 189, 248, .06) 0%, transparent 38%),
+    radial-gradient(circle at 18% 88%, rgba(251, 146, 60, .05) 0%, transparent 40%),
+    radial-gradient(rgba(226, 232, 224, .07) 1px, transparent 1px);
+}
+
+html[data-theme="dark"] .header-inner,
+html[data-theme="dark"] .hero-panel-calligraphy,
+html[data-theme="dark"] .book-cover,
+html[data-theme="dark"] .search-box,
+html[data-theme="dark"] .locale-selector select,
+html[data-theme="dark"] .theme-toggle,
+html[data-theme="dark"] .saved-toggle,
+html[data-theme="dark"] .mobile-nav,
+html[data-theme="dark"] .book-card,
+html[data-theme="dark"] .catalog-pagination,
+html[data-theme="dark"] .recent-reading,
+html[data-theme="dark"] .lesson-discovery-sticky,
+html[data-theme="dark"] .drive-video-course,
+html[data-theme="dark"] .emsile-video-card,
+html[data-theme="dark"] .mektubat-pdf-item,
+html[data-theme="dark"] .reader-dialog,
+html[data-theme="dark"] .saved-dialog {
+  background-color: var(--mk-surface);
+}
+
+html[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, var(--mk-surface) 0%, rgba(88, 204, 2, .12) 58%, rgba(56, 189, 248, .10) 100%);
+}
+
+html[data-theme="dark"] .quran-entry-card {
+  background: linear-gradient(90deg, rgba(56, 189, 248, .14), var(--mk-surface) 55%, rgba(88, 204, 2, .10));
+}
+
+html[data-theme="dark"] .quran-entry-ornament {
+  color: #082F49;
+}
+
+html[data-theme="dark"] .quran-entry-cta {
+  color: #082F49;
+}
+
+html[data-theme="dark"] .hero-actions .hero-link {
+  color: var(--mk-on-primary-bright);
+}
+
+html[data-theme="dark"] .hero-actions .hero-link-secondary {
+  border-color: var(--mk-secondary-container);
+  border-bottom-color: var(--mk-secondary);
+  background: var(--mk-secondary-soft);
+  color: var(--mk-secondary);
+}
+
+html[data-theme="dark"] .hero-stat--green strong { color: #86EFAC; }
+html[data-theme="dark"] .hero-stat--sky strong { color: #7DD3FC; }
+html[data-theme="dark"] .hero-stat--fox strong { color: #FDBA74; }
+
+html[data-theme="dark"] .book-card {
+  background: linear-gradient(155deg, var(--card-soft) 0%, var(--mk-surface) 62%, var(--mk-surface) 100%);
+}
+
+html[data-theme="dark"] .book-card[data-subject="fikih-hukum-islam"],
+html[data-theme="dark"] .book-card[data-subject="dakwah"],
+html[data-theme="dark"] .book-card[data-subject="review"] { --card-ink: #86EFAC; }
+html[data-theme="dark"] .book-card[data-subject="tafsir"],
+html[data-theme="dark"] .book-card[data-subject="tanya-jawab-islam"],
+html[data-theme="dark"] .book-card[data-subject="sejarah-tarikh"] { --card-ink: #FDBA74; }
+html[data-theme="dark"] .book-card[data-subject="quran"],
+html[data-theme="dark"] .book-card[data-subject="tajwid-qiraat"],
+html[data-theme="dark"] .book-card[data-subject="bahasa-arab"] { --card-ink: #7DD3FC; }
+html[data-theme="dark"] .book-card[data-subject="hadis"],
+html[data-theme="dark"] .book-card[data-subject="usul-hadis"],
+html[data-theme="dark"] .book-card[data-subject="usul-fikih"] { --card-ink: #FDE68A; }
+html[data-theme="dark"] .book-card[data-subject="aqidah-kalam"] { --card-ink: #C4B5FD; }
+
+html[data-theme="dark"] .category-label,
+html[data-theme="dark"] .language-label-small,
+html[data-theme="dark"] .book-cover,
+html[data-theme="dark"] .hero-stat,
+html[data-theme="dark"] .quick-filter-button,
+html[data-theme="dark"] .lesson-pill,
+html[data-theme="dark"] .page-button,
+html[data-theme="dark"] .view-toggle,
+html[data-theme="dark"] .sort-control select,
+html[data-theme="dark"] .lesson-category select,
+html[data-theme="dark"] .drive-toggle-all,
+html[data-theme="dark"] .saved-filter-toggle {
+  background-color: var(--mk-surface);
+}
+
+html[data-theme="dark"] .quick-filter-button[aria-pressed="true"],
+html[data-theme="dark"] .lesson-pill.is-active,
+html[data-theme="dark"] .main-nav .nav-current {
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+}
+
+html[data-theme="dark"] .quick-filter-button[data-subject-id="tafsir"][aria-pressed="true"],
+html[data-theme="dark"] .quick-filter-button[data-subject-id="tanya-jawab-islam"][aria-pressed="true"],
+html[data-theme="dark"] .quick-filter-button[data-subject-id="sejarah-tarikh"][aria-pressed="true"] {
+  background: var(--mk-fox);
+  color: var(--mk-on-fox);
+}
+
+html[data-theme="dark"] .quick-filter-button[data-subject-id="quran"][aria-pressed="true"],
+html[data-theme="dark"] .quick-filter-button[data-subject-id="tajwid-qiraat"][aria-pressed="true"],
+html[data-theme="dark"] .quick-filter-button[data-subject-id="bahasa-arab"][aria-pressed="true"] {
+  background: var(--mk-sky);
+  color: var(--mk-on-sky);
+}
+
+html[data-theme="dark"] .quick-filter-button[data-subject-id="hadis"][aria-pressed="true"],
+html[data-theme="dark"] .quick-filter-button[data-subject-id="usul-hadis"][aria-pressed="true"],
+html[data-theme="dark"] .quick-filter-button[data-subject-id="usul-fikih"][aria-pressed="true"] {
+  background: var(--mk-secondary-container);
+  color: var(--mk-on-secondary-container);
+}
+
+html[data-theme="dark"] .quick-filter-button[data-subject-id="aqidah-kalam"][aria-pressed="true"] {
+  background: var(--mk-grape);
+  color: var(--mk-on-grape);
+}
+
+html[data-theme="dark"] .drive-video-course-summary:hover {
+  background: rgba(255, 255, 255, .04);
+}
+
+html[data-theme="dark"] .reader-toc {
+  background: var(--mk-surface-low);
+}
+
+html[data-theme="dark"] .reader-header {
+  background: var(--mk-surface);
+}
+
+html[data-theme="dark"] .reader-edition-toggle button[aria-pressed="true"] {
+  background: var(--mk-primary-bright);
+  color: var(--mk-on-primary-bright);
+}
+
+html[data-theme="dark"] .download-button,
+html[data-theme="dark"] .read-button,
+html[data-theme="dark"] .emsile-play-button {
+  color: var(--card-on, #0A2E00);
+}
+
+html[data-theme="dark"] .toast {
+  background: #14532D;
+  color: #ECFDF5;
+}
+
+/* ==========================================================================
+   12. RTL + reduced motion
+   ========================================================================== */
+
+html[dir="rtl"] .brand-mark {
+  flex-direction: row-reverse;
+}
+
+html[dir="rtl"] .book-cover::before {
+  inset-inline-start: 14px;
+  box-shadow: -11px 0 0 rgba(0, 0, 0, .06), -22px 0 0 rgba(0, 0, 0, .04);
+}
+
+html[dir="rtl"] .site-footer {
+  text-align: right;
+}
+
+html[dir="rtl"] .footer-brand .brand-mark {
+  transform-origin: right center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .book-card:hover,
+  .quran-entry-card:hover,
+  .quick-filter-button:hover,
+  .lesson-pill:hover,
+  .read-button:hover {
+    transform: none;
+  }
+}

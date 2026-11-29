@@ -54,7 +54,7 @@
   position: absolute;
   z-index: 0;
   border-radius: 50%;
-  background: rgba(217, 189, 127, 0.45);
+  background: rgba(88, 204, 2, 0.20);
   pointer-events: none;
   transform: translate(-50%, -50%) scale(0);
   animation: maktabah-button-splash 580ms cubic-bezier(0.15, 0.55, 0.28, 1) forwards;

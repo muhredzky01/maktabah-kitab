@@ -1,36 +1,75 @@
-# Design system
+# Design system — Maktabah Kitab (Bright Duolingo Modern)
 
 ## Direction
 
-Operate mode for the catalog and Dersler; Read mode for the PDF reader. Bound kitab covers become bright, tactile entry points into a focused study library. The interface borrows the supplied lesson video's friendly green, blue, and yellow energy without Duolingo assets or invented game mechanics such as XP, streaks, or ratings.
+Maktabah Kitab — Bright Duolingo Modern pairs Duolingo's iconic Feather Green and tactile 3D push-button physics with a brighter, multi-color scholarly palette and a simpler, reader-first web structure. Designed for readers across Bahasa Indonesia, Arabic, Turkish, and English, every card, filter pill, and button feels crisp, joyful, and effortless to scan.
 
-## Tokens
+## Tokens (Single Source of Truth)
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| Page | `#EEF4E8` | `#0F1A13` |
-| Surface | `#FFFFFF` | `#17261C` |
-| Ink | `#1F3324` | `#E8F1E6` |
-| Secondary text | `#4F6A55` | `#A9C0AB` |
-| Library green | `#2F7A40` | `#6CC47C` |
-| Sun yellow | `#FFD75E` | `#F5C842` |
-| Soft green | `#DCEAD2` | `rgba(108, 196, 124, .16)` |
-| Divider | `#D6E5CC` | `#2A4232` |
-| Focus | `#155EEF` | `#A7D4FF` |
+```css
+:root {
+  /* warna */
+  --bg: #F7FBF4;            /* latar halaman */
+  --surface: #FFFFFF;
+  --ink: #1F3324;
+  --ink-2: #4F6A55;
+  --line: #D6E5CC;
+  --green: #15803D;         /* utama */
+  --green-lime: #58CC02;    /* tombol aksi utama di hero */
+  --green-edge: #14532D;    /* "lip" 3D tombol hijau */
+  --blue: #0284C7;  --blue-edge: #075985;
+  --orange: #EA580C; --orange-edge: #9A3412;
+  --purple: #7C3AED; --purple-edge: #5B21B6;
+  --gold: #FACC15;  --gold-edge: #CA8A04;   /* pil bintang, tombol "Ayat Tersimpan" */
+  --green-soft: #DCFCE7; --blue-soft: #E0F2FE; --orange-soft: #FFEDD5; --purple-soft: #EDE9FE;
+  --focus: #155EEF;
 
-## Type and layout
+  /* bentuk */
+  --r-md: 16px; --r-lg: 20px; --r-xl: 24px; --r-pill: 999px;
 
-- Plus Jakarta Sans carries interface copy; Baloo 2 is reserved for display headings, and Amiri supports Arabic titles and cover details, with system fallbacks.
-- Keep the introduction, search, subject chips, and results in a single catalog flow. Use a three-column book grid on wide screens, two columns on tablets and phones, and the existing compact subject list when a field is selected.
-- Use bright, source-title-based cover patterns with rounded corners. Do not invent book authors, ratings, or jacket claims.
-- Use rounded controls and cards with restrained lower-edge shadows to make primary actions feel tactile. Green marks reading and saving; blue distinguishes course links; yellow is a small interaction accent.
-- Keep the reader visually quieter than the catalog: clear PDF controls, a continuous page column, an optional contents rail, and light canvas around the original document.
-- Arabic uses right-to-left interface direction; mixed-script titles retain automatic text direction. Keep keyboard focus visible, touch targets at least 44px, and reduced-motion behavior.
-- Kitab and Dersler share the `maktabah-theme-v1` device-local light/dark preference. Belajar retains its existing theme control and storage.
+  /* tombol 3D */
+  --btn-border: 2px;
+  --btn-lip: 4px;           /* 5px untuk tombol besar */
+  --btn-ease: cubic-bezier(.34, 1.56, .64, 1);
+  --btn-dur: 120ms;
+  --card-lift-dur: 180ms;
 
-## Product boundaries
+  /* tata letak */
+  --page-gutter: 20px;
+  --wrap-desktop: 72rem;    /* max-w-6xl */
+  --wrap-mobile: 28rem;     /* max-w-md */
+}
 
-- The four-language site selector controls interface language, not book language.
-- Show an in-app contents list only when verified outline metadata exists. The original PDF remains the reading source.
-- Offline saving is explicit and per item. Only validated Cloudflare-backed PDFs and supported videos are eligible; Drive links remain online-only.
-- Preserve existing search, filters, sorting, favorites, playback, downloads, reader controls, and source metadata during visual changes.
+[data-theme="dark"] {
+  --bg: #0F1A13;
+  --surface: #17261C;
+  --ink: #E8F1E6;
+  --ink-2: #A9C0AB;
+  --line: #2A4232;
+  --green: #6CC47C;
+  --focus: #A7D4FF;
+}
+```
+
+## Type and typography
+
+- **Bricolage Grotesque** carries display headings and major titles.
+- **Fredoka** carries interface copy, buttons, chips, and labels.
+- **DM Mono** handles counts, surah numbers, and tabular figures.
+- **Amiri** supports authentic Arabic script, Quran verses, and calligraphy.
+- System fallbacks remain in place for robust offline rendering.
+
+## 3D Push-Button Physics (`.btn`)
+
+All primary interactive controls share the `.btn` base:
+- Resting on a 4px (or 5px) tactile bottom lip.
+- Lifting -2px on hover with an increased lip shadow.
+- Depressing +3px into the lip on active/click (120ms spring).
+- High-contrast visible focus outline (3px solid `--focus`).
+- Respects `prefers-reduced-motion: reduce`.
+
+## Product Boundaries
+
+- Preserve all verified sources, catalogs, Tanzil text, translations, and Mutaalaa records without invented data, fake streaks, XP, or ratings.
+- The four-language site selector controls interface language (ID, TR, EN, AR).
+- All touch targets strictly maintain at least 44×44px.
