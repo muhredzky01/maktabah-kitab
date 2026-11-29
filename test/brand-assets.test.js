@@ -46,8 +46,8 @@ test("Maktabah manifest declares standalone app icons and the brand green", asyn
   assert.equal(manifest.name, "Maktabah Kitab");
   assert.equal(manifest.short_name, "Maktabah");
   assert.equal(manifest.display, "standalone");
-  assert.equal(manifest.background_color, "#0F6B2F");
-  assert.equal(manifest.theme_color, "#0F6B2F");
+  assert.equal(manifest.background_color, "#F7FBF4");
+  assert.equal(manifest.theme_color, "#15803D");
   assert.deepEqual(
     manifest.icons.map(({ sizes, purpose }) => [sizes, purpose]),
     [
@@ -66,7 +66,7 @@ test("Maktabah page shells share the new icons and show the accessible loading s
 
     assert.match(html, /rel="icon"[^>]+href="\/favicon-32\.png"/u, path);
     assert.match(html, /rel="apple-touch-icon"[^>]+href="\/icons\/apple-touch-icon\.png"/u, path);
-    assert.match(html, /name="theme-color" content="#0F6B2F"/u, path);
+    assert.match(html, /name="theme-color" content="#F7FBF4"/u, path);
     assert.match(html, /id="maktabah-splash"[^>]+role="status"[^>]+aria-live="polite"/u, path);
     assert.match(html, /aria-label="Memuat Maktabah"/u, path);
     assert.match(html, /dir="rtl" lang="ar">المكتبية/u, path);

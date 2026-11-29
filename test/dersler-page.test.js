@@ -204,10 +204,11 @@ test("catalog shells use shared accessible button effects without duplicate ripp
   assert.match(buttonEffectsStyles, /prefers-reduced-motion:\s*reduce/);
 });
 
-test("book catalog cover illustration echoes the three Mektubat volumes", async () => {
+test("book catalog hero summarizes the collection in the redesign", async () => {
   const homePage = await readFile(new URL("../src/main.js", import.meta.url), "utf8");
-  assert.match(homePage, /hero-art-book-mid/);
-  assert.match(styles, /\.hero-art-book-mid/);
+  assert.match(homePage, /hero-panel-calligraphy/);
+  assert.match(homePage, /hero-stat--green/);
+  assert.match(homePage, /id="hero-book-count"/);
 });
 
 test("mobile playback history and downloads use full-width panels", () => {

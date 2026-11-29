@@ -25,7 +25,9 @@
     "media:kitap:upload:new": "node --env-file=.env.local scripts/upload-new-kitap-videos.js",
     "media:kitap:upload:mektubat": "node --env-file=.env.local scripts/upload-mektubat-kirk-mana.js",
     "site:deploy": "npx --yes vercel@latest deploy --yes --prod",
-    "test": "node --test"
+    "test": "node --test",
+    "electron": "electron electron/main.cjs",
+    "electron:dev": "electron electron/main.cjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.1.1",
@@ -34,9 +36,11 @@
     "@vercel/blob": "^2.8.2",
     "sharp": "^0.35.5",
     "tesseract.js": "^7.0.0",
-    "vite": "^7.0.0"
+    "vite": "^7.0.0",
+    "electron": "^35.0.0"
   },
   "dependencies": {
     "pdfjs-dist": "^6.5.438"
-  }
+  },
+  "main": "electron/main.cjs"
 }

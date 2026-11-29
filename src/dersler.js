@@ -55,6 +55,7 @@ import {
 } from "./i18n.js";
 import { registerOfflineShell } from "./pwa.js";
 import "./style.css";
+import "./redesign.css";
 
 const initialLocale = getLocale();
 applyLocale(initialLocale);
@@ -64,6 +65,16 @@ document.querySelector('meta[name="description"]').content = translate("dersler.
 const localeSelect = document.querySelector("#locale-select");
 if (!localeSelect) throw new Error("Elemen wajib tidak ditemukan: #locale-select");
 localeSelect.value = initialLocale;
+const compactLocaleQuery = window.matchMedia("(max-width: 1023px)");
+function syncLocaleOptionLabels() {
+  const compact = compactLocaleQuery.matches;
+  for (const option of localeSelect.options) {
+    const fullName = translate(`language.name.${option.value}`);
+    option.textContent = compact ? option.value.toUpperCase() : fullName;
+  }
+}
+syncLocaleOptionLabels();
+compactLocaleQuery.addEventListener?.("change", syncLocaleOptionLabels);
 const themeToggle = document.querySelector("#theme-toggle");
 const themeToast = document.querySelector("#theme-toast");
 const derslerToast = document.querySelector("#dersler-toast");
@@ -105,6 +116,7 @@ refreshPageTranslations();
 localeSelect.addEventListener("change", () => {
   setLocale(localeSelect.value);
   applyTranslations(document);
+  syncLocaleOptionLabels();
   themeController.refreshLabel();
   document.title = translate("dersler.page.title");
   document.querySelector('meta[name="description"]').content = translate("dersler.page.description");

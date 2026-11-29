@@ -1,13 +1,13 @@
 {
   "name": "Maktabah Kitab",
   "short_name": "Maktabah",
-  "description": "Katalog kitab dan ruang belajar Emsile.",
+  "description": "Katalog kitab Islam, Al-Qur'an, tafsir, dan ruang belajar Emsile.",
   "lang": "id",
   "start_url": "/dersler.html",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#0F6B2F",
-  "theme_color": "#0F6B2F",
+  "background_color": "#F7FBF4",
+  "theme_color": "#15803D",
   "icons": [
     {
       "src": "/icons/icon-192.png",

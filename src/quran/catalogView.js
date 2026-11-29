@@ -407,6 +407,7 @@ export function mountQuranCatalog({
   searchInput.id = "quran-search-input";
   searchInput.value = state.query;
   searchInput.setAttribute("name", "q");
+  searchInput.setAttribute("aria-label", translate("quran.search.label"));
   searchInput.setAttribute("placeholder", translate("quran.search.placeholder"));
   searchInput.setAttribute("autocomplete", "off");
   const searchIcon = appendIcon(document, searchLabel, ICONS.search, "quran-icon quran-searchbar-icon");
@@ -433,6 +434,8 @@ export function mountQuranCatalog({
     "quran-catalog-search-submit quran-btn quran-btn-primary"
   );
   searchSubmit.type = "submit";
+  searchSubmit.setAttribute("aria-label", translate("quran.search.submit"));
+  searchSubmit.setAttribute("title", translate("quran.search.submit"));
   appendIcon(document, searchSubmit, ICONS.search);
   appendText(searchSubmit, "span", "quran-btn-label", translate("quran.search.submit"));
   searchForm.append(searchLabel, searchSubmit);

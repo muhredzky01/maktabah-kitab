@@ -3931,7 +3931,7 @@ html[data-theme="dark"] dialog::backdrop {
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 720px) {
   .quran-entry-section {
     width: min(100% - 32px, 1240px);
   }
@@ -4052,4 +4052,39 @@ html[data-theme="dark"] .cross-catalog-link-secondary {
   background: #1e3326;
   color: #a3e6be;
   border-color: #2c4a35;
+}
+
+/* Quran routes only: the shared header controls need real 44px touch targets
+   and the language select must show its full label on the narrowest phones. */
+@media (max-width: 720px) {
+  html.quran-route .theme-toggle,
+  html.quran-route .maktabah-sound-toggle {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  html.quran-route .saved-toggle {
+    height: 44px;
+    min-height: 44px;
+  }
+
+  html.quran-route .locale-selector select {
+    height: 44px;
+    min-height: 44px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 349px) {
+  html.quran-route .locale-selector {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html.quran-route .locale-selector select {
+    width: 100%;
+    max-width: none;
+  }
 }

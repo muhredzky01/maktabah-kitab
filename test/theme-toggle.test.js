@@ -56,7 +56,7 @@ test("theme toggle applies and persists a choice and refreshes its translated la
   button.click();
   assert.equal(controller.getTheme(), "dark");
   assert.equal(root.dataset.theme, "dark");
-  assert.equal(themeColorMeta.content, "#0F1A13");
+  assert.equal(themeColorMeta.content, "#111611");
   assert.equal(button.attributes.get("aria-pressed"), "true");
   assert.equal(button.attributes.get("aria-label"), "id:theme.action.light");
   assert.equal(storage.values.get("maktabah-theme-v1"), "dark");

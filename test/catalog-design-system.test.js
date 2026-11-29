@@ -2,11 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [styles, catalogPage, catalogScript, derslerPage] = await Promise.all([
+const [styles, catalogPage, catalogScript, derslerPage, redesignStyles] = await Promise.all([
   readFile(new URL("../src/style.css", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../src/main.js", import.meta.url), "utf8"),
-  readFile(new URL("../dersler.html", import.meta.url), "utf8")
+  readFile(new URL("../dersler.html", import.meta.url), "utf8"),
+  readFile(new URL("../src/redesign.css", import.meta.url), "utf8")
 ]);
 
 test("shared catalog tokens match Belajar's palette and raised controls", () => {
@@ -43,15 +44,17 @@ test("shared catalog tokens match Belajar's palette and raised controls", () => 
   }
 });
 
-test("Kitab and Dersler load Belajar's Latin, Arabic, and display fonts", () => {
+test("Kitab and Dersler load the Bright Duolingo Modern font stack", () => {
   for (const page of [catalogPage, derslerPage]) {
-    assert.match(page, /family=Plus\+Jakarta\+Sans/u);
+    assert.match(page, /family=Bricolage\+Grotesque/u);
+    assert.match(page, /family=Fredoka/u);
+    assert.match(page, /family=DM\+Mono/u);
     assert.match(page, /family=Amiri/u);
-    assert.match(page, /family=Baloo\+2/u);
   }
-  assert.match(styles, /--sans:\s*"Plus Jakarta Sans"/u);
-  assert.match(styles, /--serif:\s*"Amiri"/u);
-  assert.match(styles, /--display:\s*"Baloo 2"/u);
+  assert.match(redesignStyles, /--mk-font-body:\s*"Fredoka"/u);
+  assert.match(redesignStyles, /--mk-font-display:\s*"Bricolage Grotesque"/u);
+  assert.match(redesignStyles, /--mk-font-mono:\s*"DM Mono"/u);
+  assert.match(redesignStyles, /--mk-font-arabic:\s*"Amiri"/u);
   assert.match(catalogScript, /id="theme-toggle"/u);
   assert.match(derslerPage, /id="theme-toggle"/u);
 });

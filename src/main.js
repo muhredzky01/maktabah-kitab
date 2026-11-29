@@ -39,6 +39,7 @@ import {
 import { shouldUsePdfJsReader } from "./readerPolicy.js";
 import { registerOfflineShell } from "./pwa.js";
 import "./style.css";
+import "./redesign.css";
 
 const icon = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>',
@@ -133,50 +134,51 @@ app.innerHTML = `
         <span class="brand-name">Maktabah <b>Kitab</b></span>
       </a>
       <nav class="main-nav" data-i18n-aria-label="navigation.main" aria-label="Navigasi utama">
-        <a class="nav-current" href="/index.html#katalog" aria-current="page"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16M4 12h16M4 19h10"></path></svg><span data-i18n="navigation.catalog">Katalog kitab</span></a>
-        <a href="/quran"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg><span data-i18n="quran.navigation">Al-Qur'an</span></a>
-        <a href="/dersler.html"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="navigation.dersler">Dersler</span></a>
-        <a href="/mutaalaa.html"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h6l3 3 3-3h6v12h-6l-3 3-3-3H3Z"></path></svg><span data-i18n="navigation.mutaalaa">Belajar</span></a>
+        <a class="nav-current" href="/index.html#katalog" aria-current="page"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg><span data-i18n="navigation.catalog">Katalog kitab</span></a>
+        <a href="/quran"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"></path><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 1 20 23V5.5Z"></path></svg><span data-i18n="quran.navigation">Al-Qur'an</span></a>
+        <a href="/dersler.html"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg><span data-i18n="navigation.lessons">Lessons</span></a>
+        <a href="/mutaalaa.html"><svg class="nav-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5 12 4l9 4.5-9 4.5Z"></path><path d="M7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"></path></svg><span data-i18n="navigation.study">Study</span></a>
       </nav>
-      <label class="locale-selector" for="locale-select">
-        <span class="visually-hidden" data-i18n="language.label">${translate("language.label")}</span>
-        <select id="locale-select" name="locale" data-i18n-aria-label="language.label" aria-label="${translate("language.label")}">
-          <option value="id">Bahasa Indonesia</option>
-          <option value="tr">Türkçe</option>
-          <option value="en">English</option>
-          <option value="ar">العربية</option>
-        </select>
-      </label>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="${translate("theme.action.dark")}" title="${translate("theme.action.dark")}">
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
-      </button>
-      <button class="saved-toggle" id="saved-toggle" type="button" data-i18n-aria-label="saved.aria" aria-label="Tersimpan">
-        ${icon.star}<span class="saved-label" data-i18n="saved.label">Tersimpan</span><span class="saved-count" id="saved-count">0</span>
-      </button>
+      <div class="header-actions">
+        <label class="locale-selector" for="locale-select">
+          <span class="visually-hidden" data-i18n="language.label">${translate("language.label")}</span>
+          <select id="locale-select" name="locale" data-i18n-aria-label="language.label" aria-label="${translate("language.label")}">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="tr">Türkçe</option>
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select>
+        </label>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="${translate("theme.action.dark")}" title="${translate("theme.action.dark")}">
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.3 8.3 0 0 1 8.6 3.8 8.5 8.5 0 1 0 20.2 15.4Z"></path></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+        </button>
+        <button class="saved-toggle" id="saved-toggle" type="button" data-i18n-aria-label="saved.aria" aria-label="Tersimpan">
+          ${icon.star}<span class="saved-label" data-i18n="saved.label">Tersimpan</span><span class="saved-count" id="saved-count">0</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-rule"></span><span data-i18n="hero.eyebrow">Perpustakaan kitab digital</span></p>
-        <h1 id="hero-title" data-i18n="hero.title">Temukan kitab.<br />Lanjutkan pencarian ilmu.</h1>
+        <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Perpustakaan kitab digital</span></p>
+        <h1 id="hero-title" data-i18n="hero.title">Temukan kitab. Lanjutkan pencarian ilmu.</h1>
         <p class="hero-description" data-i18n="hero.description">Jelajahi judul dari koleksi Maktabah, buka pratinjau PDF, dan simpan bacaan yang ingin kamu kunjungi lagi.</p>
         <div class="hero-actions">
           <a class="hero-link" href="#katalog"><span data-i18n="hero.catalog">Jelajahi katalog</span> <span aria-hidden="true">${icon.arrow}</span></a>
           <a class="hero-link hero-link-secondary" href="/dersler.html" data-i18n="hero.dersler">Jelajahi dersler</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-art-label">خزانة الكتب</div>
-        <div class="hero-art-stamp">مكتبة<br />الكتب</div>
-        <div class="hero-art-lines"></div>
-        <div class="hero-art-book hero-art-book-back"></div>
-        <div class="hero-art-book hero-art-book-mid"></div>
-        <div class="hero-art-book hero-art-book-front"><span>المكتبة</span><i></i></div>
-        <span class="hero-art-sun"></span>
-      </div>
+      <aside class="hero-panel" data-i18n-aria-label="hero.stats.aria" aria-label="Ringkasan koleksi">
+        <div class="hero-panel-calligraphy" aria-hidden="true" dir="rtl" lang="ar">خزانة الكتب</div>
+        <div class="hero-panel-stats">
+          <div class="hero-stat hero-stat--green"><strong id="hero-book-count">…</strong><span data-i18n="hero.stat.books">Kitab PDF</span></div>
+          <div class="hero-stat hero-stat--sky"><strong>114</strong><span data-i18n="hero.stat.surahs">Surah</span></div>
+          <div class="hero-stat hero-stat--fox"><strong>${formatNumber(catalogSubjectIds.length)}</strong><span data-i18n="hero.stat.subjects">Bidang</span></div>
+        </div>
+      </aside>
     </section>
 
     <section class="quran-entry-section" aria-labelledby="quran-entry-title">
@@ -258,6 +260,25 @@ app.innerHTML = `
     <p data-i18n="footer.description">Katalog digital untuk menemukan dan membaca kitab.</p>
   </footer>
 
+  <nav class="mobile-nav" data-i18n-aria-label="navigation.bottom" aria-label="Navigasi bawah">
+    <a class="mobile-nav-link is-current" href="/index.html#katalog" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg>
+      <span data-i18n="navigation.short.catalog">Katalog</span>
+    </a>
+    <a class="mobile-nav-link" href="/quran">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v18H6.5A2.5 2.5 0 0 0 4 23V5.5Z"></path><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v18h4.5A2.5 2.5 0 0 1 20 23V5.5Z"></path></svg>
+      <span data-i18n="navigation.short.quran">Qur'an</span>
+    </a>
+    <a class="mobile-nav-link" href="/dersler.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="m10 8 6 4-6 4Z"></path></svg>
+      <span data-i18n="navigation.short.lessons">Lessons</span>
+    </a>
+    <a class="mobile-nav-link" href="/mutaalaa.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5Z"></path><path d="M7 11v5c0 1.7 2.2 3 5 3s5-1.3 5-3v-5"></path></svg>
+      <span data-i18n="navigation.short.study">Study</span>
+    </a>
+  </nav>
+
   <dialog id="reader-dialog" class="reader-dialog" aria-labelledby="reader-title">
     <div class="reader-shell">
       <header class="reader-header">
@@ -338,6 +359,19 @@ app.innerHTML = `
 const localeSelect = document.querySelector("#locale-select");
 localeSelect.value = initialLocale;
 applyTranslations(document);
+
+// The floating desktop header shows full language names; the compact mobile
+// header only has room for the short codes.
+const compactLocaleQuery = window.matchMedia("(max-width: 1023px)");
+function syncLocaleOptionLabels() {
+  const compact = compactLocaleQuery.matches;
+  for (const option of localeSelect.options) {
+    const fullName = translate(`language.name.${option.value}`);
+    option.textContent = compact ? option.value.toUpperCase() : fullName;
+  }
+}
+syncLocaleOptionLabels();
+compactLocaleQuery.addEventListener?.("change", syncLocaleOptionLabels);
 const themeToggle = document.querySelector("#theme-toggle");
 const themeController = bindThemeToggle({
   button: themeToggle,
@@ -760,6 +794,7 @@ function makeCover(book, index) {
 
 function makeBookCard(book, index) {
   const article = element("article", "book-card");
+  article.dataset.subject = book.subjectId || "review";
   const displayTitle = getDisplayTitle(book);
   const coverLink = element("button", "cover-button");
   coverLink.type = "button";
@@ -964,6 +999,8 @@ async function initializeCatalog() {
     });
     languages = getLanguageLabels();
     catalogStatus = "ready";
+    const heroBookCount = document.querySelector("#hero-book-count");
+    if (heroBookCount) heroBookCount.textContent = formatNumber(books.length);
     render();
     try {
       readingHistoryStore = createReadingHistoryStore({ books });
@@ -1288,6 +1325,7 @@ function refreshLocale() {
   setLocale(localeSelect.value);
   languages = getLanguageLabels();
   applyTranslations(document);
+  syncLocaleOptionLabels();
   themeController.refreshLabel();
   document.title = translate("site.title");
   document.querySelector('meta[name="description"]').content = translate("site.description");
@@ -1434,6 +1472,13 @@ if (isQuranPath) {
   const quranNavLink = document.querySelector('.main-nav a[href="/quran"]');
   quranNavLink?.classList.add("nav-current");
   quranNavLink?.setAttribute("aria-current", "page");
+  document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+    link.classList.remove("is-current");
+    link.removeAttribute("aria-current");
+  });
+  const quranMobileLink = document.querySelector('.mobile-nav-link[href="/quran"]');
+  quranMobileLink?.classList.add("is-current");
+  quranMobileLink?.setAttribute("aria-current", "page");
 
   // Both requests start together and mounting waits for the stylesheet so the
   // reader never paints unstyled. Neither asset is fetched on any other route.

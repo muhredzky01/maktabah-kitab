@@ -9,11 +9,11 @@ test("catalog and Dersler headers link to Mutaalaa", async () => {
   ]);
 
   assert.ok(
-    /<a href="\/mutaalaa\.html">(?:<svg[\s\S]*?<\/svg>)?\s*<span data-i18n="navigation\.mutaalaa">[^<]+<\/span>\s*<\/a>/u.test(catalog),
-    "catalog header is missing its translated Mutaalaa link"
+    /<a href="\/mutaalaa\.html">(?:<svg[\s\S]*?<\/svg>)?\s*<span data-i18n="navigation\.study">[^<]+<\/span>\s*<\/a>/u.test(catalog),
+    "catalog header is missing its translated Study link"
   );
   assert.ok(
-    /<a href="\/mutaalaa\.html" data-i18n="navigation\.mutaalaa">[^<]+<\/a>/u.test(dersler),
-    "Dersler header is missing its translated Mutaalaa link"
+    /<a href="\/mutaalaa\.html">(?:<svg[\s\S]*?<\/svg>)?\s*<span data-i18n="navigation\.study">[^<]+<\/span>\s*<\/a>/u.test(dersler),
+    "Dersler header is missing its translated Study link"
   );
 });

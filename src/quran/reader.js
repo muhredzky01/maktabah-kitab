@@ -575,6 +575,8 @@ export function mountQuranReader({
     "quran-reader-back quran-btn quran-btn-ghost"
   );
   backLink.setAttribute("href", "/quran");
+  backLink.setAttribute("aria-label", translate("quran.reader.back"));
+  backLink.setAttribute("title", translate("quran.reader.back"));
   appendReaderIcon(document, backLink, READER_ICONS.back);
   const backLabel = createElement(
     document,
@@ -592,6 +594,8 @@ export function mountQuranReader({
     "quran-reader-bookmarks-link quran-btn quran-btn-secondary"
   );
   bookmarksLink.setAttribute("href", "/quran/bookmarks");
+  bookmarksLink.setAttribute("aria-label", translate("quran.bookmarks.title"));
+  bookmarksLink.setAttribute("title", translate("quran.bookmarks.title"));
   appendReaderIcon(document, bookmarksLink, READER_ICONS.bookmark);
   const bookmarksLabel = createElement(
     document,
@@ -607,6 +611,8 @@ export function mountQuranReader({
     "quran-reader-tafsir-link quran-btn quran-btn-primary quran-btn-lite"
   );
   tafsirLink.setAttribute("href", "/quran/tafsir");
+  tafsirLink.setAttribute("aria-label", translate("quran.tafsir.open"));
+  tafsirLink.setAttribute("title", translate("quran.tafsir.open"));
   appendReaderIcon(document, tafsirLink, READER_ICONS.book);
   const tafsirLabel = createElement(
     document,
@@ -622,6 +628,8 @@ export function mountQuranReader({
     "quran-reader-mushaf-link quran-btn quran-btn-primary quran-btn-lite"
   );
   mushafLink.setAttribute("href", "/quran/mushaf");
+  mushafLink.setAttribute("aria-label", translate("quran.mushaf.openPage"));
+  mushafLink.setAttribute("title", translate("quran.mushaf.openPage"));
   appendReaderIcon(document, mushafLink, READER_ICONS.book);
   mushafLink.append(createElement(
     document,
@@ -638,6 +646,8 @@ export function mountQuranReader({
   settingsButton.type = "button";
   settingsButton.setAttribute("aria-expanded", "false");
   settingsButton.setAttribute("aria-controls", "quran-reader-settings");
+  settingsButton.setAttribute("aria-label", translate("quran.settings.open"));
+  settingsButton.setAttribute("title", translate("quran.settings.open"));
   appendReaderIcon(document, settingsButton, READER_ICONS.gear);
   const settingsLabel = createElement(
     document,
@@ -833,6 +843,8 @@ export function mountQuranReader({
     translate("quran.reader.pagePrevious")
   );
   pagePrevious.type = "button";
+  pagePrevious.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  pagePrevious.setAttribute("title", translate("quran.reader.pagePrevious"));
   const pageStatus = createElement(document, "span", "quran-reader-page-status");
   const pageNext = createElement(
     document,
@@ -841,6 +853,8 @@ export function mountQuranReader({
     translate("quran.reader.pageNext")
   );
   pageNext.type = "button";
+  pageNext.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  pageNext.setAttribute("title", translate("quran.reader.pageNext"));
   pageNav.append(pagePrevious, pageStatus, pageNext);
 
   const footnotePanel = createElement(document, "div", "quran-footnote-panel");
@@ -1033,6 +1047,7 @@ export function mountQuranReader({
   jumpInput.type = "number";
   jumpInput.min = "1";
   jumpInput.setAttribute("inputmode", "numeric");
+  jumpInput.setAttribute("aria-label", translate("quran.reader.jump"));
   if (Number.isFinite(chapter?.verses_count)) {
     jumpInput.max = String(chapter.verses_count);
   }

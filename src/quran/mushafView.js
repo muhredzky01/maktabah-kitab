@@ -113,6 +113,7 @@ export function mountQuranMushaf({
   pageInput.max = String(MUSHAF_PAGE_COUNT);
   pageInput.inputMode = "numeric";
   pageInput.value = String(currentPage);
+  pageInput.setAttribute("aria-label", translate("quran.mushaf.page"));
   pageGroup.append(pageInput);
 
   // Surah select
@@ -155,11 +156,13 @@ export function mountQuranMushaf({
   const navLeft = createElement(document, "button", "quran-mushaf-zone quran-mushaf-zone-left");
   navLeft.type = "button";
   navLeft.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  navLeft.setAttribute("title", translate("quran.reader.pagePrevious"));
   navLeft.innerHTML = '<span class="quran-mushaf-zone-icon" aria-hidden="true">‹</span>';
 
   const navRight = createElement(document, "button", "quran-mushaf-zone quran-mushaf-zone-right");
   navRight.type = "button";
   navRight.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  navRight.setAttribute("title", translate("quran.reader.pageNext"));
   navRight.innerHTML = '<span class="quran-mushaf-zone-icon" aria-hidden="true">›</span>';
 
   // The Mushaf sheet (matches the video frame layout)
@@ -206,6 +209,7 @@ export function mountQuranMushaf({
   );
   previous.type = "button";
   previous.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  previous.setAttribute("title", translate("quran.reader.pagePrevious"));
   previous.innerHTML = `<span class="quran-btn-arrow" aria-hidden="true">←</span> <span class="quran-btn-text">${translate("quran.reader.pagePrevious")}</span>`;
 
   const indicator = createElement(document, "span", "quran-mushaf-indicator");
@@ -217,6 +221,7 @@ export function mountQuranMushaf({
   );
   next.type = "button";
   next.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  next.setAttribute("title", translate("quran.reader.pageNext"));
   next.innerHTML = `<span class="quran-btn-text">${translate("quran.reader.pageNext")}</span> <span class="quran-btn-arrow" aria-hidden="true">→</span>`;
   pager.append(previous, indicator, next);
 

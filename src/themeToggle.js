@@ -41,7 +41,7 @@ export function bindThemeToggle(options) {
     root.dataset.theme = theme;
     if (button.dataset) button.dataset.theme = theme;
     if (themeColorMeta) {
-      themeColorMeta.content = theme === "dark" ? "#0F1A13" : "#EEF4E8";
+      themeColorMeta.content = theme === "dark" ? "#111611" : "#F7FBF4";
     }
     refreshLabel();
   }

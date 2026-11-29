@@ -46,7 +46,7 @@ test("The Ayat Kursi shortcut opens the verse itself", () => {
 test("The Dersler header exposes the same Quran destination", () => {
   assert.match(
     derslerSource,
-    /<a href="\/quran" data-i18n="quran\.navigation">[^<]+<\/a>/u
+    /<a href="\/quran">(?:<svg[\s\S]*?<\/svg>)?<span data-i18n="quran\.navigation">/u
   );
 });
 

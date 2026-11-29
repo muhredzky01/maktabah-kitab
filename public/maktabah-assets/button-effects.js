@@ -77,7 +77,7 @@ export function initializeButtonEffects({ document, window }) {
       const placement = header.querySelector(".theme-toggle") ??
         header.querySelector("#theme-toggle") ??
         header.querySelector(".saved-toggle");
-      if (placement) header.insertBefore(toggle, placement);
+      if (placement) placement.parentNode.insertBefore(toggle, placement);
       else header.append(toggle);
     }
     updateToggle();
