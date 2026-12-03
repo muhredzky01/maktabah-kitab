@@ -11,3 +11,14 @@
 - **Avoid:** A persistent side rail or decorative facsimile/page treatment.
 - **Owner approval:** Selected in conversation on 2026-11-17.
 
+## Four-catalog illustrations
+
+- **Selected direction:** C — Sampul berlapis.
+- **Decision:** Use light CSS-built 3D book covers with real catalog titles and
+  subject-relevant motifs, plus a distinct compact hero illustration for each
+  catalog. Keep bright green as the shared identity and use balanced sage,
+  honey, and teal accents to distinguish subjects.
+- **Approach:** Reusable lightweight CSS/SVG-style art, not one downloaded
+  image per book or video, to preserve mobile performance.
+- **Owner approval:** Selected in conversation on 2026-12-01.
+

@@ -2,54 +2,62 @@
 
 ## Direction
 
-Maktabah Kitab — Bright Duolingo Modern pairs Duolingo's iconic Feather Green and tactile 3D push-button physics with a brighter, multi-color scholarly palette and a simpler, reader-first web structure. Designed for readers across Bahasa Indonesia, Arabic, Turkish, and English, every card, filter pill, and button feels crisp, joyful, and effortless to scan.
+Maktabah Kitab pairs tactile Duolingo-style controls with a calm, reader-first palette shared with the Al-Qur'an catalog and Belajar. Page backgrounds and content surfaces stay solid and quiet; forest green carries primary navigation and actions, with brass reserved for small emphasis. Designed for readers across Bahasa Indonesia, Arabic, Turkish, and English.
 
 ## Tokens (Single Source of Truth)
 
+`src/style.css` owns the shared semantic tokens. `src/redesign.css` maps catalog-specific aliases to those tokens instead of defining a second palette.
+
 ```css
 :root {
-  /* warna */
-  --bg: #F7FBF4;            /* latar halaman */
+  --paper: #EEF4E8;
+  --paper-deep: #DCEAD2;
   --surface: #FFFFFF;
   --ink: #1F3324;
-  --ink-2: #4F6A55;
+  --muted: #4F6A55;
+  --green: #2F7A40;
+  --green-deep: #1F5E32;
+  --green-soft: #DCEAD2;
+  --brass: #C9982B;
+  --brass-light: #FFD75E;
   --line: #D6E5CC;
-  --green: #15803D;         /* utama */
-  --green-lime: #58CC02;    /* tombol aksi utama di hero */
-  --green-edge: #14532D;    /* "lip" 3D tombol hijau */
-  --blue: #0284C7;  --blue-edge: #075985;
-  --orange: #EA580C; --orange-edge: #9A3412;
-  --purple: #7C3AED; --purple-edge: #5B21B6;
-  --gold: #FACC15;  --gold-edge: #CA8A04;   /* pil bintang, tombol "Ayat Tersimpan" */
-  --green-soft: #DCFCE7; --blue-soft: #E0F2FE; --orange-soft: #FFEDD5; --purple-soft: #EDE9FE;
-  --focus: #155EEF;
+  --edge: #CFE0C4;
 
-  /* bentuk */
-  --r-md: 16px; --r-lg: 20px; --r-xl: 24px; --r-pill: 999px;
-
-  /* tombol 3D */
-  --btn-border: 2px;
-  --btn-lip: 4px;           /* 5px untuk tombol besar */
-  --btn-ease: cubic-bezier(.34, 1.56, .64, 1);
-  --btn-dur: 120ms;
-  --card-lift-dur: 180ms;
-
-  /* tata letak */
-  --page-gutter: 20px;
-  --wrap-desktop: 72rem;    /* max-w-6xl */
-  --wrap-mobile: 28rem;     /* max-w-md */
+  --mk-primary: #22643A;
+  --mk-primary-bright: var(--green);
+  --mk-primary-lip: #174B2B;
+  --mk-primary-soft: var(--green-soft);
+  --mk-accent-green: #79C980;
+  --mk-accent-sage: #A8C98F;
+  --mk-accent-honey: #E7BE62;
+  --mk-accent-teal: #87C4B7;
+  --mk-secondary: var(--green-deep);
+  --mk-secondary-container: var(--brass-light);
+  --mk-secondary-soft: var(--paper-deep);
+  --mk-sky: var(--green);
+  --mk-fox: var(--mk-primary);
+  --mk-grape: var(--mk-primary);
 }
 
 [data-theme="dark"] {
-  --bg: #0F1A13;
+  --paper: #0F1A13;
   --surface: #17261C;
   --ink: #E8F1E6;
-  --ink-2: #A9C0AB;
-  --line: #2A4232;
+  --muted: #A9C0AB;
   --green: #6CC47C;
-  --focus: #A7D4FF;
+  --green-soft: rgba(108, 196, 124, .16);
+  --line: #2A4232;
+  --edge: #0A120D;
+  --mk-primary-bright: var(--green);
+  --mk-primary-soft: var(--green-soft);
+  --mk-accent-green: #79C980;
+  --mk-accent-sage: #A8C98F;
+  --mk-accent-honey: #E7BE62;
+  --mk-accent-teal: #87C4B7;
 }
 ```
+
+All four catalog heroes use a calm, light surface, with forest green reserved for readable actions and smaller emphasis. CSS-built book covers use a deterministic green, sage, honey, or teal accent; Kitab and Dersler cards retain their existing reading and playback controls. Legacy blue, orange, and purple aliases remain distinct and contrast-safe.
 
 ## Type and typography
 

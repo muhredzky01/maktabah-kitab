@@ -2,6 +2,7 @@ import {
   getQuranCatalogStatus,
   selectQuranCatalog
 } from "./catalog.js";
+import { createCatalogHeroArt } from "../catalogArtwork.js";
 
 const CATALOG_TABS = ["surah", "juz", "revelation"];
 const REVELATION_PLACES = ["all", "makkah", "madinah"];
@@ -358,6 +359,7 @@ export function mountQuranCatalog({
     translate("quran.description")
   );
   header.append(title, description);
+  header.append(createCatalogHeroArt(document, "quran"));
   const bookmarksLink = createElement(
     document,
     "a",

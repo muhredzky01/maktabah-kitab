@@ -217,6 +217,58 @@ export function mountQuranTafsir({
       translate("quran.reader.back")
     ));
 
+    if (part?.pdfPreviewUrl) {
+      section.append(createElement(
+        document,
+        "p",
+        "quran-tafsir-provenance",
+        translate("quran.tafsir.provenance", {
+          source: translate(SOURCE_KEYS[state.sourceId]),
+          volume: formatNumber(state.volume),
+          part: formatNumber(state.part),
+          page: formatNumber(state.page)
+        })
+      ));
+      const preview = createElement(document, "iframe", "quran-tafsir-pdf-embed");
+      preview.setAttribute("src", part.pdfPreviewUrl);
+      preview.setAttribute("title", translate("quran.tafsir.previewTitle"));
+      preview.setAttribute("loading", "eager");
+      preview.setAttribute("allowfullscreen", "");
+      const openPdf = createElement(
+        document,
+        "a",
+        "quran-tafsir-pdf-open quran-btn quran-btn-secondary"
+      );
+      openPdf.setAttribute("href", part.pdfPreviewUrl);
+      openPdf.setAttribute("target", "_blank");
+      openPdf.setAttribute("rel", "noopener noreferrer");
+      appendIcon(document, openPdf, ICONS.external);
+      openPdf.append(createElement(
+        document,
+        "span",
+        "quran-btn-label",
+        translate("quran.tafsir.openPdf")
+      ));
+      const downloadPdf = createElement(
+        document,
+        "a",
+        "quran-tafsir-pdf-open quran-tafsir-pdf-download quran-btn quran-btn-secondary"
+      );
+      downloadPdf.setAttribute("href", part.pdfDownloadUrl);
+      downloadPdf.setAttribute("target", "_blank");
+      downloadPdf.setAttribute("rel", "noopener noreferrer");
+      appendIcon(document, downloadPdf, ICONS.external);
+      downloadPdf.append(createElement(
+        document,
+        "span",
+        "quran-btn-label",
+        translate("quran.tafsir.downloadPdf")
+      ));
+      section.append(preview, back, openPdf, downloadPdf);
+      root.replaceChildren(section);
+      return;
+    }
+
     if (part?.pdfUrl) {
       section.append(createElement(
         document,

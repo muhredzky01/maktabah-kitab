@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Kitab manuskrip dan alat tulis">
+  <rect width="1200" height="900" rx="78" fill="#17613D"/>
+  <rect x="40" y="40" width="1120" height="820" rx="52" fill="none" stroke="#FFF9E9" stroke-width="8"/>
+  <g opacity=".12" fill="none" stroke="#FFF9E9" stroke-width="10">
+    <circle cx="180" cy="170" r="110"/><circle cx="1020" cy="700" r="140"/>
+  </g>
+  <ellipse cx="610" cy="735" rx="390" ry="58" fill="#164F36" opacity=".28"/>
+  <g transform="rotate(-3 600 520)">
+    <rect x="350" y="300" width="500" height="390" rx="34" fill="#197F79"/>
+    <rect x="378" y="328" width="444" height="334" rx="24" fill="#FFF9E9"/>
+    <rect x="378" y="328" width="444" height="334" rx="24" fill="none" stroke="#F3D34A" stroke-width="8"/>
+  </g>
+  <g transform="rotate(7 890 480)">
+    <rect x="820" y="350" width="260" height="300" rx="24" fill="#FFF1D7"/>
+    <rect x="842" y="372" width="216" height="256" rx="18" fill="none" stroke="#2B9C91" stroke-width="7"/>
+  </g>
+  <g transform="rotate(-18 860 670)">
+    <rect x="844" y="570" width="32" height="200" rx="16" fill="#D6A72F"/>
+    <path d="M844 570l16-72 16 72z" fill="#FFF9E9"/>
+  </g>
+  <ellipse cx="260" cy="690" rx="78" ry="38" fill="#245E9C"/>
+  <ellipse cx="260" cy="670" rx="70" ry="32" fill="#2B9C91"/>
+</svg>

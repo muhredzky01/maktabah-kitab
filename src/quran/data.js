@@ -2,6 +2,7 @@ const DEFAULT_BASE_PATH = "/data/quran/v1";
 const PAGE_SIZE = 20;
 const VALID_TAFSIR_SOURCES = new Set(["qurtubi", "tabari", "ibn-kathir"]);
 const VALID_TAFSIR_METHODS = new Set(["pdf-text", "ocr", "unavailable"]);
+const VALID_DRIVE_FILE_ID = /^[A-Za-z0-9_-]{20,}$/u;
 
 export class QuranDataError extends Error {
   constructor(code, message, { status = 0, retryable = false, cause } = {}) {
@@ -152,6 +153,12 @@ function validateTafsirCatalog(data, sourceId, root) {
             || part.pdfFile !== (sourceId === "ibn-kathir"
               ? `tafsir/ibn-kathir/pdfs/v${volume.volume}-part${part.part}.pdf`
               : `tafsir/${sourceId}/pdfs/v${volume.volume}.pdf`))
+        || (part.driveFileId !== undefined
+          && (
+            sourceId !== "tabari"
+            || typeof part.driveFileId !== "string"
+            || !VALID_DRIVE_FILE_ID.test(part.driveFileId)
+          ))
       ))
     ))
   ) {
@@ -161,9 +168,14 @@ function validateTafsirCatalog(data, sourceId, root) {
     ...data,
     volumes: data.volumes.map((volume) => ({
       ...volume,
-      parts: volume.parts.map((part) => part.pdfFile
-        ? { ...part, pdfUrl: `${root}/${part.pdfFile}` }
-        : part)
+      parts: volume.parts.map((part) => ({
+        ...part,
+        ...(part.pdfFile ? { pdfUrl: `${root}/${part.pdfFile}` } : {}),
+        ...(part.driveFileId ? {
+          pdfPreviewUrl: `https://drive.google.com/file/d/${part.driveFileId}/preview`,
+          pdfDownloadUrl: `https://drive.google.com/uc?export=download&id=${part.driveFileId}`
+        } : {})
+      }))
     }))
   };
 }

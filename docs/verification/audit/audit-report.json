@@ -1,0 +1,4163 @@
+{
+  "viewports": {
+    "320": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "backToTop": null
+    },
+    "360": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 360,
+          "clientWidth": 360,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "backToTop": null
+    },
+    "375": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 375,
+          "clientWidth": 375,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "backToTop": null
+    },
+    "390": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 390,
+          "clientWidth": 390,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "backToTop": null
+    },
+    "414": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 414,
+          "clientWidth": 414,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 414,
+          "clientWidth": 414,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 414,
+          "clientWidth": 414,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 414,
+          "clientWidth": 414,
+          "hasHScroll": false
+        },
+        "issuesCount": 0,
+        "issues": []
+      },
+      "backToTop": null
+    },
+    "768": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "hasHScroll": false
+        },
+        "issuesCount": 126,
+        "issues": [
+          {
+            "tag": "span",
+            "className": "visually-hidden",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 182,
+            "clientWidth": 1,
+            "text": "Sure adı veya cüz numarası ara"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 127,
+            "height": 38,
+            "text": "Tüm yerler114"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 94,
+            "height": 38,
+            "text": "Mekkî86"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 102,
+            "height": 38,
+            "text": "Medenî28"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-sort quran-btn quran-btn-ghost quran-btn-sm",
+            "type": "touch_target_too_small",
+            "width": 94,
+            "height": 42,
+            "text": "Artan"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "02البقرة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "18الكهف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "36يس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "55الرحمن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "56الواقعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "67الملك"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "73المزمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "01الفاتحة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "02البقرة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "03آل عمران"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "04النساء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "05المائدة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "06الأنعام"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "07الأعراف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "08الأنفال"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "09التوبة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "10يونس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "11هود"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "12يوسف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "13الرعد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "14ابراهيم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "15الحجر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "16النحل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "17الإسراء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "18الكهف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "19مريم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "20طه"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "21الأنبياء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "22الحج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "23المؤمنون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "24النور"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "25الفرقان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "26الشعراء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "27النمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "28القصص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "29العنكبوت"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "30الروم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "31لقمان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "32السجدة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "33الأحزاب"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "34سبإ"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "35فاطر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "36يس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "37الصافات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "38ص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "39الزمر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "40غافر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "41فصلت"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "42الشورى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "43الزخرف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "44الدخان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "45الجاثية"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "46الأحقاف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "47محمد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "48الفتح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "49الحجرات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "50ق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "51الذاريات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "52الطور"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "53النجم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "54القمر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "55الرحمن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "56الواقعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "57الحديد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "58المجادلة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "59الحشر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "60الممتحنة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "61الصف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "62الجمعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "63المنافقون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "64التغابن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "65الطلاق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "66التحريم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "67الملك"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "68القلم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "69الحاقة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "70المعارج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "71نوح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "72الجن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "73المزمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "74المدثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "75القيامة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "76الانسان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "77المرسلات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "78النبإ"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "79النازعات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "80عبس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "81التكوير"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "82الإنفطار"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "83المطففين"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "84الإنشقاق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "85البروج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "86الطارق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "87الأعلى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "88الغاشية"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "89الفجر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "90البلد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "91الشمس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "92الليل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "93الضحى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "94الشرح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "95التين"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "96العلق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "97القدر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "98البينة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "99الزلزلة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "100العاديات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "101القارعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "102التكاثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "103العصر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "104الهمزة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "105الفيل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "106قريش"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "107الماعون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "108الكوثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "109الكافرون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "110النصر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "111المسد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "112الإخلاص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "113الفلق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 262,
+            "clientWidth": 230,
+            "text": "114الناس"
+          }
+        ]
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "hasHScroll": false
+        },
+        "issuesCount": 3,
+        "issues": [
+          {
+            "tag": "input",
+            "className": "quran-mushaf-page-input",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-mushaf-select",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-mushaf-select",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "hasHScroll": false
+        },
+        "issuesCount": 3,
+        "issues": [
+          {
+            "tag": "select",
+            "className": "quran-tafsir-source quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-tafsir-volume quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-tafsir-part quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 768,
+          "clientWidth": 768,
+          "hasHScroll": false
+        },
+        "issuesCount": 9,
+        "issues": [
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 30,
+            "height": 44,
+            "text": "1:1"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:2"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:3"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:4"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:5"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:6"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:7"
+          },
+          {
+            "tag": "textarea",
+            "className": "quran-study-note-input",
+            "type": "font_size_below_16px",
+            "fontSize": "13px",
+            "placeholder": ""
+          },
+          {
+            "tag": "input",
+            "className": "quran-reader-jump",
+            "type": "font_size_below_16px",
+            "fontSize": "14px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "backToTop": null
+    },
+    "1024": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "hasHScroll": false
+        },
+        "issuesCount": 126,
+        "issues": [
+          {
+            "tag": "span",
+            "className": "visually-hidden",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 182,
+            "clientWidth": 1,
+            "text": "Sure adı veya cüz numarası ara"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 127,
+            "height": 38,
+            "text": "Tüm yerler114"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 94,
+            "height": 38,
+            "text": "Mekkî86"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 102,
+            "height": 38,
+            "text": "Medenî28"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-sort quran-btn quran-btn-ghost quran-btn-sm",
+            "type": "touch_target_too_small",
+            "width": 94,
+            "height": 42,
+            "text": "Artan"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "02البقرة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "18الكهف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "36يس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "55الرحمن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "56الواقعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "67الملك"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "73المزمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "01الفاتحة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "02البقرة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "03آل عمران"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "04النساء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "05المائدة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "06الأنعام"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "07الأعراف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "08الأنفال"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "09التوبة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "10يونس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "11هود"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "12يوسف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "13الرعد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "14ابراهيم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "15الحجر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "16النحل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "17الإسراء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "18الكهف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "19مريم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "20طه"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "21الأنبياء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "22الحج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "23المؤمنون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "24النور"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "25الفرقان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "26الشعراء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "27النمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "28القصص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "29العنكبوت"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "30الروم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "31لقمان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "32السجدة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "33الأحزاب"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "34سبإ"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "35فاطر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "36يس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "37الصافات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "38ص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "39الزمر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "40غافر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "41فصلت"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "42الشورى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "43الزخرف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "44الدخان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "45الجاثية"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "46الأحقاف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "47محمد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "48الفتح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "49الحجرات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "50ق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "51الذاريات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "52الطور"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "53النجم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "54القمر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "55الرحمن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "56الواقعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "57الحديد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "58المجادلة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "59الحشر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "60الممتحنة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "61الصف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "62الجمعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "63المنافقون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "64التغابن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "65الطلاق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "66التحريم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "67الملك"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "68القلم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "69الحاقة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "70المعارج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "71نوح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "72الجن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "73المزمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "74المدثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "75القيامة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "76الانسان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "77المرسلات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "78النبإ"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "79النازعات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "80عبس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "81التكوير"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "82الإنفطار"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "83المطففين"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "84الإنشقاق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "85البروج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "86الطارق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "87الأعلى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "88الغاشية"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "89الفجر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "90البلد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "91الشمس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "92الليل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "93الضحى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "94الشرح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "95التين"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "96العلق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "97القدر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "98البينة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "99الزلزلة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "100العاديات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "101القارعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "102التكاثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "103العصر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "104الهمزة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "105الفيل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "106قريش"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "107الماعون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "108الكوثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "109الكافرون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "110النصر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "111المسد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "112الإخلاص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "113الفلق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "114الناس"
+          }
+        ]
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "hasHScroll": false
+        },
+        "issuesCount": 3,
+        "issues": [
+          {
+            "tag": "input",
+            "className": "quran-mushaf-page-input",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-mushaf-select",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-mushaf-select",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "hasHScroll": false
+        },
+        "issuesCount": 3,
+        "issues": [
+          {
+            "tag": "select",
+            "className": "quran-tafsir-source quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-tafsir-volume quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-tafsir-part quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 1024,
+          "clientWidth": 1024,
+          "hasHScroll": false
+        },
+        "issuesCount": 9,
+        "issues": [
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 30,
+            "height": 44,
+            "text": "1:1"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:2"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:3"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:4"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:5"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:6"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:7"
+          },
+          {
+            "tag": "textarea",
+            "className": "quran-study-note-input",
+            "type": "font_size_below_16px",
+            "fontSize": "13px",
+            "placeholder": ""
+          },
+          {
+            "tag": "input",
+            "className": "quran-reader-jump",
+            "type": "font_size_below_16px",
+            "fontSize": "14px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "backToTop": null
+    },
+    "1440": {
+      "katalog": {
+        "pageMetrics": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "hasHScroll": false
+        },
+        "issuesCount": 126,
+        "issues": [
+          {
+            "tag": "span",
+            "className": "visually-hidden",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 182,
+            "clientWidth": 1,
+            "text": "Sure adı veya cüz numarası ara"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 127,
+            "height": 38,
+            "text": "Tüm yerler114"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 94,
+            "height": 38,
+            "text": "Mekkî86"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-place-filter",
+            "type": "touch_target_too_small",
+            "width": 102,
+            "height": 38,
+            "text": "Medenî28"
+          },
+          {
+            "tag": "button",
+            "className": "quran-catalog-sort quran-btn quran-btn-ghost quran-btn-sm",
+            "type": "touch_target_too_small",
+            "width": 94,
+            "height": 42,
+            "text": "Artan"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "02البقرة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "18الكهف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "36يس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "55الرحمن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "56الواقعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "67الملك"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "73المزمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "01الفاتحة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "02البقرة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "03آل عمران"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "04النساء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "05المائدة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "06الأنعام"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "07الأعراف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "08الأنفال"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "09التوبة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "10يونس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "11هود"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "12يوسف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "13الرعد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "14ابراهيم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "15الحجر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "16النحل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "17الإسراء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "18الكهف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "19مريم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "20طه"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "21الأنبياء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "22الحج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "23المؤمنون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "24النور"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "25الفرقان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "26الشعراء"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "27النمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "28القصص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "29العنكبوت"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "30الروم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "31لقمان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "32السجدة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "33الأحزاب"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "34سبإ"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "35فاطر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "36يس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "37الصافات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "38ص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "39الزمر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "40غافر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "41فصلت"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "42الشورى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "43الزخرف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "44الدخان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "45الجاثية"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "46الأحقاف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "47محمد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "48الفتح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "49الحجرات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "50ق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "51الذاريات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "52الطور"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "53النجم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "54القمر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "55الرحمن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "56الواقعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "57الحديد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "58المجادلة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "59الحشر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "60الممتحنة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "61الصف"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "62الجمعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "63المنافقون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "64التغابن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "65الطلاق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "66التحريم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "67الملك"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "68القلم"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "69الحاقة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "70المعارج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "71نوح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "72الجن"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "73المزمل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "74المدثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "75القيامة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "76الانسان"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "77المرسلات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "78النبإ"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "79النازعات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "80عبس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "81التكوير"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "82الإنفطار"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "83المطففين"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "84الإنشقاق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "85البروج"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "86الطارق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "87الأعلى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "88الغاشية"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "89الفجر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "90البلد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "91الشمس"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "92الليل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "93الضحى"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "94الشرح"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "95التين"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "96العلق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "97القدر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "98البينة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "99الزلزلة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "100العاديات"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "101القارعة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "102التكاثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "103العصر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "104الهمزة"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "105الفيل"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "106قريش"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "107الماعون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "108الكوثر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "109الكافرون"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "110النصر"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "111المسد"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "112الإخلاص"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "113الفلق"
+          },
+          {
+            "tag": "div",
+            "className": "quran-catalog-cover",
+            "id": "",
+            "type": "inner_scroll_overflow",
+            "scrollWidth": 339,
+            "clientWidth": 307,
+            "text": "114الناس"
+          }
+        ]
+      },
+      "mushaf": {
+        "pageMetrics": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "hasHScroll": false
+        },
+        "issuesCount": 3,
+        "issues": [
+          {
+            "tag": "input",
+            "className": "quran-mushaf-page-input",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-mushaf-select",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-mushaf-select",
+            "type": "font_size_below_16px",
+            "fontSize": "12px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "tafsir": {
+        "pageMetrics": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "hasHScroll": false
+        },
+        "issuesCount": 3,
+        "issues": [
+          {
+            "tag": "select",
+            "className": "quran-tafsir-source quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-tafsir-volume quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          },
+          {
+            "tag": "select",
+            "className": "quran-tafsir-part quran-select",
+            "type": "font_size_below_16px",
+            "fontSize": "15px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "reader-surah": {
+        "pageMetrics": {
+          "scrollWidth": 1440,
+          "clientWidth": 1440,
+          "hasHScroll": false
+        },
+        "issuesCount": 9,
+        "issues": [
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 30,
+            "height": 44,
+            "text": "1:1"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:2"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:3"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 32,
+            "height": 44,
+            "text": "1:4"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:5"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:6"
+          },
+          {
+            "tag": "button",
+            "className": "quran-ayah-reference",
+            "type": "touch_target_too_small",
+            "width": 31,
+            "height": 44,
+            "text": "1:7"
+          },
+          {
+            "tag": "textarea",
+            "className": "quran-study-note-input",
+            "type": "font_size_below_16px",
+            "fontSize": "13px",
+            "placeholder": ""
+          },
+          {
+            "tag": "input",
+            "className": "quran-reader-jump",
+            "type": "font_size_below_16px",
+            "fontSize": "14px",
+            "placeholder": ""
+          }
+        ]
+      },
+      "backToTop": null
+    }
+  },
+  "hypotheses": {
+    "a": {
+      "found": true,
+      "btnWhiteSpace": "nowrap",
+      "btnPadding": "8px 14px",
+      "btnFontSize": "14px",
+      "itemOverflow": "hidden",
+      "itemWidth": 351,
+      "btnWidth": 329,
+      "btnRight": 352,
+      "itemRight": 363,
+      "clipped": false
+    },
+    "b": {
+      "found": true,
+      "tabsDisplay": "flex",
+      "tabsFlexWrap": "nowrap",
+      "scrollWidth": 257,
+      "clientWidth": 257,
+      "overflowing": false,
+      "buttons": [
+        {
+          "text": "Sureler",
+          "whiteSpace": "nowrap",
+          "width": 76.5625,
+          "flex": "0 0 auto"
+        },
+        {
+          "text": "Cüzler",
+          "whiteSpace": "nowrap",
+          "width": 72.3125,
+          "flex": "0 0 auto"
+        },
+        {
+          "text": "İniş sırası",
+          "whiteSpace": "nowrap",
+          "width": 88.1875,
+          "flex": "0 0 auto"
+        }
+      ]
+    },
+    "c": {
+      "found": true,
+      "prevMinHeight": "44px",
+      "nextMinHeight": "44px",
+      "prevMinWidth": "44px",
+      "prevMaxWidth": "130px",
+      "prevScrollWidth": 49,
+      "prevClientWidth": 49,
+      "textTruncated": false,
+      "prevTextVisible": false
+    },
+    "d": [
+      {
+        "classes": "quran-reader-mushaf-link quran-btn quran-btn-primary quran-btn-lite",
+        "labelHidden": true,
+        "ariaLabel": "Sayfa sayfa oku",
+        "title": "Sayfa sayfa oku",
+        "hasAccessibleName": true
+      },
+      {
+        "classes": "quran-reader-bookmarks-link quran-btn quran-btn-secondary",
+        "labelHidden": true,
+        "ariaLabel": "Kayıtlı ayetler",
+        "title": "Kayıtlı ayetler",
+        "hasAccessibleName": true
+      },
+      {
+        "classes": "quran-reader-tafsir-link quran-btn quran-btn-primary quran-btn-lite",
+        "labelHidden": true,
+        "ariaLabel": "Tefsiri oku",
+        "title": "Tefsiri oku",
+        "hasAccessibleName": true
+      },
+      {
+        "classes": "quran-reader-settings-toggle quran-btn quran-btn-secondary quran-settings-trigger",
+        "labelHidden": true,
+        "ariaLabel": "Ayarlar",
+        "title": "Ayarlar",
+        "hasAccessibleName": true
+      }
+    ],
+    "e": {
+      "prevDisplay": null,
+      "nextDisplay": null,
+      "stepFound": false,
+      "stepHtml": null
+    },
+    "f": {
+      "footnoteFound": false,
+      "studyFound": false,
+      "footnoteUsesVh": true,
+      "footnoteUsesDvh": false,
+      "footnoteHasSafeArea": false,
+      "studyUsesVh": true,
+      "studyUsesDvh": false,
+      "studyHasSafeArea": false
+    },
+    "g": {
+      "found": false,
+      "bttFound": false,
+      "pagerFound": true
+    },
+    "h": {
+      "viewport": 680,
+      "entryCardFound": true,
+      "entryCardWidth": 0
+    }
+  }
+}

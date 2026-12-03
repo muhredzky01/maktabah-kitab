@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { createQuranDataClient } from "../src/quran/data.js";
 
@@ -127,13 +128,19 @@ test("validatesSearchAndIndependentTafsirFiles", async () => {
 });
 
 test("resolvesTabariPdfAssetsInsideTheVersionedDataRoot", async () => {
+  const driveFileId = "1kIdCqTHnioKCnGbAfMgXfkMH5r3FtLxP";
   const client = createQuranDataClient({
     basePath: "/site/data/quran/v2",
     fetchImpl: async () => jsonResponse({
       sourceId: "tabari",
       volumes: [{
         volume: 1,
-        parts: [{ part: 1, pageCount: 123, pdfFile: "tafsir/tabari/pdfs/v1.pdf" }]
+        parts: [{
+          part: 1,
+          pageCount: 123,
+          pdfFile: "tafsir/tabari/pdfs/v1.pdf",
+          driveFileId
+        }]
       }]
     })
   });
@@ -144,6 +151,56 @@ test("resolvesTabariPdfAssetsInsideTheVersionedDataRoot", async () => {
     catalog.volumes[0].parts[0].pdfUrl,
     "/site/data/quran/v2/tafsir/tabari/pdfs/v1.pdf"
   );
+  assert.equal(
+    catalog.volumes[0].parts[0].pdfPreviewUrl,
+    `https://drive.google.com/file/d/${driveFileId}/preview`
+  );
+  assert.equal(
+    catalog.volumes[0].parts[0].pdfDownloadUrl,
+    `https://drive.google.com/uc?export=download&id=${driveFileId}`
+  );
+});
+
+test("providesValidDrivePreviewsForAllTwentySixTabariVolumes", async () => {
+  const catalogFile = new URL(
+    "../public/data/quran/v1/tafsir/tabari/catalog.json",
+    import.meta.url
+  );
+  const catalogData = JSON.parse(await readFile(catalogFile, "utf8"));
+  const client = createQuranDataClient({
+    fetchImpl: async () => jsonResponse(catalogData)
+  });
+
+  const catalog = await client.loadTafsirCatalog("tabari");
+
+  assert.equal(catalog.volumes.length, 26);
+  for (const [index, volume] of catalog.volumes.entries()) {
+    const [part] = volume.parts;
+    assert.equal(volume.volume, index + 1);
+    assert.match(part.pdfPreviewUrl, /^https:\/\/drive\.google\.com\/file\/d\/[^/]+\/preview$/u);
+    assert.match(part.pdfDownloadUrl, /^https:\/\/drive\.google\.com\/uc\?export=download&id=[^&]+$/u);
+  }
+});
+
+test("rejectsInvalidTafsirDriveFileIds", async () => {
+  const client = createQuranDataClient({
+    fetchImpl: async () => jsonResponse({
+      sourceId: "tabari",
+      volumes: [{
+        volume: 1,
+        parts: [{
+          part: 1,
+          pageCount: 123,
+          pdfFile: "tafsir/tabari/pdfs/v1.pdf",
+          driveFileId: "https://example.com/file.pdf"
+        }]
+      }]
+    })
+  });
+
+  await assert.rejects(client.loadTafsirCatalog("tabari"), {
+    code: "QURAN_DATA_INVALID"
+  });
 });
 
 test("resolvesQurtubiAndIbnKathirPdfAssetsInsideTheVersionedDataRoot", async () => {

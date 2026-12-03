@@ -22,3 +22,23 @@ The site deploys to Vercel Hobby. Emsile remains in the existing public Vercel B
 The source KITAP videos (8,617,386,674 bytes) and Mektubat PDFs (162,093,280 bytes) are kept as originals in R2; the uploaders do not re-encode or reduce quality. The source folders should remain beside this project as `..\KITAP`, `..\mektubat kırk mana`, and `..\KUMPULAN KITAP`. R2's published free allowance is 10 GB-month per account, shared across buckets. The known objects fit within their respective account allocations, but this does not verify unrelated or unlisted bucket usage; check account usage before adding more data. Uploaders validate source sizes and MD5 hashes, upload resumably, and verify objects through their deployed Worker. Deploy the site only after required media is verified; do not use paid storage or claim unknown account usage is free.
 
 The site shell is cached by a service worker. Available videos can be saved explicitly to IndexedDB for offline playback; progress and saved-video lists remain on the same browser/device and use its storage quota. Other Dersler collection links open Telegram invitations.
+
+
+## Fitur Responsif Mobile, PWA & Desktop (Electron)
+
+### 1. Mobile Responsif (<= 720px)
+- **Zero Overflow:** 0 elemen meluap di semua viewport ponsel (320px, 360px, 375px, 390px, 414px) untuk semua rute `/quran` (Katalog, Mushaf, Tafsir, Reader Surah).
+- **Aksesibilitas Touch Target:** Seluruh tombol aksi, tab, chip filter, tombol navigasi tafsir, dan kontrol mushaf memiliki ukuran minimal 44x44px.
+- **Pencegahan Zoom iOS:** Semua field input, dropdown select, dan textarea menggunakan font minimal 16px.
+- **Desktop Identik:** Tampilan desktop (>= 721px) 100% pixel-perfect tanpa perubahan.
+
+### 2. Progressive Web App (PWA)
+- Manifest PWA lengkap (`public/manifest.webmanifest`) dengan mode standalone, ikon lengkap (any & maskable), serta shortcuts Al-Qur'an, Katalog, dan Pelajaran.
+- Service Worker terdaftar untuk caching halaman offline dan aset statis.
+
+### 3. Aplikasi Desktop (Electron)
+- Konfigurasi desktop Electron tersedia di `electron/main.cjs` dan `electron/preload.cjs`.
+- Jalankan aplikasi desktop secara lokal:
+  ```sh
+  npm run electron:dev
+  ```

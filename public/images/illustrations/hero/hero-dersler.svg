@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Workbook dan alat belajar">
+  <rect width="1200" height="900" rx="78" fill="#2E9B56"/>
+  <rect x="40" y="40" width="1120" height="820" rx="52" fill="none" stroke="#FFF9E9" stroke-width="8"/>
+  <g opacity=".14" fill="none" stroke="#FFF9E9" stroke-width="10">
+    <circle cx="180" cy="170" r="120"/><circle cx="1020" cy="700" r="150"/>
+  </g>
+  <ellipse cx="600" cy="724" rx="390" ry="55" fill="#164F36" opacity=".18"/>
+  <g transform="rotate(-5 570 520)">
+    <rect x="350" y="260" width="500" height="430" rx="34" fill="#277FA8"/>
+    <rect x="378" y="288" width="444" height="374" rx="24" fill="#FFF9E9"/>
+    <path d="M600 288v374" stroke="#238E87" stroke-width="8"/>
+  </g>
+  <g transform="translate(770 210) rotate(8)">
+    <rect width="210" height="300" rx="26" fill="#238E87"/>
+    <rect x="24" y="24" width="162" height="252" rx="18" fill="none" stroke="#F3D34A" stroke-width="8"/>
+  </g>
+  <g transform="rotate(-22 840 620)">
+    <rect x="824" y="510" width="34" height="190" rx="17" fill="#D6A72F"/>
+    <path d="M824 510l17-76 17 76z" fill="#FFF9E9"/>
+  </g>
+  <rect x="250" y="610" width="150" height="110" rx="24" fill="#FFF9E9" stroke="#F3D34A" stroke-width="8"/>
+  <path d="M300 668l32 32 68-76" fill="none" stroke="#23834C" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-label="Mushaf terbuka di atas rehal">
+  <rect width="1200" height="900" rx="78" fill="#2E9B56"/>
+  <rect x="40" y="40" width="1120" height="820" rx="52" fill="none" stroke="#FFF9E9" stroke-width="8"/>
+  <g opacity=".12" fill="none" stroke="#FFF9E9" stroke-width="10">
+    <path d="M120 180l100-100 100 100-100 100zm0 540l100-100 100 100-100 100M980 180l100-100 100 100-100 100z"/>
+  </g>
+  <ellipse cx="600" cy="730" rx="390" ry="58" fill="#164F36" opacity=".18"/>
+  <path d="M280 720h640l-90 90H370z" fill="#9A6A3A"/>
+  <path d="M600 720L390 810M600 720l210 90" stroke="#164F36" stroke-width="16" stroke-linecap="round"/>
+  <g>
+    <path d="M600 620V260c-120-80-260-82-390 0v360c130-82 270-80 390 0z" fill="#FFF9E9"/>
+    <path d="M600 620V260c120-80 260-82 390 0v360c-130-82-270-80-390 0z" fill="#FFF4D8"/>
+    <rect x="250" y="290" width="310" height="300" rx="24" fill="none" stroke="#F3D34A" stroke-width="8"/>
+    <rect x="640" y="290" width="310" height="300" rx="24" fill="none" stroke="#F3D34A" stroke-width="8"/>
+    <g opacity=".18" stroke="#2E9B56" stroke-width="8">
+      <path d="M290 350h230M290 410h230M290 470h230M290 530h230"/>
+      <path d="M680 350h230M680 410h230M680 470h230M680 530h230"/>
+    </g>
+  </g>
+  <path d="M600 260v360" stroke="#D6A72F" stroke-width="10"/>
+  <circle cx="600" cy="160" r="18" fill="#FFF9E9" opacity=".8"/>
+</svg>
