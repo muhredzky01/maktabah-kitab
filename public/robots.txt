@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Private reader/offline data must never be indexed or crawled.
+Disallow: /data/

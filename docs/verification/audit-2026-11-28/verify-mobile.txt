@@ -1,0 +1,214 @@
+
+=== 320 ===
+catalog: OK
+  grid=296px tabs=123.5px 123.5px placeH=44 sortH=44 searchFont=16px
+  header select 188x44 font=12px text=100 avail=160 fits=true | theme 44x44 saved 58x44
+mushaf: OK
+  pager w=304 x=8..312 | prev 44x44 font=0px | next 44x44 | labelDisp=none | inputFont=12px
+  header select 188x44 font=12px text=100 avail=160 fits=true | theme 44x44 saved 58x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 188x44 font=12px text=100 avail=160 fits=true | theme 44x44 saved 58x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 188x44 font=12px text=100 avail=160 fits=true | theme 44x44 saved 58x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(98>66)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 188x44 font=12px text=100 avail=160 fits=true | theme 44x44 saved 58x44
+
+=== 360 ===
+catalog: OK
+  grid=336px tabs=94.6562px 94.6719px 94.6562px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+mushaf: OK
+  pager w=344 x=8..352 | prev 44x44 font=0px | next 44x44 | labelDisp=none | inputFont=12px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(110>76)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+
+=== 375 ===
+catalog: OK
+  grid=169.5px 169.5px tabs=99.6562px 99.6719px 99.6562px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+mushaf: OK
+  pager w=359 x=8..367 | prev 44x44 font=0px | next 44x44 | labelDisp=none | inputFont=12px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(115>79)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+
+=== 390 ===
+catalog: OK
+  grid=177px 177px tabs=104.656px 104.672px 104.656px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+mushaf: OK
+  pager w=374 x=8..382 | prev 44x44 font=0px | next 44x44 | labelDisp=none | inputFont=12px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(121>83)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=106 fits=true | theme 44x44 saved 58x44
+
+=== 414 ===
+catalog: OK
+  grid=189px 189px tabs=112.656px 112.672px 112.656px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+mushaf: OK
+  pager w=398 x=8..406 | prev 44x44 font=0px | next 44x44 | labelDisp=none | inputFont=12px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(128>89)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+
+=== 480 ===
+catalog: OK
+  grid=222px 222px tabs=134.656px 134.672px 134.672px 0px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+mushaf: OK
+  pager w=464 x=8..472 | prev 44x44 font=0px | next 44x44 | labelDisp=none | inputFont=12px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(151>106)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+
+=== 481 ===
+catalog: OK
+  grid=222.5px 222.5px tabs=135px 135px 135px 0px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+mushaf: OK
+  pager w=465 x=8..473 | prev 170x44 font=13px | next 170x44 | labelDisp=block | inputFont=12px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(152>106)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+
+=== 600 ===
+catalog: OK
+  grid=184px 184px 184px tabs=174.656px 174.672px 174.672px 0px 0px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+mushaf: OK
+  pager w=584 x=8..592 | prev 230x44 font=13px | next 230x44 | labelDisp=block | inputFont=12px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(167>119)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+
+=== 720 ===
+catalog: OK
+  grid=224px 224px 224px tabs=214.656px 214.672px 214.672px 0px 0px 0px 0px placeH=44 sortH=44 searchFont=16px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+mushaf: OK
+  pager w=704 x=8..712 | prev 290x44 font=13px | next 290x44 | labelDisp=block | inputFont=12px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+reader: OK
+  pagePrev 44x54 font=0px | pageNext 44x54 | ayahRefW=44 | jumpFont=14px | studyMaxH=738px footMaxH=540px
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(233>164)
+  settings maxH=648px padBottom=18px overscroll=contain
+  header select 142x44 font=12px text=100 avail=104 fits=true | theme 44x44 saved 63x44
+
+=== 768 ===
+catalog: SMALL quran-catalog-place-filter 157x38, quran-catalog-place-filter 122x38, quran-catalog-place-filter 131x38, quran-catalog-sort quran-btn quran-btn-ghost quran 86x42
+  grid=232px 232px 232px tabs=none placeH=38 sortH=42 searchFont=16px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+mushaf: OK
+  pager w=620 x=74..694 | prev 180x44 font=15px | next 180x44 | labelDisp=block | inputFont=12px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+reader: SMALL quran-ayah-reference 35x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 38x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 36x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 43x44, quran-ayah-reference 39x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 41x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44
+  pagePrev 305x44 font=15px | pageNext 305x44 | ayahRefW=35 | jumpFont=14px | studyMaxH=640px footMaxH=540px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(821>191) | SMALL quran-size-step quran-size-step-down 44x40, quran-size-step quran-size-step-up 44x40, quran-size-step quran-size-step-down 44x40, quran-size-step quran-size-step-up 44x40, quran-ayah-reference 35x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 38x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 36x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 43x44, quran-ayah-reference 39x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 41x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44
+  settings maxH=none padBottom=14px overscroll=auto
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+
+=== 1024 ===
+catalog: SMALL quran-catalog-place-filter 157x38, quran-catalog-place-filter 122x38, quran-catalog-place-filter 131x38, quran-catalog-sort quran-btn quran-btn-ghost quran 86x42
+  grid=309.328px 309.328px 309.344px tabs=none placeH=38 sortH=42 searchFont=16px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 95x44
+mushaf: OK
+  pager w=620 x=202..822 | prev 180x44 font=15px | next 180x44 | labelDisp=block | inputFont=12px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 95x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 95x44
+reader: SMALL quran-ayah-reference 35x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 38x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 36x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 43x44, quran-ayah-reference 39x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 41x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44
+  pagePrev 421x44 font=15px | pageNext 421x44 | ayahRefW=35 | jumpFont=14px | studyMaxH=640px footMaxH=540px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 95x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(487>332) | SMALL quran-size-step quran-size-step-down 44x40, quran-size-step quran-size-step-up 44x40, quran-size-step quran-size-step-down 44x40, quran-size-step quran-size-step-up 44x40, quran-ayah-reference 35x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 38x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 36x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 43x44, quran-ayah-reference 39x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 41x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44
+  settings maxH=none padBottom=14px overscroll=auto
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 95x44
+
+=== 1440 ===
+catalog: SMALL quran-catalog-place-filter 157x38, quran-catalog-place-filter 122x38, quran-catalog-place-filter 131x38, quran-catalog-sort quran-btn quran-btn-ghost quran 86x42
+  grid=309.328px 309.328px 309.344px tabs=none placeH=38 sortH=42 searchFont=16px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+mushaf: OK
+  pager w=620 x=410..1030 | prev 180x44 font=15px | next 180x44 | labelDisp=block | inputFont=12px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+tafsir: OK
+  prev disp=undefined —x— | next disp=undefined —x— | controlsW=—
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+reader: SMALL quran-ayah-reference 35x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 38x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 36x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 43x44, quran-ayah-reference 39x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 41x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44
+  pagePrev 421x44 font=15px | pageNext 421x44 | ayahRefW=35 | jumpFont=14px | studyMaxH=640px footMaxH=540px
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+settings: CLIPPED quran-reader-settings-toggle quran-btn quran-btn-secondary q(487>332) | SMALL quran-size-step quran-size-step-down 44x40, quran-size-step quran-size-step-up 44x40, quran-size-step quran-size-step-down 44x40, quran-size-step quran-size-step-up 44x40, quran-ayah-reference 35x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 38x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 36x44, quran-ayah-reference 37x44, quran-ayah-reference 37x44, quran-ayah-reference 43x44, quran-ayah-reference 39x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44, quran-ayah-reference 41x44, quran-ayah-reference 42x44, quran-ayah-reference 42x44
+  settings maxH=none padBottom=14px overscroll=auto
+  header select 154x44 font=13px text=108 avail=107 fits=false | theme 44x44 saved 147x44
+
+=== animNext (390) ===
+  quran-mushaf-sheet is-sliding-next x=17.13
+  quran-mushaf-sheet is-sliding-next x=4.35
+  quran-mushaf-sheet is-sliding-next x=0.88
+  quran-mushaf-sheet is-sliding-next x=0.09
+  quran-mushaf-sheet is-sliding-next x=0
+  quran-mushaf-sheet x=0
+  quran-mushaf-sheet x=0
+  quran-mushaf-sheet x=0

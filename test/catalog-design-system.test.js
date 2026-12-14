@@ -2,12 +2,15 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-const [styles, catalogPage, catalogScript, derslerPage, redesignStyles] = await Promise.all([
+const [styles, catalogPage, catalogScript, derslerPage, redesignStyles, quranStyles, mutaalaaPage, mutaalaaStyles] = await Promise.all([
   readFile(new URL("../src/style.css", import.meta.url), "utf8"),
   readFile(new URL("../index.html", import.meta.url), "utf8"),
   readFile(new URL("../src/main.js", import.meta.url), "utf8"),
   readFile(new URL("../dersler.html", import.meta.url), "utf8"),
-  readFile(new URL("../src/redesign.css", import.meta.url), "utf8")
+  readFile(new URL("../src/redesign.css", import.meta.url), "utf8"),
+  readFile(new URL("../src/quran/quran.css", import.meta.url), "utf8"),
+  readFile(new URL("../public/mutaalaa.html", import.meta.url), "utf8"),
+  readFile(new URL("../public/mutaalaa-assets/mutaalaa-redesign.css", import.meta.url), "utf8")
 ]);
 
 test("shared catalog tokens match Belajar's palette and raised controls", () => {
@@ -57,4 +60,112 @@ test("Kitab and Dersler load the Bright Duolingo Modern font stack", () => {
   assert.match(redesignStyles, /--mk-font-arabic:\s*"Amiri"/u);
   assert.match(catalogScript, /id="theme-toggle"/u);
   assert.match(derslerPage, /id="theme-toggle"/u);
+});
+
+test("Kitab and Dersler use dark green accents and calm neutral hero surfaces", () => {
+  const routePalette = redesignStyles.match(
+    /html\.catalog-route,\s*html\.dersler-route\s*\{([\s\S]*?)\n\}/u
+  )?.[1];
+  assert.ok(routePalette, "expected the Kitab and Dersler palette override");
+  assert.match(quranStyles, /\.quran-catalog-header\s*\{[^}]*background:\s*var\(--paper-deep\)/su);
+  assert.match(redesignStyles, /--mk-bg:\s*var\(--paper\)/u);
+  assert.match(redesignStyles, /--mk-surface:\s*var\(--surface\)/u);
+  assert.match(redesignStyles, /--mk-ink:\s*var\(--ink\)/u);
+  assert.match(routePalette, /--mk-primary:\s*#14532D/iu);
+  assert.match(routePalette, /--mk-primary-bright:\s*#15803D/iu);
+  assert.match(routePalette, /--mk-primary-lip:\s*#14532D/iu);
+  assert.match(routePalette, /--mk-primary-soft:\s*#F5F5F4/iu);
+  assert.match(routePalette, /--mk-sky:\s*#14532D/iu);
+  assert.match(routePalette, /--mk-fox:\s*#14532D/iu);
+  assert.match(routePalette, /--mk-grape:\s*#14532D/iu);
+  assert.match(routePalette, /--mk-accent-honey:\s*#FACC15/iu);
+
+  const bodyRule = redesignStyles.match(/(?:^|\n)body\s*\{[^}]*\}/u)?.[0] ?? "";
+  assert.match(bodyRule, /background-color:\s*var\(--paper\)/u);
+  assert.match(bodyRule, /background-image:\s*none/u);
+  for (const selector of [".hero", ".hero-panel", ".quran-entry-card", ".dersler-hero"]) {
+    const rule = redesignStyles.match(new RegExp(`${selector.replace(".", "\\.")}\\s*\\{[^}]*\\}`, "su"))?.[0] ?? "";
+    assert.ok(rule, `${selector} should have an explicit shared surface`);
+    assert.doesNotMatch(rule, /linear-gradient|radial-gradient/u, `${selector} should use a calm solid color`);
+  }
+  assert.match(redesignStyles, /\.hero-panel\s*\{[^}]*background:\s*var\(--mk-surface\)/su);
+  assert.match(redesignStyles, /\.quran-entry-card\s*\{[^}]*background:\s*var\(--mk-surface\)/su);
+  assert.match(redesignStyles, /html\.catalog-route \.hero,\s*html\.dersler-route \.dersler-hero\s*\{[^}]*background:\s*var\(--mk-surface\)/su);
+  assert.match(redesignStyles, /\.hero h1\s*\{[^}]*color:\s*var\(--mk-ink\)/su);
+  assert.match(redesignStyles, /\.dersler-hero h1\s*\{[^}]*color:\s*var\(--mk-ink\)/su);
+  assert.match(mutaalaaStyles, /\.hero-section::before/u);
+  assert.match(mutaalaaStyles, /--mk-primary-bright:\s*#79C980/iu);
+  assert.match(redesignStyles, /\.hero-stat--green,\s*\.hero-stat--sky,\s*\.hero-stat--fox\s*\{[^}]*border-color:\s*var\(--mk-line\)/su);
+  assert.match(redesignStyles, /\.hero-stat--green strong,\s*\.hero-stat--sky strong,\s*\.hero-stat--fox strong\s*\{[^}]*color:\s*var\(--mk-primary\)/su);
+  assert.match(redesignStyles, /html\[data-theme="dark"\]\s*\.hero \.hero-actions \.hero-link:not\(\.hero-link-secondary\)\s*\{[^}]*background:\s*var\(--mk-primary-bright\)[^}]*color:\s*var\(--mk-on-primary-bright\)/su);
+});
+
+test("entry pages expose the same destinations in shared navigation", () => {
+  const destinations = ["/index.html#katalog", "/quran", "/dersler.html", "/mutaalaa.html"];
+  const pages = [
+    ["Katalog", catalogScript, "main-nav"],
+    ["Dersler", derslerPage, "main-nav"],
+    ["Mutaalaa", mutaalaaPage, "mk-mobile-nav"]
+  ];
+
+  for (const [name, markup, navClass] of pages) {
+    const navigation = markup.match(
+      new RegExp(`<nav\\b[^>]*class="[^"]*\\b${navClass}\\b[^"]*"[^>]*>[\\s\\S]*?<\\/nav>`, "u")
+    )?.[0];
+    assert.ok(navigation, `${name} should expose ${navClass}`);
+    const links = [...navigation.matchAll(/<a\b[^>]*href="([^"]+)"/gu)].map(([, href]) => href);
+    for (const destination of destinations) {
+      assert.ok(links.includes(destination), `${name} navigation should link to ${destination}`);
+    }
+  }
+});
+
+test("shared tactile controls retain focus and reduced-motion behavior", () => {
+  assert.match(mutaalaaStyles, /--mk-ink:\s*#1F3324/u);
+  assert.match(mutaalaaStyles, /--mk-ink-soft:\s*#4F6A55/u);
+  assert.match(mutaalaaStyles, /--mk-line:\s*#D6E5CC/u);
+  assert.match(mutaalaaStyles, /--mk-focus:\s*#155EEF/u);
+  assert.match(redesignStyles, /\.main-nav a\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(redesignStyles, /\.locale-selector select\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(redesignStyles, /\.theme-toggle\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(redesignStyles, /\.saved-toggle\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(redesignStyles, /\.mobile-nav-link\s*\{[^}]*min-height:\s*56px/su);
+  assert.match(mutaalaaStyles, /\.neu-button,\s*\.neu-input,\s*\.neu-select\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(mutaalaaStyles, /\.mk-mobile-nav a\s*\{[^}]*min-height:\s*56px/su);
+  assert.match(redesignStyles, /\.btn:focus-visible\s*\{[^}]*outline:\s*3px/u);
+  assert.match(mutaalaaStyles, /:focus-visible\s*\{[^}]*outline:\s*3px/u);
+  assert.match(redesignStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?transition-duration:\s*\.01ms !important/u);
+  assert.match(mutaalaaStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?transition:\s*none !important/u);
+});
+
+test("shared catalog buttons use flat styling without losing touch targets", () => {
+  assert.match(redesignStyles, /\.btn\s*\{[^}]*box-shadow:\s*none/su);
+  assert.doesNotMatch(redesignStyles, /\.btn\s*\{[^}]*box-shadow:\s*0\s+\d+px/u);
+  assert.match(redesignStyles, /button:hover:not\(:active\),\s*\.btn:hover:not\(:active\)\s*\{[^}]*transform:\s*none/su);
+  assert.match(redesignStyles, /button:active:not\(:disabled\),\s*\.btn:active:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(2px\)/su);
+  assert.match(redesignStyles, /\.btn\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(redesignStyles, /\.btn:focus-visible\s*\{[^}]*outline:\s*3px/su);
+  assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*box-shadow:\s*none/su);
+  assert.doesNotMatch(mutaalaaStyles, /\.neu-button\s*\{[^}]*border-bottom:\s*4px/u);
+});
+
+test("catalog filters and Mutaalaa icon actions meet 44px touch targets", () => {
+  assert.match(redesignStyles, /\.quick-filter-button\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(redesignStyles, /\.saved-filter-toggle\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(styles, /\.maktabah-sound-toggle\s*\{[^}]*min-width:\s*44px/su);
+  assert.match(styles, /\.theme-toggle\s*\{[^}]*min-width:\s*44px/su);
+  assert.match(styles, /\.saved-toggle\s*\{[^}]*height:\s*44px/su);
+  assert.match(styles, /\.sort-control select\s*\{[^}]*height:\s*44px/su);
+  assert.match(redesignStyles, /\.sort-control select\s*\{[^}]*height:\s*44px/su);
+  assert.match(styles, /\.view-button\s*\{[^}]*min-width:\s*44px/su);
+  assert.match(redesignStyles, /\.view-button\s*\{[^}]*min-width:\s*44px[^}]*height:\s*44px/su);
+  assert.match(mutaalaaStyles, /#header-bar \.header-tools \.neu-button\s*\{[^}]*min-width:\s*44px/su);
+  assert.match(mutaalaaStyles, /\.maktabah-search-submit\s*\{[^}]*min-width:\s*44px/su);
+});
+
+test("Dersler favorite, collection, and PDF actions meet 44px touch targets", () => {
+  for (const selector of [".dersler-saved-toggle", ".drive-toggle-all"]) {
+    assert.match(redesignStyles, new RegExp(`${selector.replace(".", "\\.")}\\s*\\{[^}]*min-height:\\s*44px`, "su"));
+  }
+  assert.match(redesignStyles, /\.lesson-link,\s*\.mektubat-pdf-download,\s*\.mektubat-pdf-offline\s*\{[^}]*min-height:\s*44px/su);
 });

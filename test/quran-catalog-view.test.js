@@ -10,6 +10,9 @@ test("Quran controls meet the shared 44px minimum touch target", async () => {
     ".quran-study-tab",
     ".quran-history-chip",
     ".quran-history-clear",
+    ".quran-catalog-place-filter",
+    ".quran-catalog-sort",
+    ".quran-searchbar-clear",
     ".quran-main .quran-segmented > button",
     ".quran-main .quran-btn-sm.quran-btn-sm"
   ];
@@ -20,6 +23,19 @@ test("Quran controls meet the shared 44px minimum touch target", async () => {
     assert.ok(rule, `${selector} must define a minimum height`);
     assert.equal(Number(rule[1]), 44, `${selector} must meet the 44px touch target`);
   }
+});
+
+test("Quran catalog controls use the shared touch and focus treatment", async () => {
+  const css = await readFile(new URL("../src/quran/quran.css", import.meta.url), "utf8");
+
+  assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.quran-catalog-header-actions\s*\{[^}]*grid-column:\s*1/su);
+  assert.match(css, /\.quran-catalog-tab\s*\{[^}]*min-height:\s*44px/su);
+  assert.match(css, /\.quran-main :is\(button:not\(:disabled\), a\[href\]\):not\(\.quran-searchbar-clear\)\s*\{[^}]*touch-action:\s*manipulation/su);
+  assert.match(css, /\.quran-main :is\(button:not\(:disabled\), a\[href\]\):not\(\.quran-searchbar-clear\):active\s*\{[^}]*transform:\s*none/su);
+  assert.match(css, /\.quran-main :is\(button, \.quran-btn, \.quran-tafsir-card-btn\)[^}]*min-height:\s*44px/su);
+  assert.match(css, /\.quran-main :is\(button, \.quran-btn, \.quran-tafsir-card-btn\)[^}]*box-shadow:\s*none !important/su);
+  assert.match(css, /\.quran-main :is\(button:not\(:disabled\), a\[href\]\):focus-visible,[\s\S]*?outline:\s*3px\s+solid\s+var\(--focus\)/su);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.quran-main :is\(button:not\(:disabled\), a\[href\]\):active\s*\{[^}]*transform:\s*none/su);
 });
 
 function createTestDocument() {

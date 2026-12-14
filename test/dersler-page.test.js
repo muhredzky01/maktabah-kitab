@@ -6,6 +6,8 @@ const page = await readFile(new URL("../dersler.html", import.meta.url), "utf8")
 const script = await readFile(new URL("../src/dersler.js", import.meta.url), "utf8");
 const favoriteStore = await readFile(new URL("../src/derslerFavorites.js", import.meta.url), "utf8");
 const styles = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
+const redesignStyles = await readFile(new URL("../src/redesign.css", import.meta.url), "utf8");
+const { videoCourses } = await import("../src/videoCourses.js");
 const buttonEffectsStyles = await readFile(
   new URL("../public/maktabah-assets/button-effects.css", import.meta.url),
   "utf8"
@@ -39,15 +41,36 @@ test("Emsile lessons begin in a collapsed collection disclosure", () => {
   assert.match(disclosure[1], /id="emsile-video-list"/);
 });
 
-test("book cards keep collection counts below titles at desktop and mobile sizes", () => {
+test("video course summaries use the shared cover and a concise course description", async () => {
   const summaryStyles = [...styles.matchAll(/\.drive-video-course-summary\s*\{([^}]*)\}/g)]
     .map((match) => match[1]);
+  const renderer = script.match(/function renderVideoCourses\(lessons\)\s*\{([\s\S]*?)\n\}/u)?.[1];
 
-  assert.ok(summaryStyles.length >= 2, "expected desktop and compact collection cover layouts");
-  assert.match(summaryStyles[0], /grid-template-columns:\s*82px\s+minmax\(0,\s*1fr\)\s+16px/);
-  assert.match(summaryStyles[0], /grid-template-rows:\s*1fr\s+auto/);
-  assert.match(summaryStyles.at(-1), /grid-template-columns:\s*64px\s+minmax\(0,\s*1fr\)\s+12px/);
-  assert.match(styles, /\.drive-video-course-count\s*\{[^}]*grid-area:\s*count/);
+  assert.ok(summaryStyles.length > 0, "expected a collection summary layout");
+  assert.ok(renderer, "expected the video-course renderer");
+  assert.match(renderer, /createDersCover/u);
+  assert.match(renderer, /course\.description/u);
+  assert.match(renderer, /summary\.append\(cover,\s*copy,\s*count\)/u);
+  assert.match(renderer, /copy\.append\(title,\s*description\)/u);
+  assert.ok(videoCourses.length > 0, "expected lesson course data");
+  assert.ok(videoCourses.every((course) => course.description && course.arabicTitle));
+  assert.match(redesignStyles, /\.drive-video-course-summary\s*\{[^}]*display:\s*grid/su);
+  assert.match(redesignStyles, /\.drive-video-course-cover\s*\{[^}]*aspect-ratio:\s*2\s*\/\s*3/su);
+});
+
+test("course descriptions are localized in all four supported languages", async () => {
+  const locales = ["id", "tr", "en", "ar"];
+  assert.ok(videoCourses.length > 0, "expected lesson course data");
+  for (const course of videoCourses) {
+    for (const locale of locales) {
+      assert.equal(
+        typeof course.description[locale],
+        "string",
+        `${course.id} needs a ${locale} description`
+      );
+      assert.ok(course.description[locale].trim().length > 0);
+    }
+  }
 });
 
 test("catalog toolbar wraps its controls on narrow mobile screens", () => {
@@ -61,6 +84,38 @@ test("Dersler collection and toolbar controls meet 44px touch targets", () => {
   assert.match(styles, /\.lesson-pill\s*\{[^}]*min-height:\s*44px/u);
   assert.match(styles, /\.dersler-saved-toggle\s*\{[^}]*min-height:\s*44px/u);
   assert.match(styles, /\.lesson-category select\s*\{[^}]*min-height:\s*(?:4[4-9]|[5-9]\d|\d{3,})px/u);
+});
+
+test("Dersler search control does not grow to the toolbar height on mobile", () => {
+  const mobileStyles = redesignStyles.match(
+    /@media \(max-width:\s*720px\)\s*\{([\s\S]*?)\n\}/u
+  )?.[1];
+
+  assert.ok(mobileStyles, "expected narrow-screen Dersler styles");
+  assert.match(mobileStyles, /\.lesson-search\s*\{[^}]*flex:\s*0 1 auto;/u);
+});
+
+test("video collections retain accessible controls and lazy rendering", () => {
+  assert.match(redesignStyles, /\.lesson-pill\s*\{[^}]*min-height:\s*44px/u);
+  assert.match(redesignStyles, /\.lesson-pill\s*\{[^}]*touch-action:\s*manipulation/u);
+  assert.match(redesignStyles, /button:active:not\(:disabled\),\s*\.btn:active:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(2px\) !important/su);
+  assert.match(redesignStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.lesson-pill:active,\s*\.video-thumb-play-btn:active\s*\{[^}]*transform:\s*none/u);
+  assert.match(styles, /\.drive-video-course-summary:focus-visible\s*\{[^}]*outline:\s*3px/u);
+  assert.match(redesignStyles, /\.video-thumb-play-btn\s*\{[^}]*touch-action:\s*manipulation/u);
+  assert.match(buttonEffectsStyles, /\.maktabah-sound-toggle\s*\{[^}]*box-shadow:\s*none/u);
+  assert.match(script, /courseRenderObserver\.observe\(group\)/u);
+});
+
+test("Dersler desktop and mobile navigation expose all catalog destinations", () => {
+  const destinations = ["/index.html#katalog", "/quran", "/dersler.html", "/mutaalaa.html"];
+  for (const navClass of ["main-nav", "mobile-nav"]) {
+    const navigation = page.match(
+      new RegExp(`<nav\\b[^>]*class="[^"]*\\b${navClass}\\b[^"]*"[^>]*>[\\s\\S]*?<\\/nav>`, "u")
+    )?.[0];
+    assert.ok(navigation, `expected ${navClass}`);
+    const links = [...navigation.matchAll(/<a\b[^>]*href="([^"]+)"/gu)].map(([, href]) => href);
+    assert.deepEqual(links, destinations);
+  }
 });
 
 test("Dersler reserves the rendered collection height only in the tablet band", () => {
@@ -165,13 +220,14 @@ test("Mektubat PDFs expose an accessible in-app reader dialog", () => {
   assert.match(script, /offlinePdfStore\.remove\(/);
 });
 
-test("Mektubat PDF list combines all volumes into one paginated collection", () => {
+test("Mektubat PDF list stays paginated and uses the shared collection cover", () => {
   assert.match(script, /const mektubatPageSize = 20/);
   assert.match(script, /collection\.files\.slice\(firstFile, firstFile \+ mektubatPageSize\)/);
   assert.match(script, /mektubatPageByCollection\.set\(collection\.id, page \+ 1\)/);
   assert.match(script, /setTranslatedText\(status, "dersler\.label\.fileRange"/);
   assert.match(script, /title\.textContent = collection\.title/);
-  assert.match(styles, /\.collection-cover/);
+  assert.match(script, /createDersCover\(document,\s*\{\s*title:\s*collection\.title/u);
+  assert.match(script, /drive-video-course-cover/u);
 });
 
 test("Mektubat exposes dedicated cilt and Mektub search controls", () => {
@@ -182,12 +238,20 @@ test("Mektubat exposes dedicated cilt and Mektub search controls", () => {
   assert.match(script, /mektubQuery:\s*category === "Mektubat KIRK MANA"\s*\?\s*mektubatNumberSearch\.value/);
 });
 
-test("Dersler uses book-cover tiles for its hero and every collection type", () => {
-  assert.match(page, /class="dersler-hero-books"/);
-  assert.match(page, /class="collection-cover collection-cover--emsile"/);
-  assert.match(script, /createCollectionCover\(/);
-  assert.match(script, /summary\.append\(cover,\s*title,\s*count\)/);
-  assert.match(script, /summary\.append\(createCollectionCover\(group\.category\),\s*title,\s*count\)/);
+test("Dersler uses shared book covers for lesson and collection summaries", () => {
+  assert.doesNotMatch(page, /dersler-hero-books|collection-cover/u);
+  assert.match(script, /createDersCover\(document,\s*\{\s*title:\s*course\.title/u);
+  assert.match(script, /createDersCover\(document,\s*\{\s*title:\s*group\.category/u);
+  assert.match(redesignStyles, /\.drive-video-course-cover\s*\{/u);
+  assert.match(page, /id="emsile-video-list"/u);
+  assert.match(script, /summary\.append\(cover,\s*copy,\s*count\)/u);
+});
+
+test("Dersler summaries no longer expose file-size or storage-count copy", () => {
+  assert.doesNotMatch(page, /239\s*MiB/u);
+  assert.doesNotMatch(page, /dersler\.emsile\.offline/u);
+  assert.match(page, /id="dersler-saved-count" class="visually-hidden"/u);
+  assert.match(script, /document\.documentElement\.classList\.add\("dersler-route"\)/u);
 });
 
 test("numbered Mektubat labels do not change source filenames used for downloads", () => {
@@ -216,15 +280,6 @@ test("mobile playback history and downloads use full-width panels", () => {
     styles,
     /@media \(max-width: 720px\)[\s\S]*?\.local-media-tools:has\(#continue-watching:not\(\[hidden\]\)\)\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/
   );
-});
-
-test("Arabic RTL hero illustration stays within the compact mobile column", () => {
-  assert.match(styles, /html\[dir="rtl"\] \.dersler-page \.dersler-hero-books\s*\{\s*width:\s*140px/);
-  assert.match(
-    styles,
-    /@media \(max-width: 390px\)[\s\S]*?html\[dir="rtl"\] \.dersler-page \.dersler-hero-books\s*\{\s*width:\s*96px/
-  );
-  assert.match(styles, /html\[dir="rtl"\] \.dersler-page \.dersler-hero-book--front \{ right: 42px; \}/);
 });
 
 test("continue-watching entries expose an accessible remove action", () => {

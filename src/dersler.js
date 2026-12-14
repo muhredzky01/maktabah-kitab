@@ -22,6 +22,7 @@ import {
 } from "./derslerSavedItems.js";
 import { listSavedItems, setSavedItem } from "./savedItems.js";
 import { bindThemeToggle } from "./themeToggle.js";
+import { createDersCover, createCatalogHeroArt } from "./catalogArtwork.js";
 import {
   buildCatalogRouteUrl,
   readCatalogRouteState
@@ -58,6 +59,7 @@ import "./style.css";
 import "./redesign.css";
 
 const initialLocale = getLocale();
+document.documentElement.classList.add("dersler-route");
 applyLocale(initialLocale);
 applyTranslations(document);
 document.title = translate("dersler.page.title");
@@ -102,7 +104,26 @@ const themeController = bindThemeToggle({
   notify: notifyThemeStorageWarning
 });
 const derslerSummary = document.querySelector(".dersler-description");
+const derslerHero = document.querySelector(".dersler-hero");
+derslerHero?.append(createCatalogHeroArt(document, "dersler"));
 const emsileCount = document.querySelector("#emsile-collection .drive-video-course-count");
+const emsileSummary = document.querySelector("#emsile-collection .drive-video-course-summary");
+const emsileDescription = document.createElement("span");
+emsileDescription.className = "drive-video-course-description";
+const emsileTitle = emsileSummary?.querySelector(".drive-video-course-title");
+if (emsileSummary && emsileCount && emsileTitle) {
+  const cover = createDersCover(document, {
+    title: "Kitap Amsilah",
+    arabicTitle: "الأمثلة",
+    subjectId: "bahasa-arab"
+  });
+  cover.className += " drive-video-course-cover";
+  const copy = document.createElement("span");
+  copy.className = "drive-video-course-copy";
+  copy.append(emsileTitle, emsileDescription);
+  emsileSummary.prepend(cover);
+  emsileSummary.insertBefore(copy, emsileCount);
+}
 function refreshPageTranslations() {
   setTranslatedText(derslerSummary, "dersler.hero.summary", {
     videos: emsileVideos.length +
@@ -111,6 +132,7 @@ function refreshPageTranslations() {
     collections: 5
   });
   setTranslatedText(emsileCount, "dersler.label.lessonCount", { count: 8 });
+  setTranslatedText(emsileDescription, "dersler.emsile.intro");
 }
 refreshPageTranslations();
 localeSelect.addEventListener("change", () => {
@@ -456,22 +478,6 @@ function createDerslerFavoriteButton(id, title, kind, legacyId = id) {
     syncDerslerFavoriteButton(button, legacyId, title);
   });
   return button;
-}
-
-function createCollectionCover(title) {
-  const cover = document.createElement("span");
-  let titleHash = 0;
-  for (const character of title) {
-    titleHash = (titleHash * 31 + character.codePointAt(0)) >>> 0;
-  }
-  cover.className = `collection-cover collection-cover--${titleHash % 6}`;
-  cover.setAttribute("aria-hidden", "true");
-
-  const label = document.createElement("span");
-  label.dir = "auto";
-  label.textContent = title;
-  cover.append(label);
-  return cover;
 }
 
 function isEmsileLesson(video) {
@@ -868,7 +874,7 @@ function createDownloadIcon() {
   return svg;
 }
 
-function createCardThumbnail({ kitabTitle, lessonNumber, titleText, onPlay }) {
+function createCardThumbnail({ kitabTitle, arabicTitle, lessonNumber, titleText, onPlay }) {
   const thumb = document.createElement("div");
   thumb.className = "video-card-thumb";
   thumb.setAttribute("role", "button");
@@ -880,6 +886,12 @@ function createCardThumbnail({ kitabTitle, lessonNumber, titleText, onPlay }) {
   const pattern = document.createElement("div");
   pattern.className = "video-thumb-pattern";
   pattern.setAttribute("aria-hidden", "true");
+  const cover = createDersCover(document, {
+    title: titleText,
+    arabicTitle,
+    subjectId: kitabTitle
+  });
+  cover.className += " video-thumb-book-cover";
 
   const badgeKitab = document.createElement("span");
   badgeKitab.className = "video-thumb-badge";
@@ -896,7 +908,7 @@ function createCardThumbnail({ kitabTitle, lessonNumber, titleText, onPlay }) {
   playBtn.append(createPlayIcon());
   overlay.append(playBtn);
 
-  thumb.append(pattern, badgeKitab, durationBadge, overlay);
+  thumb.append(pattern, cover, badgeKitab, durationBadge, overlay);
 
   const handleTrigger = (e) => {
     if (e.type === "click" || (e.type === "keydown" && (e.key === "Enter" || e.key === " "))) {
@@ -1062,6 +1074,7 @@ function createVideoCard(video) {
 
   const thumb = createCardThumbnail({
     kitabTitle: "Amsilah",
+    arabicTitle: "الأمثلة",
     lessonNumber,
     titleText: contextTitle,
     onPlay: playVideo
@@ -1344,6 +1357,7 @@ function createCourseLessonCard(lesson, course) {
 
   const thumb = createCardThumbnail({
     kitabTitle: course.title,
+    arabicTitle: course.arabicTitle,
     lessonNumber: lessonNumStr,
     titleText: cardTitle,
     onPlay: startPlayback
@@ -1542,18 +1556,30 @@ function renderVideoCourses(lessons) {
 
     const summary = document.createElement("summary");
     summary.className = "drive-video-course-summary";
+    const cover = createDersCover(document, {
+      title: course.title,
+      arabicTitle: course.arabicTitle,
+      subjectId: course.id
+    });
+    cover.className += " drive-video-course-cover";
+    const copy = document.createElement("span");
+    copy.className = "drive-video-course-copy";
 
-    const cover = createCollectionCover(course.title);
     const title = document.createElement("span");
     title.className = "drive-video-course-title";
     setTranslatedText(title, "dersler.label.kitabCourse", { title: course.title });
+
+    const description = document.createElement("span");
+    description.className = "drive-video-course-description";
+    description.textContent = course.description[getLocale()] ?? course.description.id;
+    copy.append(title, description);
 
     const count = document.createElement("span");
     count.className = "drive-video-course-count";
     setTranslatedText(count, "dersler.label.lessonCount", {
       count: courseLessonsForView.length
     });
-    summary.append(cover, title, count);
+    summary.append(cover, copy, count);
 
     const grid = document.createElement("div");
     grid.className = "emsile-video-grid drive-video-grid";
@@ -1671,7 +1697,10 @@ function renderMektubatPdfCourses(collections, hasActiveFilter) {
 
     const summary = document.createElement("summary");
     summary.className = "drive-video-course-summary mektubat-pdf-summary";
-    const cover = createCollectionCover(collection.title);
+    const cover = createDersCover(document, { title: collection.title });
+    cover.className += " drive-video-course-cover";
+    const copy = document.createElement("span");
+    copy.className = "drive-video-course-copy";
     const title = document.createElement("span");
     title.className = "drive-video-course-title";
     title.textContent = collection.title;
@@ -1680,7 +1709,8 @@ function renderMektubatPdfCourses(collections, hasActiveFilter) {
     setTranslatedText(count, "dersler.label.pdfCount", {
       count: collection.files.length
     });
-    summary.append(cover, title, count);
+    copy.append(title);
+    summary.append(cover, copy, count);
 
     const content = document.createElement("div");
     content.className = "lesson-collection-content";
@@ -1899,6 +1929,10 @@ function renderResources() {
 
     const summary = document.createElement("summary");
     summary.className = "drive-video-course-summary";
+    const cover = createDersCover(document, { title: group.category });
+    cover.className += " drive-video-course-cover";
+    const copy = document.createElement("span");
+    copy.className = "drive-video-course-copy";
     const title = document.createElement("span");
     title.className = "drive-video-course-title";
     title.textContent = group.category;
@@ -1907,7 +1941,8 @@ function renderResources() {
     setTranslatedText(count, "dersler.label.collectionCount", {
       count: group.resources.length
     });
-    summary.append(createCollectionCover(group.category), title, count);
+    copy.append(title);
+    summary.append(cover, copy, count);
 
     const list = document.createElement("ul");
     list.className = "lesson-list";

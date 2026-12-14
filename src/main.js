@@ -8,6 +8,7 @@ import {
   getReviewedTextEdition
 } from "./catalog.js";
 import { catalogSubjectIds } from "./catalogTaxonomy.js";
+import { createBookCover, createCatalogHeroArt } from "./catalogArtwork.js";
 import {
   buildCatalogRouteUrl,
   readCatalogRouteState
@@ -58,6 +59,7 @@ const isQuranPath = window.location.pathname === "/quran" ||
 // Scopes the modern segmented navigation and Quran controls to this module,
 // so the kitab, dersler and mutaalaa pages keep their existing look.
 document.documentElement.classList.toggle("quran-route", isQuranPath);
+document.documentElement.classList.toggle("catalog-route", !isQuranPath);
 let quranController = null;
 let languages = getLanguageLabels();
 const pageSize = 48;
@@ -154,7 +156,7 @@ app.innerHTML = `
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
         </button>
         <button class="saved-toggle" id="saved-toggle" type="button" data-i18n-aria-label="saved.aria" aria-label="Tersimpan">
-          ${icon.star}<span class="saved-label" data-i18n="saved.label">Tersimpan</span><span class="saved-count" id="saved-count">0</span>
+          ${icon.star}<span class="saved-label" data-i18n="saved.label">Tersimpan</span><span class="saved-count" id="saved-count" aria-hidden="true">0</span>
         </button>
       </div>
     </div>
@@ -356,6 +358,8 @@ app.innerHTML = `
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 `;
 
+document.querySelector(".hero-panel").prepend(createCatalogHeroArt(document, "kitab"));
+
 const localeSelect = document.querySelector("#locale-select");
 localeSelect.value = initialLocale;
 applyTranslations(document);
@@ -549,6 +553,11 @@ let offlinePdfStore = createOfflinePdfStore({
 });
 
 const quickSubjectFilters = document.querySelector("#quick-subject-filters");
+const subjectDescription = element("p", "subject-description");
+subjectDescription.id = "subject-description";
+subjectDescription.hidden = true;
+subjectDescription.setAttribute("aria-live", "polite");
+quickSubjectFilters?.insertAdjacentElement("afterend", subjectDescription);
 const loadBookOutline = createBookOutlineLoader(async (bookId) => {
   const url = new URL(
     `${import.meta.env.BASE_URL}book-outlines/${encodeURIComponent(bookId)}.json`,
@@ -643,6 +652,24 @@ function makeSubjectFilterButton(subjectId) {
   return button;
 }
 
+const subjectDescriptionIds = new Set([
+  "fikih-hukum-islam",
+  "tafsir",
+  "quran",
+  "hadis",
+  "aqidah-kalam",
+  "bahasa-arab",
+  "tanya-jawab-islam"
+]);
+
+function renderSubjectDescription() {
+  const key = subjectDescriptionIds.has(selectedSubjectId)
+    ? `subject.description.${selectedSubjectId}`
+    : "";
+  subjectDescription.hidden = !key;
+  subjectDescription.textContent = key ? translate(key) : "";
+}
+
 function populateSubjectFilters() {
   quickSubjectFilters.replaceChildren(
     makeSubjectFilterButton(""),
@@ -652,6 +679,7 @@ function populateSubjectFilters() {
 
 function makeHadithDriveCollection() {
   const section = element("section", "hadith-drive-collection");
+  section.append(createCatalogHeroArt(document, "hadis"));
   const copy = element("div", "hadith-drive-copy");
   const titleEl = element("h3", "hadith-drive-title");
   titleEl.innerHTML = translate("subject.hadithDrive.title");
@@ -781,27 +809,20 @@ function makeQuranSubjectHighlight() {
 
 populateSubjectFilters();
 
-function makeCover(book, index) {
-  const cover = element("div", `book-cover cover-tone-${index % 6}`);
-  cover.setAttribute("aria-hidden", "true");
-  const displayTitle = getDisplayTitle(book);
-  const title = element("span", `cover-title${displayTitle.length > 32 ? " cover-title-long" : ""}`, displayTitle);
-  title.dir = "auto";
-  const ornament = element("span", "cover-ornament", "خزانة الكتب");
-  cover.append(title, ornament);
-  return cover;
-}
-
-function makeBookCard(book, index) {
+function makeBookCard(book) {
   const article = element("article", "book-card");
-  article.dataset.subject = book.subjectId || "review";
   const displayTitle = getDisplayTitle(book);
-  const coverLink = element("button", "cover-button");
-  coverLink.type = "button";
-  coverLink.setAttribute("aria-label", `${translate("book.read")}: ${displayTitle}`);
-  coverLink.append(makeCover(book, index));
-  coverLink.addEventListener("click", () => openReader(book));
 
+  const cover = createBookCover(document, {
+    title: displayTitle,
+    subjectId: book.subjectId,
+    arabicTitle: book.arabicTitle ?? book.titleArabic
+  });
+  const coverButton = element("button", "cover-button");
+  coverButton.type = "button";
+  coverButton.setAttribute("aria-label", `${translate("book.read")}: ${displayTitle}`);
+  coverButton.append(cover);
+  coverButton.addEventListener("click", () => openReader(book));
   const meta = element("div", "book-meta");
   meta.append(element("span", "category-label", getBookSubjectLabel(book)));
   const languageLabel = getBookLanguageLabel(book, languages);
@@ -817,7 +838,7 @@ function makeBookCard(book, index) {
   actions.append(readButton, makeFavoriteButton(book, displayTitle));
 
   cardBody.append(title, actions);
-  article.append(meta, coverLink, cardBody);
+  article.append(coverButton, meta, cardBody);
   return article;
 }
 
@@ -837,12 +858,24 @@ function makeFavoriteButton(book, displayTitle = getDisplayTitle(book)) {
 function makeBookListItem(book) {
   const item = element("li", "subject-book-item");
   const title = getDisplayTitle(book);
+  const cover = createBookCover(document, {
+    title,
+    subjectId: book.subjectId,
+    arabicTitle: book.arabicTitle ?? book.titleArabic
+  });
+  cover.className += " subject-book-cover";
   const readButton = element("button", "subject-book-title", title);
   readButton.type = "button";
   readButton.dir = "auto";
   readButton.setAttribute("aria-label", `${translate("book.read")}: ${title}`);
   readButton.addEventListener("click", () => openReader(book));
-  item.append(readButton, makeFavoriteButton(book, title));
+
+  const openButton = element("button", "subject-book-open", translate("book.read"));
+  openButton.type = "button";
+  openButton.setAttribute("aria-label", `${translate("book.read")}: ${title}`);
+  openButton.addEventListener("click", () => openReader(book));
+
+  item.append(cover, readButton, openButton, makeFavoriteButton(book, title));
   return item;
 }
 
@@ -903,7 +936,7 @@ function render() {
     if (subjectList) {
       subjectList.append(makeBookListItem(book));
     } else {
-      bookGrid.append(makeBookCard(book, books.indexOf(book)));
+      bookGrid.append(makeBookCard(book));
     }
   });
   if (subjectList && filtered.length) bookGrid.append(subjectList);
@@ -928,6 +961,7 @@ function render() {
   quickSubjectFilters.querySelectorAll("[data-subject-id]").forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.subjectId === selectedSubjectId));
   });
+  renderSubjectDescription();
 
   if (filtered.length === 0) {
     const empty = element("div", "empty-state");
@@ -961,7 +995,17 @@ function renderReadingHistory() {
   for (const book of recentBooks) {
     const item = element("li", "recent-reading-item");
     const title = getDisplayTitle(book);
-    const openButton = element("button", "recent-reading-open", title);
+    const cover = createBookCover(document, {
+      title,
+      subjectId: book.subjectId,
+      arabicTitle: book.arabicTitle ?? book.titleArabic
+    });
+    cover.className += " recent-reading-cover";
+    const copy = element("div", "recent-reading-copy");
+    const titleLabel = element("span", "recent-reading-title", title);
+    titleLabel.dir = "auto";
+    const actions = element("div", "recent-reading-actions");
+    const openButton = element("button", "recent-reading-open", translate("history.continue"));
     openButton.type = "button";
     openButton.dir = "auto";
     openButton.setAttribute("aria-label", translate("history.open", { title }));
@@ -980,7 +1024,9 @@ function renderReadingHistory() {
       }
     });
 
-    item.append(openButton, removeButton);
+    actions.append(openButton, removeButton);
+    copy.append(titleLabel, actions);
+    item.append(cover, copy);
     readingHistoryList.append(item);
   }
 }
@@ -1489,7 +1535,7 @@ if (isQuranPath) {
     .then(([, { mountQuran }]) => {
       quranController = mountQuran({
         root: quranRoot,
-        pathname: window.location.pathname,
+        pathname: window.location.pathname + window.location.search,
         locale: initialLocale,
         onSavedItemsChange: refreshSharedSavedItems,
         onSavedItemsError(error) {

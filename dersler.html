@@ -93,11 +93,6 @@
             Jelajahi 367 pelajaran video, 479 berkas Mektubat Kırk Mana, dan 5 tautan koleksi.
           </p>
         </div>
-        <div class="dersler-hero-books" aria-hidden="true">
-          <span class="dersler-hero-book dersler-hero-book--back"><span>الكتب</span></span>
-          <span class="dersler-hero-book dersler-hero-book--middle"><span>Kitab</span></span>
-          <span class="dersler-hero-book dersler-hero-book--front"><span lang="ar" dir="rtl">درس</span></span>
-        </div>
       </section>
 
       <div class="lesson-discovery-sticky">
@@ -149,7 +144,7 @@
                 <button id="dersler-saved-toggle" class="dersler-saved-toggle" type="button" data-i18n-aria-label="dersler.saved.aria" aria-label="Filter saved Dersler materials" aria-pressed="false">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
                   <span data-i18n="dersler.saved.label">Materi tersimpan</span>
-                  <span id="dersler-saved-count">0</span>
+                    <span id="dersler-saved-count" class="visually-hidden">0</span>
                 </button>
                 <button id="toggle-all-courses" class="drive-toggle-all text-button" type="button" data-i18n="dersler.courses.openAll">Buka Semua Kelas</button>
               </div>
@@ -199,18 +194,11 @@
             <div class="lesson-collections">
               <details class="drive-video-course lesson-collection-disclosure emsile-collection" id="emsile-collection">
                 <summary class="drive-video-course-summary">
-                  <span class="collection-cover collection-cover--emsile" aria-hidden="true">
-                    <span>الكتب</span>
-                  </span>
                   <span class="drive-video-course-title" data-i18n="dersler.emsile.title">Kitap Amsilah</span>
                   <span class="drive-video-course-count" data-i18n="dersler.label.lessonCount" data-count="8">8 pelajaran</span>
                 </summary>
                 <div class="lesson-collection-content">
-                  <p class="emsile-intro">
-                    <span data-i18n="dersler.emsile.intro">Dasar tasrif &amp; bina kata. Total berkas sekitar 239 MiB. Putar langsung dari cloud atau simpan offline.</span>
-                  </p>
                   <p id="offline-status" class="offline-status" role="status" aria-live="polite">
-                    <span data-i18n="dersler.emsile.offline">Simpan offline menggunakan ruang penyimpanan browser di perangkat ini.</span>
                   </p>
                   <div id="emsile-video-list" class="emsile-video-grid"></div>
                 </div>

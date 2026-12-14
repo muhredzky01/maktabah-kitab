@@ -133,27 +133,9 @@ export function initializeButtonEffects({ document, window }) {
     }
   }
 
-  function addRipple(action, event) {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    action.classList?.add("maktabah-ripple-host");
-    const bounds = action.getBoundingClientRect();
-    const diameter = Math.max(bounds.width, bounds.height) * 2;
-    const splash = document.createElement("span");
-    splash.className = "button-splash";
-    splash.setAttribute("aria-hidden", "true");
-    splash.style.width = `${diameter}px`;
-    splash.style.height = `${diameter}px`;
-    splash.style.left = `${event.detail === 0 ? bounds.width / 2 : event.clientX - bounds.left}px`;
-    splash.style.top = `${event.detail === 0 ? bounds.height / 2 : event.clientY - bounds.top}px`;
-    splash.addEventListener("animationend", () => splash.remove(), { once: true });
-    action.append(splash);
-    window.setTimeout(() => splash.remove(), 650);
-  }
-
   function handleClick(event) {
     const action = getAction(event.target, CLICK_SELECTOR);
     if (!action) return;
-    addRipple(action, event);
     playSound("click");
   }
 

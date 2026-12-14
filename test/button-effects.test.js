@@ -3,7 +3,16 @@ import test from "node:test";
 import { initializeButtonEffects } from "../public/maktabah-assets/button-effects.js";
 
 function createFakeEnvironment() {
-  const state = { htmlWrites: 0, observers: [] };
+  const state = {
+    htmlWrites: 0,
+    observers: [],
+    documentHandlers: {},
+    animationFrames: [],
+    layoutReads: 0,
+    appends: 0
+  };
+
+  class FakeElement {}
 
   function createElement(tagName) {
     const element = {
@@ -13,6 +22,7 @@ function createFakeEnvironment() {
       isConnected: true,
       attributes: {},
       children: [],
+      style: {},
       classList: { add() {}, remove() {}, toggle() {} },
       setAttribute(name, value) {
         element.attributes[name] = String(value);
@@ -23,6 +33,7 @@ function createFakeEnvironment() {
       addEventListener() {},
       removeEventListener() {},
       append(child) {
+        state.appends += 1;
         element.children.push(child);
       },
       insertBefore(child) {
@@ -41,6 +52,7 @@ function createFakeEnvironment() {
         return null;
       },
       getBoundingClientRect() {
+        state.layoutReads += 1;
         return { width: 0, height: 0, left: 0, top: 0 };
       },
       remove() {}
@@ -72,7 +84,9 @@ function createFakeEnvironment() {
       return [];
     },
     createElement,
-    addEventListener() {},
+    addEventListener(name, handler) {
+      state.documentHandlers[name] = handler;
+    },
     removeEventListener() {}
   };
 
@@ -98,14 +112,48 @@ function createFakeEnvironment() {
       }
     },
     MutationObserver: FakeMutationObserver,
-    Element: class Element {},
+    Element: FakeElement,
     addEventListener() {},
     removeEventListener() {},
-    matchMedia: () => ({ matches: false })
+    matchMedia: () => ({ matches: false }),
+    requestAnimationFrame(callback) {
+      state.animationFrames.push(callback);
+      return state.animationFrames.length;
+    },
+    setTimeout() {}
   };
 
   return { document, header, state, window };
 }
+
+test("a delegated button click avoids synchronous layout and DOM work", () => {
+  const { document, state, window } = createFakeEnvironment();
+  window.localStorage.store.set("maktabah-interface-sounds-muted-v1", "true");
+  initializeButtonEffects({ document, window });
+
+  const action = new window.Element();
+  const layoutReadsBeforeClick = state.layoutReads;
+  const appendsBeforeClick = state.appends;
+  action.getAttribute = () => null;
+  action.closest = () => action;
+  action.getBoundingClientRect = () => {
+    state.layoutReads += 1;
+    return { width: 44, height: 44, left: 0, top: 0 };
+  };
+  action.append = () => {
+    state.appends += 1;
+  };
+
+  state.documentHandlers.click({
+    target: action,
+    detail: 1,
+    clientX: 22,
+    clientY: 22
+  });
+
+  assert.equal(state.layoutReads, layoutReadsBeforeClick);
+  assert.equal(state.appends, appendsBeforeClick);
+});
 
 test("interface sound toggle does not re-trigger its own document observer", () => {
   const { document, header, state, window } = createFakeEnvironment();
