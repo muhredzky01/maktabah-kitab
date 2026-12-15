@@ -86,6 +86,18 @@ test("Kitab Hadith catalog does not show placeholder Google Drive entries", asyn
   assert.equal(catalog.filter((book) => /^Google Drive Hadis \d+$/u.test(book.title)).length, 0);
 });
 
+test("Hadith discovery switches between its real catalog subject filters", () => {
+  const hadithPanel = page.match(
+    /function makeHadithDriveCollection\(\)\s*\{([\s\S]*?)\n\}/u
+  )?.[1];
+
+  assert.ok(hadithPanel, "expected the Hadith collection panel");
+  assert.match(page, /if \(\["hadis", "usul-hadis"\]\.includes\(selectedSubjectId\)\)/u);
+  assert.match(hadithPanel, /for \(const subjectId of \["hadis", "usul-hadis"\]\)/u);
+  assert.match(hadithPanel, /stats\.append\(makeSubjectFilterButton\(subjectId\)\)/u);
+  assert.doesNotMatch(hadithPanel, /hadis-koleksi|hadis-syarah/u);
+});
+
 test("Kitab exposes local reading history with reopen and remove actions", () => {
   assert.match(page, /createReadingHistoryStore/u);
   assert.match(page, /id="reading-history"/u);

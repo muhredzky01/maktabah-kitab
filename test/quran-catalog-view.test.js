@@ -39,37 +39,47 @@ test("Quran catalog controls use the shared touch and focus treatment", async ()
 });
 
 function createTestDocument() {
-  function createElement(tagName) {
-    const listeners = {};
-    return {
-      tagName,
-      className: "",
-      attributes: {},
-      children: [],
-      dataset: {},
-      hidden: false,
-      value: "",
-      textContent: "",
-      ownerDocument: document,
-      setAttribute(name, value) {
-        this.attributes[name] = value;
-      },
-      append(...nodes) {
-        this.children.push(...nodes);
-      },
-      replaceChildren(...nodes) {
-        this.children = nodes;
-      },
-      addEventListener(type, handler) {
-        listeners[type] = handler;
-      },
-      dispatch(type, event = {}) {
-        listeners[type]?.({ target: this, ...event });
-      }
-    };
-  }
+  const elements = [];
+  const document = {
+    createElement(tagName) {
+      const listeners = {};
+      const element = {
+        tagName,
+        className: "",
+        attributes: {},
+        children: [],
+        dataset: {},
+        hidden: false,
+        value: "",
+        textContent: "",
+        ownerDocument: document,
+        setAttribute(name, value) {
+          this.attributes[name] = value;
+        },
+        append(...nodes) {
+          this.children.push(...nodes);
+        },
+        replaceChildren(...nodes) {
+          this.children = nodes;
+        },
+        addEventListener(type, handler) {
+          listeners[type] = handler;
+        },
+        dispatch(type, event = {}) {
+          listeners[type]?.({ target: this, ...event });
+        }
+      };
+      elements.push(element);
+      return element;
+    },
+    querySelectorAll(selector) {
+      if (selector !== ".quran-catalog-save") return [];
+      return elements.filter((element) =>
+        element.className.split(/\s+/u).includes("quran-catalog-save")
+      );
+    }
+  };
 
-  const document = { createElement };
   return document;
 }
 
@@ -334,6 +344,40 @@ function collectByClass(root, className, out = []) {
   for (const child of root.children || []) collectByClass(child, className, out);
   return out;
 }
+
+test("saving a promoted Quran surah synchronizes its catalog-list control", () => {
+  const document = createTestDocument();
+  const root = document.createElement("main");
+  let savedIdentity = null;
+
+  mountQuranCatalog({
+    root,
+    chapters: [{ id: 2, name_latin: "Al-Baqara" }],
+    status: "ready",
+    promotedSurahIds: [2],
+    translate: (key) => key,
+    formatNumber: String,
+    isSavedItem: () => false,
+    onToggleSaved: (item, saved) => {
+      savedIdentity = saved ? item : null;
+      return true;
+    }
+  });
+
+  const saveButtons = collectByClass(root, "quran-catalog-save");
+  assert.equal(saveButtons.length, 2);
+  assert.ok(saveButtons.every((button) => button.attributes["aria-pressed"] === "false"));
+  assert.ok(saveButtons.every((button) => button.textContent === "quran.saved.save"));
+  saveButtons[0].dispatch("click");
+  assert.deepEqual(savedIdentity, { type: "quran-surah", id: "2" });
+  assert.ok(saveButtons.every((button) => button.attributes["aria-pressed"] === "true"));
+  assert.ok(saveButtons.every((button) => button.textContent === "quran.saved.remove"));
+
+  saveButtons[1].dispatch("click");
+  assert.equal(savedIdentity, null);
+  assert.ok(saveButtons.every((button) => button.attributes["aria-pressed"] === "false"));
+  assert.ok(saveButtons.every((button) => button.textContent === "quran.saved.save"));
+});
 
 test("Quran catalog juz entries link to the provider-backed juz overview", () => {
   const document = createTestDocument();

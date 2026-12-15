@@ -210,7 +210,7 @@ function makeCatalogItem(document, item, state, {
 
   const savedIdentity = getQuranSavedItemIdentity(state.tab, item);
   if (savedIdentity) {
-    let saved = isSavedItem(savedIdentity.type, savedIdentity.id);
+    const saved = isSavedItem(savedIdentity.type, savedIdentity.id);
     const saveButton = createElement(
       document,
       "button",
@@ -218,22 +218,35 @@ function makeCatalogItem(document, item, state, {
       translate(saved ? "quran.saved.remove" : "quran.saved.save")
     );
     saveButton.type = "button";
+    saveButton.dataset.savedType = savedIdentity.type;
+    saveButton.dataset.savedId = savedIdentity.id;
+    saveButton.dataset.savedTitle = String(latin);
+    saveButton.dataset.saved = String(saved);
     saveButton.setAttribute("aria-pressed", String(saved));
     saveButton.setAttribute(
       "aria-label",
       `${translate(saved ? "quran.saved.remove" : "quran.saved.save")}: ${latin}`
     );
     saveButton.addEventListener("click", () => {
-      if (onToggleSaved(savedIdentity, !saved) === false) return;
-      saved = !saved;
-      saveButton.textContent = translate(
-        saved ? "quran.saved.remove" : "quran.saved.save"
-      );
-      saveButton.setAttribute("aria-pressed", String(saved));
-      saveButton.setAttribute(
-        "aria-label",
-        `${translate(saved ? "quran.saved.remove" : "quran.saved.save")}: ${latin}`
-      );
+      const nextSaved = saveButton.dataset.saved !== "true";
+      if (onToggleSaved(savedIdentity, nextSaved) === false) return;
+      for (const candidate of document.querySelectorAll(".quran-catalog-save")) {
+        if (
+          candidate.dataset.savedType !== savedIdentity.type ||
+          candidate.dataset.savedId !== savedIdentity.id
+        ) continue;
+
+        const actionLabel = translate(
+          nextSaved ? "quran.saved.remove" : "quran.saved.save"
+        );
+        candidate.dataset.saved = String(nextSaved);
+        candidate.textContent = actionLabel;
+        candidate.setAttribute("aria-pressed", String(nextSaved));
+        candidate.setAttribute(
+          "aria-label",
+          `${actionLabel}: ${candidate.dataset.savedTitle}`
+        );
+      }
     });
     actions.append(saveButton);
   }

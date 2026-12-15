@@ -701,15 +701,9 @@ function makeHadithDriveCollection() {
   statPill.textContent = translate("subject.hadithDrive.statBooks", { count: formatNumber(totalHadis) });
   stats.append(statPill);
 
-  const categories = [
-    { key: "hadis-koleksi", label: translate("subject.hadithDrive.catKoleksi") },
-    { key: "hadis-syarah", label: translate("subject.hadithDrive.catSyarah") },
-    { key: "usul-hadis", label: translate("subject.usul-hadis") }
-  ];
-  categories.forEach(({ label }) => {
-    const pill = element("span", "hadith-cat-pill", label);
-    stats.append(pill);
-  });
+  for (const subjectId of ["hadis", "usul-hadis"]) {
+    stats.append(makeSubjectFilterButton(subjectId));
+  }
   section.append(stats);
   return section;
 }
@@ -914,7 +908,7 @@ function render() {
   if (selectedSubjectId === "quran") {
     bookGrid.append(makeQuranSubjectHighlight());
   }
-  if (selectedSubjectId === "hadis") {
+  if (["hadis", "usul-hadis"].includes(selectedSubjectId)) {
     bookGrid.append(makeHadithDriveCollection());
   }
   const crossCatalogCard = makeCrossCatalogSearchBox(searchInput.value);
