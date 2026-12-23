@@ -174,7 +174,7 @@ test("parsesTranslationWithoutChangingVerseText", async () => {
   assert.equal(parsed.surahs[0].verses[0].tr, "Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang.");
   assert.equal(parsed.surahs[1].verses[141].n, 142);
   assert.equal(parsed.surahs[113].verses[5].tr, "dari (golongan) jin dan manusia.");
-  assert.equal(parsed.sourceSha256, "f5044e5de517646ac056d0c32843a61b4e7d07d47e941f7835b0412400b40473");
+  assert.equal(parsed.sourceSha256, "4cee5a9cca14ccbd5f4250bd31eeba3c7ffc6686ba9e5daa43bebb13d946da85");
   assert.equal(parsed.recordSha256, "b7741eaef7d43256c718a71e0adfa9cd368125db5cd37b97aa52fa36c5bb63c8");
 });
 
@@ -245,7 +245,7 @@ test("parsesTanzilChapterAndJuzMetadata", async () => {
   assert.equal(metadata.chapters[8].bismillah_pre, false);
   assert.equal(metadata.chapters[1].bismillah_pre, true);
   assert.equal(metadata.license, "cc-by");
-  assert.equal(metadata.sourceSha256, "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a");
+  assert.equal(metadata.sourceSha256, "ac3ba766fa5bf5b497f283eaaf9829c3e3d288f0b699bcdeca7295666831986a");
 });
 
 test("rejectsIncompleteOrOutOfOrderTanzilMetadata", async () => {

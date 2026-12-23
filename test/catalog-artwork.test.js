@@ -40,11 +40,20 @@ function findByClass(root, className) {
 test("book covers preserve long Arabic titles and are decorative", () => {
   assert.ok(artwork, "expected the shared catalog artwork module");
   const title = "تفسير الطبري: جامع البيان عن تأويل آي القرآن";
-  const cover = artwork.createBookCover(createDocument(), { title, subjectId: "tafsir" });
+  const cover = artwork.createBookCover(createDocument(), {
+    title,
+    subjectId: "tafsir",
+    label: "TAFSIR"
+  });
   const titleLayer = findByClass(cover, "title");
 
   assert.equal(cover.getAttribute("aria-hidden"), "true");
   assert.equal(titleLayer?.textContent, title);
+  assert.equal(findByClass(cover, "catalog-book-cover-icon")?.textContent, "ت");
+  assert.equal(findByClass(cover, "catalog-book-cover-tag")?.textContent, "TAFSIR");
+  for (const layer of ["spine", "frame", "sheen", "content"]) {
+    assert.ok(findByClass(cover, `catalog-book-cover-${layer}`), `missing cover ${layer}`);
+  }
 });
 
 test("kitab and ders covers use portrait 2:3 faces with exact dynamic titles", () => {
@@ -67,15 +76,34 @@ test("kitab and ders covers use portrait 2:3 faces with exact dynamic titles", (
     "Nahwu — Pelajaran 12");
 });
 
-test("book covers use one consistent green palette across subjects", () => {
+test("lesson cover labels resolve from their course identity", () => {
+  assert.ok(artwork, "expected the shared catalog artwork module");
+  const cover = artwork.createDersCover(createDocument(), {
+    title: "Kitap Kafiyah",
+    subjectId: "kafiyah"
+  });
+
+  assert.equal(findByClass(cover, "catalog-book-cover-icon")?.textContent, "ن");
+  assert.equal(findByClass(cover, "catalog-book-cover-tag")?.textContent, "NAHWU");
+});
+
+test("book covers use stable, distinct palette colors for stable book identities", () => {
   assert.ok(artwork, "expected the shared catalog artwork module");
   const document = createDocument();
-  const subjects = ["hadis", "tafsir", "quran", "bahasa-arab"];
-  const palettes = subjects.map((subjectId) =>
-    artwork.createBookCover(document, { title: "Test", subjectId }).getAttribute("data-palette")
+  const keys = ["book-0", "book-1", "book-2", "book-3"];
+  const palettes = keys.map((paletteKey) =>
+    artwork.createBookCover(document, { title: "Test", paletteKey }).getAttribute("data-palette")
   );
 
-  assert.deepEqual(palettes, subjects.map(() => "green"));
+  assert.ok(palettes.every((palette) =>
+    ["emerald", "ocean", "terracotta", "indigo", "amber", "teal"].includes(palette)
+  ));
+  assert.ok(new Set(palettes).size > 1);
+  assert.equal(
+    artwork.createBookCover(document, { title: "Changed title", paletteKey: "book-0" })
+      .getAttribute("data-palette"),
+    palettes[0]
+  );
 });
 
 test("catalog hero artwork is decorative and identifies its catalog", () => {
@@ -84,6 +112,8 @@ test("catalog hero artwork is decorative and identifies its catalog", () => {
 
   assert.equal(hero.getAttribute("aria-hidden"), "true");
   assert.equal(hero.getAttribute("data-catalog"), "kitab");
+  assert.equal(hero.getAttribute("data-ratio"), "16 / 10");
+  assert.equal(findByClass(hero, "catalog-hero-art-image")?.getAttribute("fetchpriority"), "high");
 });
 
 test("catalog hero mapping provides four distinct artwork assets", () => {
@@ -93,9 +123,9 @@ test("catalog hero mapping provides four distinct artwork assets", () => {
       artwork.CATALOG_HERO_ASSETS[id]
     ),
     [
-      "/images/illustrations/hero/hero-katalog-kitab.svg",
-      "/images/illustrations/hero/hero-dersler.svg",
-      "/images/illustrations/hero/hero-al-quran.svg",
+      "/images/illustrations/hero/hero-katalog-kitab-stitch.png",
+      "/images/illustrations/hero/hero-dersler-stitch.png",
+      "/images/illustrations/hero/hero-al-quran-stitch.png",
       "/images/illustrations/hero/hero-hadits.svg"
     ]
   );

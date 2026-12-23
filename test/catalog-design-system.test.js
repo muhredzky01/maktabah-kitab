@@ -67,7 +67,8 @@ test("Kitab and Dersler use dark green accents and calm neutral hero surfaces", 
     /html\.catalog-route,\s*html\.dersler-route\s*\{([\s\S]*?)\n\}/u
   )?.[1];
   assert.ok(routePalette, "expected the Kitab and Dersler palette override");
-  assert.match(quranStyles, /\.quran-catalog-header\s*\{[^}]*background:\s*var\(--paper-deep\)/su);
+  assert.match(quranStyles, /\.quran-catalog-header\s*\{[^}]*background:\s*var\(--surface\)/su);
+  assert.match(quranStyles, /\.quran-catalog-header\s*\{[^}]*border:\s*2px solid var\(--green-deep\)/su);
   assert.match(redesignStyles, /--mk-bg:\s*var\(--paper\)/u);
   assert.match(redesignStyles, /--mk-surface:\s*var\(--surface\)/u);
   assert.match(redesignStyles, /--mk-ink:\s*var\(--ink\)/u);
@@ -93,11 +94,27 @@ test("Kitab and Dersler use dark green accents and calm neutral hero surfaces", 
   assert.match(redesignStyles, /html\.catalog-route \.hero,\s*html\.dersler-route \.dersler-hero\s*\{[^}]*background:\s*var\(--mk-surface\)/su);
   assert.match(redesignStyles, /\.hero h1\s*\{[^}]*color:\s*var\(--mk-ink\)/su);
   assert.match(redesignStyles, /\.dersler-hero h1\s*\{[^}]*color:\s*var\(--mk-ink\)/su);
-  assert.match(mutaalaaStyles, /\.hero-section::before/u);
+  assert.match(mutaalaaStyles, /hero-mutaalaa-stitch\.png/u);
   assert.match(mutaalaaStyles, /--mk-primary-bright:\s*#79C980/iu);
   assert.match(redesignStyles, /\.hero-stat--green,\s*\.hero-stat--sky,\s*\.hero-stat--fox\s*\{[^}]*border-color:\s*var\(--mk-line\)/su);
   assert.match(redesignStyles, /\.hero-stat--green strong,\s*\.hero-stat--sky strong,\s*\.hero-stat--fox strong\s*\{[^}]*color:\s*var\(--mk-primary\)/su);
   assert.match(redesignStyles, /html\[data-theme="dark"\]\s*\.hero \.hero-actions \.hero-link:not\(\.hero-link-secondary\)\s*\{[^}]*background:\s*var\(--mk-primary-bright\)[^}]*color:\s*var\(--mk-on-primary-bright\)/su);
+});
+
+test("catalog opens in the reference list view and preserves the grid toggle", () => {
+  assert.match(catalogScript, /let currentView = "list"/u);
+  assert.match(catalogScript, /const listMode = Boolean\(selectedSubjectId\) \|\| currentView === "list"/u);
+  assert.match(catalogScript, /data-view="list"[^>]*aria-pressed="true"/u);
+  assert.match(catalogScript, /data-view="grid"[^>]*aria-pressed="false"/u);
+  const viewHandlerStart = catalogScript.indexOf('document.querySelectorAll(".view-button")');
+  const viewHandlerEnd = catalogScript.indexOf('\ndocument.addEventListener("keydown"', viewHandlerStart);
+  const viewHandler = catalogScript.slice(viewHandlerStart, viewHandlerEnd);
+  assert.ok(viewHandlerStart >= 0 && viewHandlerEnd > viewHandlerStart, "expected a working catalog view switch");
+  assert.match(viewHandler, /currentView = button\.dataset\.view/u);
+  assert.match(viewHandler, /render\(\)/u);
+
+  assert.match(redesignStyles, /\.subject-book-cover\s*\{[^}]*width:\s*96px[^}]*height:\s*144px/su);
+  assert.match(redesignStyles, /@media \(max-width:\s*680px\)[\s\S]*?\.subject-book-cover\s*\{[^}]*width:\s*72px[^}]*height:\s*108px/su);
 });
 
 test("entry pages expose the same destinations in shared navigation", () => {
@@ -138,15 +155,16 @@ test("shared tactile controls retain focus and reduced-motion behavior", () => {
   assert.match(mutaalaaStyles, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?transition:\s*none !important/u);
 });
 
-test("shared catalog buttons use flat styling without losing touch targets", () => {
+test("shared catalog buttons and Mutaalaa controls preserve their tactile styles", () => {
   assert.match(redesignStyles, /\.btn\s*\{[^}]*box-shadow:\s*none/su);
   assert.doesNotMatch(redesignStyles, /\.btn\s*\{[^}]*box-shadow:\s*0\s+\d+px/u);
   assert.match(redesignStyles, /button:hover:not\(:active\),\s*\.btn:hover:not\(:active\)\s*\{[^}]*transform:\s*none/su);
   assert.match(redesignStyles, /button:active:not\(:disabled\),\s*\.btn:active:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(2px\)/su);
   assert.match(redesignStyles, /\.btn\s*\{[^}]*min-height:\s*44px/su);
   assert.match(redesignStyles, /\.btn:focus-visible\s*\{[^}]*outline:\s*3px/su);
-  assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*box-shadow:\s*none/su);
-  assert.doesNotMatch(mutaalaaStyles, /\.neu-button\s*\{[^}]*border-bottom:\s*4px/u);
+  assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*border-bottom-width:\s*4px/su);
+  assert.match(mutaalaaStyles, /\.neu-button:hover\s*\{[^}]*translateY\(-2px\)/su);
+  assert.match(mutaalaaStyles, /\.neu-button:active\s*\{[^}]*translateY\(2px\)/su);
 });
 
 test("catalog filters and Mutaalaa icon actions meet 44px touch targets", () => {

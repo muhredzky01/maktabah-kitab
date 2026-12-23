@@ -123,39 +123,20 @@ body {
 .hero-section > * {
   position: relative;
   z-index: 1;
+  max-width: 56%;
 }
 
-.hero-section::before,
-.hero-section::after {
+.hero-section::before {
   position: absolute;
   z-index: 0;
   content: "";
   pointer-events: none;
-}
-
-.hero-section::before {
-  inset-inline-end: 28px;
-  top: 16px;
-  width: 112px;
-  height: 82px;
-  border: 2px solid rgba(23, 56, 32, .2);
-  border-inline-start: 7px solid #4E9A59;
-  border-radius: 10px 14px 14px 10px;
-  background: var(--mk-primary-bright);
-  box-shadow: 6px 6px 0 rgba(26, 55, 34, .15);
-  opacity: .4;
-  transform: rotate(-7deg);
-}
-
-.hero-section::after {
-  inset-inline-end: 44px;
-  top: 37px;
-  width: 78px;
-  height: 38px;
-  border-radius: 50% 50% 12px 12px;
-  background: #E7BE62;
-  opacity: .48;
-  transform: rotate(7deg);
+  inset-inline-end: 0;
+  top: 0;
+  width: 40%;
+  height: 100%;
+  border-radius: 0 18px 18px 0;
+  background: url("/images/illustrations/hero/hero-mutaalaa-stitch.png") center / cover no-repeat;
 }
 
 .hero-badge {
@@ -210,20 +191,20 @@ body {
 }
 
 .neu-button {
-  border: 1px solid var(--border-subtle);
-  box-shadow: none;
+  border: 2px solid var(--border-subtle);
+  border-bottom-width: 4px;
+  box-shadow: 0 2px 0 var(--edge);
   font-weight: 600;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, opacity 140ms ease;
+  transition: transform 120ms ease, border-bottom-width 120ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
-.neu-button:hover,
-.neu-button:active {
-  transform: none;
-  box-shadow: none;
+.neu-button:hover {
+  transform: translateY(-2px);
 }
 
 .neu-button:active {
-  opacity: .88;
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .neu-button-primary {
@@ -236,6 +217,74 @@ body {
 .neu-button-primary:hover {
   filter: brightness(1.05);
 }
+
+.kitab-grid .book-card[data-book-id] .book-chip {
+  position: relative;
+  flex: 0 0 auto;
+  width: 72px;
+  height: 108px;
+  border: 2px solid #E8CE72;
+  border-inline-start-width: 7px;
+  border-radius: 4px 8px 8px 4px;
+  padding: 8px 7px 21px;
+  background:
+    radial-gradient(circle at 50% 19px, var(--study-cover-color) 0 7px, #E8CE72 7.5px 8px, transparent 8.5px),
+    linear-gradient(110deg, rgba(0, 0, 0, .2), transparent 22%),
+    linear-gradient(145deg, rgba(255, 255, 255, .16), transparent 48%),
+    var(--study-cover-color, #14532D);
+  color: #FFF9E9;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+  font-family: var(--font-arabic, "Amiri"), serif;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 249, 233, .12),
+    inset 0 0 0 4px rgba(232, 206, 114, .34),
+    0 5px 0 rgba(20, 45, 28, .24);
+}
+
+.kitab-grid .book-card[data-book-id] .book-chip::before {
+  position: absolute;
+  inset: 36px 6px auto;
+  color: #FFF9E9;
+  content: var(--study-cover-title, "Kitap");
+  font-family: var(--font-latin, "Plus Jakarta Sans"), sans-serif;
+  font-size: .44rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+.kitab-grid .book-card[data-book-id] .book-chip::after {
+  position: absolute;
+  inset: auto 8px 8px;
+  padding-top: 3px;
+  border-top: 1px solid rgba(255, 249, 233, .52);
+  color: #FFF4D1;
+  content: var(--study-cover-label, "KITAB");
+  font-family: var(--font-mono, monospace);
+  font-size: .34rem;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.kitab-grid .book-card[data-book-id="quduri"] { --study-cover-color: #17613D; --study-cover-title: "el-Kudûrî"; --study-cover-label: "FIQH"; }
+.kitab-grid .book-card[data-book-id="talhis"] { --study-cover-color: #176F91; --study-cover-title: "Telhîs"; --study-cover-label: "BELAGAT"; }
+.kitab-grid .book-card[data-book-id="kafiye"] { --study-cover-color: #4F46E5; --study-cover-title: "el-Kâfiye"; --study-cover-label: "NAHWU"; }
+.kitab-grid .book-card[data-book-id="menar"] { --study-cover-color: #A84336; --study-cover-title: "el-Menâr"; --study-cover-label: "USUL"; }
+.kitab-grid .book-card[data-book-id="akaid"] { --study-cover-color: #B45309; --study-cover-title: "el-Akāid"; --study-cover-label: "AKAID"; }
+.kitab-grid .book-card[data-book-id="maksud"] { --study-cover-color: #0F766E; --study-cover-title: "el-Maksûd"; --study-cover-label: "SARF"; }
 
 .neu-badge {
   border-radius: 999px;
@@ -268,17 +317,7 @@ body {
   }
 
   .hero-section::before {
-    inset-inline-end: 16px;
-    top: 12px;
-    width: 86px;
-    height: 68px;
-  }
-
-  .hero-section::after {
-    inset-inline-end: 27px;
-    top: 30px;
-    width: 62px;
-    height: 30px;
+    width: 40%;
   }
 
   body {
@@ -370,6 +409,26 @@ body {
   .mk-mobile-nav a.is-current {
     background: var(--accent-surface);
     color: var(--accent-edge);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding-bottom: 170px;
+  }
+
+  .hero-section > * {
+    max-width: 100%;
+  }
+
+  .hero-section::before {
+    inset-inline: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: 150px;
+    border-radius: 0 0 18px 18px;
+    background-position: center 42%;
   }
 }
 

@@ -115,7 +115,7 @@ if (emsileSummary && emsileCount && emsileTitle) {
   const cover = createDersCover(document, {
     title: "Kitap Amsilah",
     arabicTitle: "الأمثلة",
-    subjectId: "bahasa-arab"
+    subjectId: "emsile-collection"
   });
   cover.className += " drive-video-course-cover";
   const copy = document.createElement("span");

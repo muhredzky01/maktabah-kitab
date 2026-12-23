@@ -57,7 +57,7 @@ Maktabah Kitab pairs tactile Duolingo-style controls with a calm, reader-first p
 }
 ```
 
-All four catalog heroes use a calm, light surface, with forest green reserved for readable actions and smaller emphasis. CSS-built book covers use a deterministic green, sage, honey, or teal accent; Kitab and Dersler cards retain their existing reading and playback controls. Legacy blue, orange, and purple aliases remain distinct and contrast-safe.
+The Kitab, Al-Qur'an, Dersler, and Mütalaa heroes use the supplied Stitch artwork in a framed 16:10 composition. The Kitab catalog omits secondary hero calls to action and statistics and opens in the reference's vertical list view. Reusable CSS-built covers use a stable, ID-derived emerald, ocean, terracotta, indigo, amber, or teal palette with a spine, gilt frame, emblem, title, and subject tag. Mütalaa uses matching portrait covers for its six study books. Kitab and Dersler cards retain their existing reading and playback controls. Legacy blue, orange, and purple aliases remain distinct and contrast-safe.
 
 ## Type and typography
 

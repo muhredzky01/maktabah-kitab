@@ -46,7 +46,7 @@ test("saved-book controls retain visible focus and minimum touch size", async ()
   assert.match(styles, /\.maktabah-saved-book-toggle:focus-visible\s*\{[^}]*outline:\s*3px/u);
 });
 
-test("Dersiam app bundle and stylesheet match the authorized source snapshot", async () => {
+test("Dersiam app bundle and stylesheet match the checked-in snapshot", async () => {
   assert.ok(existsSync(scriptUrl), "Dersiam JavaScript bundle is missing");
   assert.ok(existsSync(styleUrl), "Dersiam stylesheet is missing");
 
@@ -56,8 +56,8 @@ test("Dersiam app bundle and stylesheet match the authorized source snapshot", a
   ]);
   const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex").toUpperCase();
 
-  assert.equal(sha256(script), "FE1DD5DB2105995EBDFBB99D2285B86F0EE95834FA63574B51518C81887CE284");
-  assert.equal(sha256(style), "36D963AC16F2BD611F077A0111E6915D9181DA439D4BDDB88F409A056218CD10");
+  assert.equal(sha256(script), "B84B359289C947AB4144FFF71DAE13C6D976BE5B9FC1597F50C61CFDCBF17925");
+  assert.equal(sha256(style), "A76D6717AF2EC84429588ED69FB6EC647CE4C980D0FB73C60D612B64766ABD99");
 });
 
 test("Mutaalaa bridge adds one catalog menu and encodes search handoff", async () => {

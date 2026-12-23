@@ -70,7 +70,7 @@ let sharedSavedItems = [];
 let sharedSavedItemsAvailable = true;
 let favoritesOnly = false;
 let selectedSubjectId = "";
-let currentView = "grid";
+let currentView = "list";
 let currentPage = 1;
 let currentBook = null;
 let currentOutline = [];
@@ -239,8 +239,8 @@ app.innerHTML = `
                 </select>
               </label>
               <div class="view-toggle" role="group" data-i18n-aria-label="view.aria" aria-label="Tampilan katalog">
-                <button class="view-button is-active" data-view="grid" type="button" data-i18n-aria-label="view.grid" aria-label="Tampilan kisi" aria-pressed="true">${icon.grid}</button>
-                <button class="view-button" data-view="list" type="button" data-i18n-aria-label="view.list" aria-label="Tampilan daftar" aria-pressed="false">${icon.list}</button>
+                <button class="view-button" data-view="grid" type="button" data-i18n-aria-label="view.grid" aria-label="Tampilan kisi" aria-pressed="false">${icon.grid}</button>
+                <button class="view-button is-active" data-view="list" type="button" data-i18n-aria-label="view.list" aria-label="Tampilan daftar" aria-pressed="true">${icon.list}</button>
               </div>
             </div>
           </div>
@@ -815,7 +815,9 @@ function makeBookCard(book) {
 
   const cover = createBookCover(document, {
     title: displayTitle,
+    label: getBookSubjectLabel(book),
     subjectId: book.subjectId,
+    paletteKey: book.id,
     arabicTitle: book.arabicTitle ?? book.titleArabic
   });
   const coverButton = element("button", "cover-button");
@@ -860,7 +862,9 @@ function makeBookListItem(book) {
   const title = getDisplayTitle(book);
   const cover = createBookCover(document, {
     title,
+    label: getBookSubjectLabel(book),
     subjectId: book.subjectId,
+    paletteKey: book.id,
     arabicTitle: book.arabicTitle ?? book.titleArabic
   });
   cover.className += " subject-book-cover";
@@ -921,9 +925,9 @@ function render() {
   if (crossCatalogCard) {
     bookGrid.append(crossCatalogCard);
   }
-  const subjectList = selectedSubjectId ? element("ul", "subject-book-list") : null;
-  bookGrid.classList.toggle("is-subject-list", Boolean(selectedSubjectId));
-  bookGrid.classList.toggle("is-list", !selectedSubjectId && currentView === "list");
+  const listMode = Boolean(selectedSubjectId) || currentView === "list";
+  const subjectList = listMode ? element("ul", "subject-book-list") : null;
+  bookGrid.classList.toggle("is-subject-list", listMode);
   viewToggle.hidden = Boolean(selectedSubjectId);
   const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   currentPage = Math.min(currentPage, pageCount);
@@ -997,7 +1001,9 @@ function renderReadingHistory() {
     const title = getDisplayTitle(book);
     const cover = createBookCover(document, {
       title,
+      label: getBookSubjectLabel(book),
       subjectId: book.subjectId,
+      paletteKey: book.id,
       arabicTitle: book.arabicTitle ?? book.titleArabic
     });
     cover.className += " recent-reading-cover";
@@ -1492,12 +1498,12 @@ readerDialog.addEventListener("close", () => {
 document.querySelectorAll(".view-button").forEach((button) => {
   button.addEventListener("click", () => {
     currentView = button.dataset.view;
-    bookGrid.classList.toggle("is-list", !selectedSubjectId && currentView === "list");
     document.querySelectorAll(".view-button").forEach((viewButton) => {
       const active = viewButton === button;
       viewButton.classList.toggle("is-active", active);
       viewButton.setAttribute("aria-pressed", String(active));
     });
+    render();
   });
 });
 document.addEventListener("keydown", (event) => {

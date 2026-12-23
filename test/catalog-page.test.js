@@ -160,11 +160,11 @@ test("catalog and lesson surfaces share the specified dark-green palette", async
   assert.match(styles, /--mk-grape:\s*#14532D/u);
 });
 
-test("book covers keep long Latin and Arabic titles inside a three-line safe area", async () => {
+test("book covers use balanced two-line title wrapping", async () => {
   const styles = await readFile(new URL("../src/redesign.css", import.meta.url), "utf8");
   assert.match(styles, /\.catalog-book-cover\s*\{[^}]*aspect-ratio:\s*2\s*\/\s*3/su);
   assert.match(styles, /\.catalog-book-cover\s*\{[^}]*container-type:\s*inline-size/su);
-  assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*-webkit-line-clamp:\s*3/su);
+  assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*-webkit-line-clamp:\s*2/su);
   assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*overflow-wrap:\s*anywhere/su);
   assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*text-wrap:\s*balance/su);
 });

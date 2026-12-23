@@ -1548,32 +1548,21 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 10px 24px;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  align-items: start;
+  gap: 12px;
   overflow: hidden;
   margin-bottom: 24px;
   padding: clamp(24px, 4vw, 40px);
-  border: 0;
-  border-radius: 24px 24px 8px 24px;
-  background: var(--paper-deep);
-  box-shadow: 0 6px 0 var(--green-edge);
+  border: 2px solid var(--green-deep);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 #D9DED7;
 }
 
 .quran-catalog-header::before {
-  position: absolute;
-  z-index: -1;
-  inset-inline-end: -12px;
-  top: -34px;
-  color: #fff;
-  content: "القرآن الكريم";
-  direction: rtl;
-  font-family: var(--quran-arabic);
-  font-size: clamp(72px, 13vw, 150px);
-  line-height: 1;
-  opacity: .08;
-  pointer-events: none;
-  white-space: nowrap;
+  display: none;
 }
 
 .quran-catalog-title {
@@ -1583,6 +1572,7 @@
   color: var(--ink);
   font-size: clamp(36px, 5vw, 54px);
   line-height: 1.1;
+  max-width: 60%;
   text-wrap: balance;
 }
 
@@ -1590,28 +1580,31 @@
   grid-column: 1;
   grid-row: 2;
   margin-top: 0;
+  max-width: 60%;
   color: var(--muted);
   font-size: 16px;
+  line-height: 1.6;
 }
 
 .quran-catalog-header-actions {
   position: relative;
   z-index: 1;
-  grid-column: 2;
-  grid-row: 1 / span 2;
+  grid-column: 1;
+  grid-row: 3;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
+  justify-content: flex-start;
   gap: 8px;
+  max-width: 60%;
 }
 
 .quran-catalog-header .catalog-hero-art {
   position: absolute;
   z-index: 0;
-  inset-inline-end: 20px;
-  top: 14px;
-  width: clamp(150px, 24vw, 260px);
-  aspect-ratio: 4 / 3;
+  inset-inline-end: 28px;
+  top: 50%;
+  width: min(38%, 420px);
+  transform: translateY(-50%);
   pointer-events: none;
 }
 
@@ -1620,20 +1613,27 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .quran-catalog-title,
+  .quran-catalog-description {
+    max-width: 100%;
+  }
+
   .quran-catalog-header .catalog-hero-art {
     position: relative;
     inset: auto;
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 4;
     width: 100%;
-    max-width: 320px;
-    justify-self: center;
+    max-width: none;
+    justify-self: stretch;
     margin-top: 12px;
+    transform: none;
   }
 
   .quran-catalog-header-actions {
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 3;
+    max-width: none;
   }
 }
 
@@ -1643,19 +1643,38 @@
   align-items: center;
   justify-content: center;
   padding: 9px 15px;
-  border: 1px solid rgba(255, 255, 255, .48);
-  border-radius: 999px;
-  background: #fff;
-  color: #1f5e32;
+  border: 2px solid var(--edge);
+  border-bottom-width: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform .16s ease, box-shadow .16s ease;
+  transition: transform .12s ease, border-bottom-width .12s ease;
+}
+
+.quran-catalog-header-actions a.quran-btn-primary {
+  border-color: var(--green-deep);
+  border-bottom-color: #103F25;
+  background: var(--green-deep);
+  color: #fff;
+}
+
+.quran-catalog-header-actions a.quran-btn-secondary {
+  border-color: var(--line);
+  border-bottom-color: var(--edge);
+  background: var(--surface);
+  color: var(--ink);
 }
 
 .quran-catalog-header-actions a:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 3px 0 rgba(0, 0, 0, .18);
+  transform: translateY(-1px);
+}
+
+.quran-catalog-header-actions a:active {
+  transform: translateY(2px);
+  border-bottom-width: 2px;
 }
 
 .quran-catalog-controls {
@@ -1955,6 +1974,10 @@
     grid-row: 3;
     justify-content: flex-start;
     margin-top: 8px;
+  }
+
+  .quran-catalog-header .catalog-hero-art {
+    grid-row: 4;
   }
 
   .quran-catalog-controls {
