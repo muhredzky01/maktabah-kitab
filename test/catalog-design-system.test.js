@@ -113,8 +113,10 @@ test("catalog opens in the reference list view and preserves the grid toggle", (
   assert.match(viewHandler, /currentView = button\.dataset\.view/u);
   assert.match(viewHandler, /render\(\)/u);
 
-  assert.match(redesignStyles, /\.subject-book-cover\s*\{[^}]*width:\s*96px[^}]*height:\s*144px/su);
-  assert.match(redesignStyles, /@media \(max-width:\s*680px\)[\s\S]*?\.subject-book-cover\s*\{[^}]*width:\s*72px[^}]*height:\s*108px/su);
+  assert.match(redesignStyles, /--kitab-cover-thumbnail-width:\s*clamp\(72px,\s*8vw,\s*96px\)/u);
+  assert.match(redesignStyles, /\.catalog-book-cover\s*\{[^}]*width:\s*var\(--kitab-cover-thumbnail-width\)/su);
+  assert.match(redesignStyles, /\.subject-book-cover\s*\{[^}]*width:\s*var\(--kitab-cover-thumbnail-width\)[^}]*aspect-ratio:\s*2\s*\/\s*3/su);
+  assert.match(redesignStyles, /\.drive-video-course-cover\s*\{[^}]*width:\s*var\(--kitab-cover-thumbnail-width\)[^}]*aspect-ratio:\s*2\s*\/\s*3/su);
 });
 
 test("entry pages expose the same destinations in shared navigation", () => {
@@ -162,9 +164,11 @@ test("shared catalog buttons and Mutaalaa controls preserve their tactile styles
   assert.match(redesignStyles, /button:active:not\(:disabled\),\s*\.btn:active:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(2px\)/su);
   assert.match(redesignStyles, /\.btn\s*\{[^}]*min-height:\s*44px/su);
   assert.match(redesignStyles, /\.btn:focus-visible\s*\{[^}]*outline:\s*3px/su);
-  assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*border-bottom-width:\s*4px/su);
-  assert.match(mutaalaaStyles, /\.neu-button:hover\s*\{[^}]*translateY\(-2px\)/su);
-  assert.match(mutaalaaStyles, /\.neu-button:active\s*\{[^}]*translateY\(2px\)/su);
+  assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*border:\s*1px\s+solid\s+var\(--border-subtle\)/su);
+  assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*white-space:\s*normal/su);
+  assert.doesNotMatch(mutaalaaStyles, /\.neu-button\s*\{[^}]*border-bottom-width:\s*4px/su);
+  assert.match(mutaalaaStyles, /\.neu-button:hover:not\(:disabled\)\s*\{[^}]*translateY\(-1px\)/su);
+  assert.match(mutaalaaStyles, /\.neu-button:active:not\(:disabled\)\s*\{[^}]*translateY\(1px\)/su);
 });
 
 test("catalog filters and Mutaalaa icon actions meet 44px touch targets", () => {

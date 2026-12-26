@@ -50,3 +50,7 @@ export function getEmsileVideoUrl(videoId, mediaBaseUrl) {
     return null;
   }
 }
+
+export function isEmsileVideoAvailable(video, mediaUrl) {
+  return Boolean(video && video.contentStatus === "available" && mediaUrl);
+}

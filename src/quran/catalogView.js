@@ -13,7 +13,6 @@ const DEFAULT_PROMOTED_SURAH_IDS = [2, 36, 67, 55, 56, 18, 73];
 const ICONS = {
   search: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg>',
-  bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v16l-5-3.6L7 20Z"></path></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5V21"></path></svg>',
   mushaf: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5c-2-1.4-4.6-2-8-2v14c3.4 0 6 .6 8 2 2-1.4 4.6-2 8-2V3c-3.4 0-6 .6-8 2Z"></path><path d="M12 5v14"></path></svg>',
   sort: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"></path></svg>',
@@ -77,7 +76,8 @@ function normalizeState(state = {}) {
     revelationPlace: REVELATION_PLACES.includes(state.revelationPlace)
       ? state.revelationPlace
       : "all",
-    sortDirection: state.sortDirection === "desc" ? "desc" : "asc"
+    sortDirection: state.sortDirection === "desc" ? "desc" : "asc",
+    savedOnly: state.savedOnly === true
   };
 }
 
@@ -351,6 +351,12 @@ export function mountQuranCatalog({
 
   const section = createElement(document, "section", "quran-catalog");
   const header = createElement(document, "header", "quran-catalog-header");
+  const eyebrow = createElement(
+    document,
+    "span",
+    "quran-catalog-eyebrow",
+    translate("quran.catalog.eyebrow")
+  );
   const title = createElement(document, "h1", "quran-catalog-title", translate("quran.title"));
   const description = createElement(
     document,
@@ -358,15 +364,8 @@ export function mountQuranCatalog({
     "quran-catalog-description",
     translate("quran.description")
   );
-  header.append(title, description);
+  header.append(eyebrow, title, description);
   header.append(createCatalogHeroArt(document, "quran"));
-  const bookmarksLink = createElement(
-    document,
-    "a",
-    "quran-catalog-bookmarks-link quran-btn quran-btn-secondary quran-btn-sm"
-  );
-  bookmarksLink.setAttribute("href", "/quran/bookmarks");
-
   const tafsirLink = createElement(
     document,
     "a",
@@ -380,7 +379,6 @@ export function mountQuranCatalog({
   );
   mushafLink.setAttribute("href", "/quran/mushaf");
   for (const [link, markup, key] of [
-    [bookmarksLink, ICONS.bookmark, "quran.bookmarks.title"],
     [tafsirLink, ICONS.book, "quran.tafsir.open"],
     [mushafLink, ICONS.mushaf, "quran.mushaf.openPage"]
   ]) {
@@ -389,10 +387,43 @@ export function mountQuranCatalog({
   }
   const headerActions = createElement(document, "nav", "quran-catalog-header-actions");
   headerActions.setAttribute("aria-label", translate("quran.title"));
-  headerActions.append(mushafLink, bookmarksLink, tafsirLink);
+  headerActions.append(mushafLink, tafsirLink);
   header.append(headerActions);
 
   const continueHost = createElement(document, "div", "quran-continue-host");
+
+  const catalogHeading = createElement(document, "div", "quran-catalog-section-heading");
+  const catalogHeadingCopy = createElement(document, "div", "quran-catalog-section-copy");
+  catalogHeadingCopy.append(
+    createElement(document, "span", "quran-catalog-section-eyebrow", translate("quran.catalog.sectionEyebrow")),
+    createElement(document, "h2", "quran-catalog-section-title", translate("quran.catalog.sectionTitle"))
+  );
+  const exploreHeading = createElement(document, "div", "quran-catalog-explore-heading");
+  exploreHeading.append(
+    createElement(document, "h3", "quran-catalog-explore-title", translate("quran.catalog.explore"))
+  );
+  const resetButton = createElement(
+    document,
+    "button",
+    "quran-catalog-reset quran-btn quran-btn-secondary quran-btn-sm",
+    translate("quran.filter.reset")
+  );
+  resetButton.type = "button";
+  resetButton.addEventListener("click", () => {
+    state.tab = "surah";
+    state.query = "";
+    state.revelationPlace = "all";
+    state.sortDirection = "asc";
+    state.savedOnly = false;
+    searchInput.value = "";
+    searchClear.hidden = true;
+    sortLabel.textContent = translate("quran.sort.ascending");
+    updatePressed();
+    renderResults();
+    onChange({ ...state });
+  });
+  exploreHeading.append(resetButton);
+  catalogHeading.append(catalogHeadingCopy, exploreHeading);
 
   const controls = createElement(document, "div", "quran-catalog-controls");
   const searchForm = createElement(document, "form", "quran-catalog-search-form quran-searchbar");
@@ -415,6 +446,9 @@ export function mountQuranCatalog({
   const searchIcon = appendIcon(document, searchLabel, ICONS.search, "quran-icon quran-searchbar-icon");
   searchIcon.setAttribute("aria-hidden", "true");
   searchLabel.append(searchInput);
+  const searchShortcut = createElement(document, "kbd", "quran-searchbar-shortcut", "Ctrl K");
+  searchShortcut.setAttribute("aria-hidden", "true");
+  searchLabel.append(searchShortcut);
   const searchClear = createElement(document, "button", "quran-searchbar-clear");
   searchClear.type = "button";
   searchClear.setAttribute("aria-label", translate("quran.search.clear"));
@@ -505,8 +539,22 @@ export function mountQuranCatalog({
     onChange({ ...state });
   });
 
+  const savedToggle = createElement(
+    document,
+    "button",
+    "quran-catalog-saved-toggle quran-catalog-place-filter quran-btn quran-btn-secondary quran-btn-sm",
+    translate("saved.filter")
+  );
+  savedToggle.type = "button";
+  savedToggle.addEventListener("click", () => {
+    state.savedOnly = !state.savedOnly;
+    updatePressed();
+    renderResults();
+    onChange({ ...state });
+  });
+
   const filterRow = createElement(document, "div", "quran-catalog-filter-row");
-  filterRow.append(tabGroup, placeGroup, sortButton);
+  filterRow.append(tabGroup, placeGroup, savedToggle, sortButton);
 
   controls.append(searchForm, filterRow);
 
@@ -517,7 +565,7 @@ export function mountQuranCatalog({
 
   const results = createElement(document, "div", "quran-catalog-results");
   results.setAttribute("aria-live", "polite");
-  section.append(header, continueHost, tafsirHost, controls, historyHost, results);
+  section.append(header, continueHost, catalogHeading, controls, historyHost, results, tafsirHost);
 
   // Floating "back to top" control: out of the filter panel, only visible after
   // the reader has scrolled past the first screen.
@@ -599,10 +647,7 @@ export function mountQuranCatalog({
         translate("quran.continue.clear")
       ));
       clear.addEventListener("click", () => {
-        const confirmed = typeof globalThis.confirm === "function"
-          ? globalThis.confirm(translate("quran.continue.clearConfirm"))
-          : true;
-        if (confirmed) onClearLastRead();
+        onClearLastRead();
       });
       actions.append(link, clear);
       card.append(copy, actions);
@@ -817,7 +862,15 @@ export function mountQuranCatalog({
       button.setAttribute("aria-pressed", String(active));
       button.tabIndex = active ? 0 : -1;
     }
+    savedToggle.setAttribute("aria-pressed", String(state.savedOnly));
+    sortButton.setAttribute("aria-pressed", String(state.sortDirection === "desc"));
     updatePlaceCounts();
+  }
+
+  function handleSavedToggle(identity, saved) {
+    const updated = onToggleSaved(identity, saved);
+    if (updated !== false && state.savedOnly) renderResults();
+    return updated;
   }
 
   function renderMessage(kind, message, withRetry = false) {
@@ -852,10 +905,18 @@ export function mountQuranCatalog({
       promotedSurahIds,
       locale
     });
+    const items = state.savedOnly
+      ? selection.items.filter((item) => {
+        const identity = getQuranSavedItemIdentity(state.tab, item);
+        return identity && isSavedItem(identity.type, identity.id);
+      })
+      : selection.items;
+    const visibleItems = new Set(items);
+    const promotedItems = selection.promotedItems.filter((item) => visibleItems.has(item));
     const status = getQuranCatalogStatus({
       status: data.status,
       error: data.error,
-      items: selection.items
+      items: state.tab === "juz" ? data.juzs : data.chapters
     });
 
     if (status === "loading") {
@@ -871,24 +932,31 @@ export function mountQuranCatalog({
       return;
     }
     if (status === "empty") {
-      renderMessage("empty", translate("quran.empty"));
+      renderMessage(
+        "empty",
+        translate(state.savedOnly && selection.items.length ? "saved.empty" : "quran.empty")
+      );
       return;
     }
     if (!selection.items.length) {
-      renderMessage("empty", translate("quran.noResults"));
+      renderMessage("empty", translate(state.savedOnly ? "saved.empty" : "quran.noResults"));
+      return;
+    }
+    if (!items.length) {
+      renderMessage("empty", translate("saved.empty"));
       return;
     }
 
     results.replaceChildren();
     results.setAttribute("aria-busy", "false");
 
-    if (selection.promotedItems.length) {
+    if (promotedItems.length) {
       const promotedSection = createElement(document, "section", "quran-catalog-promoted");
       promotedSection.append(
         createElement(document, "h2", "quran-catalog-subtitle", translate("quran.promoted"))
       );
       const promotedList = createElement(document, "ul", "quran-catalog-list");
-      for (const chapter of selection.promotedItems) {
+      for (const chapter of promotedItems) {
         promotedList.append(makeCatalogItem(document, chapter, state, {
           translate,
           formatNumber,
@@ -898,7 +966,7 @@ export function mountQuranCatalog({
             ? promotedAyahBySurah[chapter.id]
             : null,
           isSavedItem,
-          onToggleSaved
+          onToggleSaved: handleSavedToggle
         }));
       }
       promotedSection.append(promotedList);
@@ -906,13 +974,13 @@ export function mountQuranCatalog({
     }
 
     const list = createElement(document, "ul", "quran-catalog-list");
-    for (const item of selection.items) {
+    for (const item of items) {
       list.append(makeCatalogItem(document, item, state, {
         translate,
         formatNumber,
         onNavigate,
         isSavedItem,
-        onToggleSaved
+        onToggleSaved: handleSavedToggle
       }));
     }
     results.append(list);
@@ -941,6 +1009,7 @@ export function mountQuranCatalog({
         `quran.sort.${state.sortDirection === "asc" ? "ascending" : "descending"}`
       );
     }
+    if (next.savedOnly !== undefined) state.savedOnly = next.savedOnly === true;
     updatePressed();
     renderContinueCard();
     renderHistory();

@@ -1,9 +1,7 @@
 import {
   filterBooks,
-  getBookOutline,
   getDisplayTitle,
   getBookLanguageLabel,
-  getOutlinePage,
   getVisibleBooks,
   getReviewedTextEdition
 } from "./catalog.js";
@@ -18,7 +16,6 @@ import {
   KITAP_MEDIA_BASE_URL,
   KITAP_THIRD_MEDIA_BASE_URL
 } from "./mediaConfig.js";
-import { createBookOutlineLoader } from "./outlineLoader.js";
 import { createOfflinePdfStore } from "./offlinePdfStore.js";
 import { createOfflinePdfSources } from "./offlinePdfSources.js";
 import { bindThemeToggle } from "./themeToggle.js";
@@ -73,9 +70,6 @@ let selectedSubjectId = "";
 let currentView = "list";
 let currentPage = 1;
 let currentBook = null;
-let currentOutline = [];
-let currentOutlineState = "empty";
-let currentOutlinePage = 1;
 let currentTextEdition = null;
 let currentReaderEdition = "pdf";
 let currentReaderUsesPdfJs = false;
@@ -290,32 +284,14 @@ app.innerHTML = `
           <p class="reader-category" id="reader-category"></p>
         </div>
         <div class="reader-header-actions">
-          <button class="reader-toc-toggle" id="reader-toc-toggle" type="button" data-i18n-aria-label="reader.toc.toggle" aria-expanded="false" aria-controls="reader-toc">
-            ${icon.list}<span data-i18n="reader.toc.toggle">Daftar isi</span>
-          </button>
           <div class="reader-edition-toggle" id="reader-edition-toggle" role="group" data-i18n-aria-label="reader.edition.aria" aria-label="Edisi bacaan" hidden>
             <button type="button" data-edition="pdf" data-i18n="reader.edition.pdf" aria-pressed="true">PDF asli</button>
             <button type="button" data-edition="text" data-i18n="reader.edition.text" aria-pressed="false">Teks tertata</button>
           </div>
-          <a class="reader-original-link" id="reader-original-link" data-i18n="reader.original.open" href="#" target="_blank" rel="noopener noreferrer">Buka PDF asli</a>
           <button class="icon-button dialog-close" id="dialog-close" data-i18n-aria-label="reader.close" type="button" aria-label="Tutup ruang baca">${icon.close}</button>
         </div>
       </header>
-      <div class="reader-layout" id="reader-layout">
-        <aside class="reader-toc" id="reader-toc" data-i18n-aria-label="reader.toc.aria" aria-label="Daftar isi" hidden>
-          <h3 data-i18n="reader.toc.title">Daftar isi</h3>
-          <label class="reader-toc-search" for="reader-toc-search">
-            <span class="visually-hidden" data-i18n="reader.toc.search.label">Cari daftar isi</span>
-            <input id="reader-toc-search" type="search" data-i18n-placeholder="reader.toc.search.placeholder" placeholder="Cari judul…" autocomplete="off" />
-          </label>
-          <p class="reader-toc-empty" id="reader-toc-empty"></p>
-          <ol id="reader-toc-list"></ol>
-          <nav class="reader-toc-pagination" id="reader-toc-pagination" data-i18n-aria-label="reader.toc.pagination" aria-label="Halaman daftar isi">
-            <button type="button" id="reader-toc-previous" data-i18n-aria-label="reader.toc.previous" aria-label="Halaman sebelumnya">‹</button>
-            <span id="reader-toc-page" aria-live="polite"></span>
-            <button type="button" id="reader-toc-next" data-i18n-aria-label="reader.toc.next" aria-label="Halaman berikutnya">›</button>
-          </nav>
-        </aside>
+      <div class="reader-layout">
         <div class="reader-content">
           <div class="reader-frame-wrap" id="reader-frame-wrap">
             <iframe id="reader-frame" title="PDF asli kitab" loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -337,12 +313,7 @@ app.innerHTML = `
       <footer class="reader-footer">
         <p id="reader-edition-status"></p>
         <div class="reader-actions">
-          <a class="reader-file-link" id="reader-file-link" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="reader.original.open">Buka PDF asli</span> ${icon.arrow}</a>
           <a class="download-button" id="reader-download" href="#" target="_blank" rel="noopener noreferrer" download>Unduh PDF</a>
-          <div class="offline-pdf-control">
-            <button class="offline-pdf-toggle" id="reader-offline-toggle" type="button" disabled></button>
-            <p class="offline-pdf-status" id="reader-offline-status" role="status" aria-live="polite"></p>
-          </div>
         </div>
       </footer>
     </div>
@@ -524,23 +495,11 @@ async function openSavedDialog() {
 }
 
 const readerDialog = document.querySelector("#reader-dialog");
-const readerOfflineToggle = document.querySelector("#reader-offline-toggle");
-const readerOfflineStatus = document.querySelector("#reader-offline-status");
 const readerFrame = document.querySelector("#reader-frame");
 const readerFrameWrap = document.querySelector("#reader-frame-wrap");
 const readerPdfJs = document.querySelector("#reader-pdfjs");
 let readerPdfReader = null;
 let readerPdfReaderPromise = null;
-const readerLayout = document.querySelector("#reader-layout");
-const readerTocToggle = document.querySelector("#reader-toc-toggle");
-const readerToc = document.querySelector("#reader-toc");
-const readerTocEmpty = document.querySelector("#reader-toc-empty");
-const readerTocList = document.querySelector("#reader-toc-list");
-const readerTocSearch = document.querySelector("#reader-toc-search");
-const readerTocPagination = document.querySelector("#reader-toc-pagination");
-const readerTocPrevious = document.querySelector("#reader-toc-previous");
-const readerTocNext = document.querySelector("#reader-toc-next");
-const readerTocPage = document.querySelector("#reader-toc-page");
 const readerText = document.querySelector("#reader-text");
 const readerEditionToggle = document.querySelector("#reader-edition-toggle");
 const viewToggle = document.querySelector(".view-toggle");
@@ -558,16 +517,6 @@ subjectDescription.id = "subject-description";
 subjectDescription.hidden = true;
 subjectDescription.setAttribute("aria-live", "polite");
 quickSubjectFilters?.insertAdjacentElement("afterend", subjectDescription);
-const loadBookOutline = createBookOutlineLoader(async (bookId) => {
-  const url = new URL(
-    `${import.meta.env.BASE_URL}book-outlines/${encodeURIComponent(bookId)}.json`,
-    window.location.href
-  );
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`Outline request failed with status ${response.status}.`);
-  return response.json();
-});
-
 function loadPdfReader() {
   if (readerPdfReader) return Promise.resolve(readerPdfReader);
   if (!readerPdfReaderPromise) {
@@ -584,50 +533,11 @@ function loadPdfReader() {
   return readerPdfReaderPromise;
 }
 
-function setReaderOfflineStatus(key, parameters = {}) {
-  readerOfflineStatus.dataset.messageKey = key ?? "";
-  readerOfflineStatus.dataset.percent = String(parameters.percent ?? "");
-  readerOfflineStatus.textContent = key ? translate(key, parameters) : "";
-}
-
-function updateReaderOfflineControl(book, record) {
-  if (currentBook !== book) return;
-  const canSave = offlinePdfStore.canSave(book.id);
-  readerOfflineToggle.disabled = !canSave;
-  readerOfflineToggle.dataset.saved = String(Boolean(record));
-  readerOfflineToggle.textContent = translate(
-    !canSave
-      ? "reader.offline.unavailable"
-      : record
-        ? "reader.offline.remove"
-        : "reader.offline.save"
-  );
-  setReaderOfflineStatus(
-    !canSave ? "reader.offline.unavailable" : record ? "reader.offline.saved" : ""
-  );
-}
-
 function loadReaderOfflineRecord(book) {
-  readerOfflineToggle.disabled = true;
-  readerOfflineToggle.dataset.saved = "false";
-  if (!offlinePdfStore.canSave(book.id)) {
-    updateReaderOfflineControl(book, null);
-    return Promise.resolve(null);
-  }
-
-  readerOfflineToggle.textContent = translate("reader.offline.save");
-  setReaderOfflineStatus("");
+  if (!offlinePdfStore.canSave(book.id)) return Promise.resolve(null);
   return offlinePdfStore.get(book.id)
-    .then((record) => {
-      updateReaderOfflineControl(book, record);
-      return record;
-    })
     .catch((error) => {
       console.error(`Offline PDF status for ${book.id} could not be read.`, error);
-      if (currentBook === book) {
-        updateReaderOfflineControl(book, null);
-        setReaderOfflineStatus("reader.offline.storageError");
-      }
       return null;
     });
 }
@@ -637,7 +547,11 @@ function getBookSubjectLabel(book) {
 }
 
 function makeSubjectFilterButton(subjectId) {
-  const labelKey = subjectId ? `subject.${subjectId}` : "subject.all";
+  const labelKey = subjectId === "needs-review"
+    ? "subject.needsReview"
+    : subjectId
+      ? `subject.${subjectId}`
+      : "subject.all";
   const button = element("button", "subject-filter-button quick-filter-button");
   button.type = "button";
   button.dataset.subjectId = subjectId;
@@ -673,7 +587,8 @@ function renderSubjectDescription() {
 function populateSubjectFilters() {
   quickSubjectFilters.replaceChildren(
     makeSubjectFilterButton(""),
-    ...catalogSubjectIds.map((subjectId) => makeSubjectFilterButton(subjectId))
+    ...catalogSubjectIds.map((subjectId) => makeSubjectFilterButton(subjectId)),
+    makeSubjectFilterButton("needs-review")
   );
 }
 
@@ -820,11 +735,6 @@ function makeBookCard(book) {
     paletteKey: book.id,
     arabicTitle: book.arabicTitle ?? book.titleArabic
   });
-  const coverButton = element("button", "cover-button");
-  coverButton.type = "button";
-  coverButton.setAttribute("aria-label", `${translate("book.read")}: ${displayTitle}`);
-  coverButton.append(cover);
-  coverButton.addEventListener("click", () => openReader(book));
   const meta = element("div", "book-meta");
   meta.append(element("span", "category-label", getBookSubjectLabel(book)));
   const languageLabel = getBookLanguageLabel(book, languages);
@@ -840,7 +750,7 @@ function makeBookCard(book) {
   actions.append(readButton, makeFavoriteButton(book, displayTitle));
 
   cardBody.append(title, actions);
-  article.append(coverButton, meta, cardBody);
+  article.append(cover, meta, cardBody);
   return article;
 }
 
@@ -868,18 +778,15 @@ function makeBookListItem(book) {
     arabicTitle: book.arabicTitle ?? book.titleArabic
   });
   cover.className += " subject-book-cover";
-  const readButton = element("button", "subject-book-title", title);
-  readButton.type = "button";
-  readButton.dir = "auto";
-  readButton.setAttribute("aria-label", `${translate("book.read")}: ${title}`);
-  readButton.addEventListener("click", () => openReader(book));
+  const titleHeading = element("h3", "subject-book-title", title);
+  titleHeading.dir = "auto";
 
   const openButton = element("button", "subject-book-open", translate("book.read"));
   openButton.type = "button";
   openButton.setAttribute("aria-label", `${translate("book.read")}: ${title}`);
   openButton.addEventListener("click", () => openReader(book));
 
-  item.append(cover, readButton, openButton, makeFavoriteButton(book, title));
+  item.append(cover, titleHeading, openButton, makeFavoriteButton(book, title));
   return item;
 }
 
@@ -1103,60 +1010,6 @@ function toggleSavedItem(item, saved) {
     : "favorites.storageWarning"));
 }
 
-function renderReaderOutline() {
-  readerTocList.replaceChildren();
-  const result = getOutlinePage(currentOutline, {
-    page: currentOutlinePage,
-    pageSize: 100,
-    query: readerTocSearch.value
-  });
-  currentOutlinePage = result.page;
-  readerTocEmpty.hidden = result.total > 0;
-  readerTocEmpty.textContent = result.total
-    ? ""
-    : translate(currentOutlineState === "loaded" && currentOutline.length
-      ? "reader.toc.noResults"
-      : `reader.toc.${currentOutlineState}`);
-  readerTocSearch.hidden = currentOutline.length === 0;
-  readerTocPagination.hidden = result.total === 0;
-  readerTocPrevious.disabled = result.page <= 1;
-  readerTocNext.disabled = result.page >= result.pageCount;
-  readerTocPage.textContent = translate("reader.toc.page", {
-    page: formatNumber(result.page),
-    pages: formatNumber(result.pageCount),
-    total: formatNumber(result.total)
-  });
-
-  for (const entry of result.entries) {
-    const item = element("li", "reader-toc-item");
-    const button = element("button", "reader-toc-link");
-    button.type = "button";
-    button.setAttribute("dir", "auto");
-    button.append(
-      element("span", "reader-toc-title", entry.title),
-      element("span", "reader-toc-page", formatNumber(entry.page))
-    );
-    button.addEventListener("click", () => {
-      if (currentReaderEdition === "text") {
-        readerText.querySelector(`[data-page="${entry.page}"]`)?.scrollIntoView({ block: "start" });
-      } else if (currentReaderUsesPdfJs) {
-        readerPdfReader?.setPage(entry.page);
-      } else {
-        const target = new URL(currentBook.previewUrl);
-        target.hash = `page=${entry.page}`;
-        readerFrame.src = target.href;
-      }
-      if (window.matchMedia("(max-width: 720px)").matches) {
-        readerToc.hidden = true;
-        readerLayout.classList.remove("has-toc");
-        readerTocToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-    item.append(button);
-    readerTocList.append(item);
-  }
-}
-
 function renderReviewedTextEdition() {
   readerText.replaceChildren();
   readerText.dir = "auto";
@@ -1203,21 +1056,12 @@ function openReader(book) {
     }
   }
   const displayTitle = getDisplayTitle(book);
-  currentOutline = getBookOutline(book);
-  currentOutlineState = currentOutline.length
-    ? "loaded"
-    : book.outlineAvailable ? "loading" : "empty";
-  currentOutlinePage = 1;
-  readerTocSearch.value = "";
-  readerLayout.classList.remove("has-toc");
   currentTextEdition = getReviewedTextEdition(book);
   document.querySelector("#reader-title").textContent = displayTitle;
   document.querySelector("#reader-title").dir = "auto";
   document.querySelector("#reader-category").textContent =
     `${getBookSubjectLabel(book)} · ${languages[book.language] ?? languages.unknown}`;
   document.querySelector("#reader-category").dir = "auto";
-  document.querySelector("#reader-file-link").href = book.sourceUrl;
-  document.querySelector("#reader-original-link").href = book.sourceUrl;
   const download = document.querySelector("#reader-download");
   download.href = book.downloadUrl;
   download.textContent = translate("reader.download", { format: book.format.toUpperCase() });
@@ -1225,34 +1069,7 @@ function openReader(book) {
   readerFrameWrap.hidden = false;
   readerText.hidden = true;
   readerEditionToggle.hidden = !currentTextEdition;
-  readerToc.hidden = true;
-  readerTocToggle.setAttribute("aria-expanded", "false");
-  readerTocToggle.setAttribute("aria-label", translate("reader.toc.show"));
-  readerTocEmpty.hidden = false;
-  renderReaderOutline();
   const offlinePdfLookup = loadReaderOfflineRecord(book);
-  if ((currentOutline.length || book.outlineAvailable) &&
-      window.matchMedia("(min-width: 721px)").matches) {
-    readerToc.hidden = false;
-    readerLayout.classList.add("has-toc");
-    readerTocToggle.setAttribute("aria-expanded", "true");
-    readerTocToggle.setAttribute("aria-label", translate("reader.toc.hide"));
-  }
-  if (book.outlineAvailable && !currentOutline.length) {
-    loadBookOutline(book)
-      .then((outline) => {
-        if (currentBook !== book) return;
-        currentOutline = outline;
-        currentOutlineState = "loaded";
-        renderReaderOutline();
-      })
-      .catch((error) => {
-        if (currentBook !== book) return;
-        currentOutlineState = "error";
-        console.error(`The contents for ${book.id} could not be loaded.`, error);
-        renderReaderOutline();
-      });
-  }
   if (currentTextEdition) renderReviewedTextEdition();
   setReaderEdition("pdf");
   if (!currentTextEdition) {
@@ -1304,19 +1121,10 @@ function resetReader() {
   readerFrame.hidden = false;
   readerPdfJs.hidden = true;
   readerPdfReader?.close();
-  readerToc.hidden = true;
   readerText.replaceChildren();
   currentBook = null;
-  currentOutline = [];
-  currentOutlineState = "empty";
-  currentOutlinePage = 1;
-  readerTocSearch.value = "";
   currentTextEdition = null;
   currentReaderUsesPdfJs = false;
-  readerOfflineToggle.disabled = true;
-  readerOfflineToggle.dataset.saved = "false";
-  readerOfflineToggle.textContent = "";
-  setReaderOfflineStatus("");
 }
 
 function resetFilters() {
@@ -1345,32 +1153,14 @@ function refreshReaderLocale() {
   document.querySelector("#reader-download").textContent = translate("reader.download", {
     format: currentBook.format.toUpperCase()
   });
-  readerOfflineToggle.textContent = translate(
-    !offlinePdfStore.canSave(currentBook.id)
-      ? "reader.offline.unavailable"
-      : readerOfflineToggle.dataset.saved === "true"
-        ? "reader.offline.remove"
-        : "reader.offline.save"
-  );
-  const offlineStatusKey = readerOfflineStatus.dataset.messageKey;
-  if (offlineStatusKey) {
-    setReaderOfflineStatus(offlineStatusKey, {
-      percent: readerOfflineStatus.dataset.percent
-    });
-  }
   readerFrame.title = translate("reader.pdf.title", { title: displayTitle });
   readerPdfReader?.refreshLabels();
-  renderReaderOutline();
   if (currentTextEdition) renderReviewedTextEdition();
   setReaderEdition(currentReaderEdition);
   if (!currentTextEdition) {
     document.querySelector("#reader-edition-status").textContent =
       translate("reader.status.noText");
   }
-  readerTocToggle.setAttribute(
-    "aria-label",
-    translate(readerToc.hidden ? "reader.toc.show" : "reader.toc.hide")
-  );
 }
 
 function refreshLocale() {
@@ -1426,65 +1216,6 @@ document.querySelector("#next-page").addEventListener("click", () => {
   document.querySelector("#catalog-title").scrollIntoView({ block: "start" });
 });
 document.querySelector("#dialog-close").addEventListener("click", closeReader);
-readerOfflineToggle.addEventListener("click", async () => {
-  const book = currentBook;
-  if (!book || !offlinePdfStore.canSave(book.id)) return;
-
-  const removing = readerOfflineToggle.dataset.saved === "true";
-  readerOfflineToggle.disabled = true;
-  try {
-    if (removing) {
-      await offlinePdfStore.remove(book.id);
-      updateReaderOfflineControl(book, null);
-      setReaderOfflineStatus("reader.offline.removed");
-    } else {
-      setReaderOfflineStatus("reader.offline.saving");
-      await offlinePdfStore.save(book.id, {
-        onProgress(progress) {
-          if (progress.percent === null) {
-            setReaderOfflineStatus("reader.offline.saving");
-            return;
-          }
-          setReaderOfflineStatus("reader.offline.progress", {
-            percent: formatNumber(progress.percent)
-          });
-        }
-      });
-      updateReaderOfflineControl(book, { id: book.id });
-      setReaderOfflineStatus("reader.offline.saved");
-    }
-  } catch (error) {
-    console.error(`Offline PDF action for ${book.id} failed.`, error);
-    setReaderOfflineStatus(
-      /Ruang penyimpanan perangkat tidak cukup/i.test(error.message)
-        ? "reader.offline.quotaError"
-        : "reader.offline.error"
-    );
-    if (currentBook === book) readerOfflineToggle.disabled = false;
-  }
-});
-readerTocToggle.addEventListener("click", () => {
-  const expanded = readerToc.hidden;
-  readerToc.hidden = !expanded;
-  readerLayout.classList.toggle("has-toc", expanded);
-  readerTocToggle.setAttribute("aria-expanded", String(expanded));
-  readerTocToggle.setAttribute(
-    "aria-label",
-    translate(expanded ? "reader.toc.hide" : "reader.toc.show")
-  );
-});
-readerTocSearch.addEventListener("input", () => {
-  currentOutlinePage = 1;
-  renderReaderOutline();
-});
-readerTocPrevious.addEventListener("click", () => {
-  currentOutlinePage -= 1;
-  renderReaderOutline();
-});
-readerTocNext.addEventListener("click", () => {
-  currentOutlinePage += 1;
-  renderReaderOutline();
-});
 readerEditionToggle.addEventListener("click", (event) => {
   const button = event.target.closest("[data-edition]");
   if (button && currentTextEdition) setReaderEdition(button.dataset.edition);

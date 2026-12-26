@@ -72,7 +72,8 @@ function createCover(document, {
   label
 }, variant) {
   const cover = document.createElement("div");
-  cover.className = `catalog-book-cover ${variant}`;
+  const titleLength = Array.from(String(title ?? "")).length;
+  cover.className = `catalog-book-cover ${variant}${titleLength > 32 ? " has-long-title" : ""}`;
   cover.setAttribute("aria-hidden", "true");
   cover.setAttribute("data-palette", getCoverPalette(title, subjectId, paletteKey));
   cover.setAttribute("data-ratio", "2 / 3");

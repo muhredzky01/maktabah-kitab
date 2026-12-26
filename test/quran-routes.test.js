@@ -417,6 +417,43 @@ test("Quran reader route renders provider Arabic text as text and keeps the refe
   assert.equal(writes.length, 0);
 });
 
+test("Quran reader avoids a separate basmalah when the first verse already contains it", async () => {
+  const basmalah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+  const { root, options } = createOptions({
+    pathname: "/quran/surah/2",
+    api: {
+      async chapters() {
+        return { chapters: [{
+          id: 2,
+          name_latin: "Al-Baqarah",
+          verses_count: 1,
+          bismillah_pre: true
+        }] };
+      },
+      async juzs() {
+        return { juzs: [] };
+      },
+      async verses(surah) {
+        return {
+          verses: [{
+            chapter_id: surah,
+            verse_number: 1,
+            verse_key: `${surah}:1`,
+            text_uthmani: surah === 1 ? basmalah : `${basmalah} الم`,
+            translations: []
+          }]
+        };
+      }
+    }
+  });
+
+  mountQuran(options);
+  await new Promise((resolve) => setImmediate(resolve));
+
+  assert.equal(findByClass(root, "quran-basmalah"), null);
+  assert.equal(findByText(root, `${basmalah} الم`)?.tagName, "p");
+});
+
 test("Quran reader route reports missing static data instead of a missing surah", async () => {
   const { root, options } = createOptions({
     pathname: "/quran/surah/2",
@@ -510,31 +547,11 @@ test("Quran juz route renders provider mappings and links to the first verse", a
   assert.equal(links[0].attributes.href, "/quran/surah/1/1");
 });
 
-test("Quran bookmarks route reads only stored references from the guest store", async () => {
-  const { root, options } = createOptions({
-    pathname: "/quran/bookmarks",
-    api: {
-      async chapters() {
-        return { chapters: [{ id: 2, name_latin: "Synthetic Two" }] };
-      }
-    },
-    storeOverrides: {
-      readBookmarks: () => [{ key: "2:255", ts: "t", label: "Local" }],
-      readNotes: () => ({}),
-      readPinned: () => [],
-      readTarget: () => ({ dailyVerses: 10 }),
-      readProgress: () => ({ date: "x", verses: 2 })
-    }
+test("Quran legacy bookmarks URL redirects to the catalog", () => {
+  assert.deepEqual(resolveQuranRoute("/quran/bookmarks"), {
+    type: "redirect",
+    url: "/quran"
   });
-
-  mountQuran(options);
-  await new Promise((resolve) => setImmediate(resolve));
-
-  assert.equal(findByClass(root, "quran-bookmarks-title")?.textContent, "Bookmarked verses");
-  assert.equal(
-    findByClass(root, "quran-bookmark-link")?.attributes.href,
-    "/quran/surah/2/255"
-  );
 });
 
 test("Quran search route renders local results from both lazy indexes", async () => {

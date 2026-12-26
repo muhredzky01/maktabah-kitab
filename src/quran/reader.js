@@ -9,10 +9,8 @@ export const MAX_VERSE_PAGES = 15;
 export const MAX_AYAH_COUNT = 286;
 export const ARABIC_SIZES = ["S", "M", "L", "XL"];
 export const TRANSLATION_SIZES = ["S", "M", "L"];
-export const READER_MODES = ["verse", "arabic", "translation"];
 
 const ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const COPY_KINDS = ["arabic", "translation", "full"];
 
 export function toArabicDigits(value) {
   return String(value).replace(/\d/gu, (digit) => ARABIC_DIGITS[Number(digit)]);
@@ -92,6 +90,23 @@ export function shouldShowBasmalah(chapter) {
   return chapter.id !== 1 && chapter.id !== 9;
 }
 
+function normalizeArabicForComparison(text) {
+  return typeof text === "string"
+    ? text.normalize("NFC").replace(/[\u0640\p{M}\s]/gu, "")
+    : "";
+}
+
+export function shouldRenderBasmalah(chapter, basmalah, verses = []) {
+  if (!shouldShowBasmalah(chapter) || !basmalah || !Array.isArray(verses)) return false;
+  const firstVerse = verses.find((verse) =>
+    verse?.chapterId === chapter.id && verse?.ayah === 1
+  );
+  if (typeof firstVerse?.arabic !== "string") return false;
+  const normalizedBasmalah = normalizeArabicForComparison(basmalah);
+  if (!normalizedBasmalah) return false;
+  return !normalizeArabicForComparison(firstVerse.arabic).startsWith(normalizedBasmalah);
+}
+
 export function findVerseIndex(verses, reference) {
   if (!Array.isArray(verses)) return -1;
   return verses.findIndex((verse) =>
@@ -115,61 +130,18 @@ export function findJuzForSurah(juzs, surahId) {
   return null;
 }
 
-/**
- * Builds the text a reader may copy on purpose. It only ever contains text
- * that the provider already rendered on screen; nothing is reconstructed.
- */
-export function formatAyahCopyText(verse, chapter, kind = "full") {
-  if (!verse || typeof verse.arabic !== "string") return "";
-  const name = chapter?.name_latin ?? "";
-  const reference = `QS. ${name ? `${name} ` : ""}${verse.chapterId}:${verse.ayah}`.trim();
-  const translations = (verse.translations || [])
-    .map((translation) => translation.text)
-    .filter((text) => typeof text === "string" && text)
-    .join("\n\n");
-
-  if (kind === "arabic") return verse.arabic;
-  if (kind === "translation") return [translations, reference].filter(Boolean).join("\n\n");
-  if (!COPY_KINDS.includes(kind)) return "";
-  return [verse.arabic, translations, reference].filter(Boolean).join("\n\n");
-}
-
 export function getReaderPreferences(settings = {}) {
   const preferences = settings && typeof settings === "object" ? settings : {};
-  const showTranslation = typeof preferences.showTranslation === "boolean"
-    ? preferences.showTranslation
-    : true;
-  const mode = READER_MODES.includes(preferences.mode)
-    ? preferences.mode
-    : showTranslation ? "verse" : "arabic";
-
   return {
     arabSize: ARABIC_SIZES.includes(preferences.arabSize) ? preferences.arabSize : "M",
     transSize: TRANSLATION_SIZES.includes(preferences.transSize)
       ? preferences.transSize
-      : "M",
-    showTranslation,
-    mode
+      : "M"
   };
 }
 
 export function changeReaderPreference(preferences, key, value) {
   const current = getReaderPreferences(preferences);
-  if (key === "showTranslation") {
-    return {
-      ...current,
-      showTranslation: Boolean(value),
-      mode: value ? "verse" : "arabic"
-    };
-  }
-  if (key === "mode") {
-    if (!READER_MODES.includes(value)) return current;
-    return {
-      ...current,
-      mode: value,
-      showTranslation: value !== "arabic"
-    };
-  }
   if (key === "arabSize" && ARABIC_SIZES.includes(value)) {
     return { ...current, arabSize: value };
   }
@@ -239,7 +211,6 @@ function createElement(document, tag, className, text) {
 
 const READER_ICONS = {
   back: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5m0 0 6-6m-6 6 6 6"></path></svg>',
-  bookmark: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4h10v16l-5-3.6L7 20Z"></path></svg>',
   book: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z"></path><path d="M4 5.5V21"></path></svg>',
   gear: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.2"></circle><path d="M12 3v2.2M12 18.8V21M4.2 7.5l1.9 1.1M17.9 15.4l1.9 1.1M4.2 16.5l1.9-1.1M17.9 8.6l1.9-1.1"></path></svg>'
 };
@@ -305,173 +276,43 @@ function makeAyahBlock(document, verse, preferences, options) {
   const {
     translate,
     showTranslationSource = false,
-    onToggleBookmark = () => {},
-    onTogglePin = () => {},
-    onOpenStudy = () => {},
-    onCopy = () => {},
-    onShare = () => {},
-    onFootnote = () => {},
-    isBookmarked = false,
-    isPinned = false,
-    hasNote = false
+    onFootnote = () => {}
   } = options;
 
   const block = createElement(document, "li", "quran-ayah");
   block.id = `quran-ayah-${verse.chapterId}-${verse.ayah}`;
   block.setAttribute("data-verse-key", verse.key);
   const meta = createElement(document, "div", "quran-ayah-meta");
-  const reference = createElement(
-    document,
-    "button",
-    "quran-ayah-reference",
-    verse.key
-  );
-  reference.type = "button";
-  reference.setAttribute(
-    "aria-label",
-    translate("quran.study.open", { verseKey: verse.key })
-  );
-  reference.addEventListener("click", () => onOpenStudy(verse, "ayat"));
+  const reference = createElement(document, "span", "quran-ayah-reference", verse.key);
   meta.append(reference);
-
-  if (hasNote) {
-    const noteFlag = createElement(document, "span", "quran-ayah-note-flag", "✎");
-    noteFlag.setAttribute("aria-hidden", "true");
-    meta.append(noteFlag);
-  }
-
-  const actions = createElement(document, "div", "quran-ayah-actions");
-
-  const bookmarkButton = createElement(
-    document,
-    "button",
-    `quran-ayah-bookmark-button${isBookmarked ? " is-bookmarked" : ""}`,
-    isBookmarked ? "★" : "☆"
-  );
-  bookmarkButton.type = "button";
-  bookmarkButton.setAttribute(
-    "aria-label",
-    translate(isBookmarked ? "quran.bookmark.remove" : "quran.bookmark.add", {
-      verseKey: verse.key
-    })
-  );
-  bookmarkButton.setAttribute("aria-pressed", String(isBookmarked));
-  bookmarkButton.addEventListener("click", () => onToggleBookmark(verse.key));
-  actions.append(bookmarkButton);
-
-  const menuToggle = createElement(
-    document,
-    "button",
-    "quran-ayah-menu-toggle",
-    "⋯"
-  );
-  menuToggle.type = "button";
-  menuToggle.setAttribute("aria-expanded", "false");
-  menuToggle.setAttribute(
-    "aria-label",
-    translate("quran.ayah.more", { verseKey: verse.key })
-  );
-  actions.append(menuToggle);
-
-  meta.append(actions);
   block.append(meta);
 
-  const menu = createElement(document, "div", "quran-ayah-menu");
-  menu.hidden = true;
-  menu.setAttribute("role", "group");
-  menu.setAttribute(
-    "aria-label",
-    translate("quran.ayah.actions", { verseKey: verse.key })
+  const arabic = createElement(document, "p", "quran-ayah-arabic", verse.arabic);
+  arabic.setAttribute("lang", "ar");
+  arabic.setAttribute("dir", "rtl");
+  arabic.setAttribute("translate", "no");
+  const marker = createElement(
+    document,
+    "span",
+    "quran-ayah-marker",
+    `﴿${toArabicDigits(verse.ayah)}﴾`
   );
+  marker.setAttribute("aria-hidden", "true");
+  arabic.append(marker);
+  block.append(arabic);
 
-  function addMenuButton(className, labelKey, handler) {
-    const button = createElement(
-      document,
-      "button",
-      `quran-ayah-menu-button ${className}`,
-      translate(labelKey)
-    );
-    button.type = "button";
-    button.addEventListener("click", () => {
-      menu.hidden = true;
-      menuToggle.setAttribute("aria-expanded", "false");
-      handler();
-    });
-    menu.append(button);
-    return button;
-  }
-
-  addMenuButton("quran-ayah-study-button", "quran.study.action", () =>
-    onOpenStudy(verse, "ayat")
-  );
-  addMenuButton("quran-ayah-copy-arabic", "quran.copy.arabic", () =>
-    onCopy(verse, "arabic")
-  );
-  addMenuButton("quran-ayah-copy-translation", "quran.copy.translation", () =>
-    onCopy(verse, "translation")
-  );
-  addMenuButton("quran-ayah-copy-full", "quran.copy.full", () =>
-    onCopy(verse, "full")
-  );
-  addMenuButton("quran-ayah-share", "quran.share.action", () => onShare(verse));
-
-  const noteButton = addMenuButton(
-    "quran-ayah-note-button",
-    hasNote ? "quran.study.noteEdit" : "quran.study.noteAdd",
-    () => onOpenStudy(verse, "note")
-  );
-  noteButton.setAttribute("aria-pressed", String(hasNote));
-
-  const pinButton = addMenuButton(
-    `quran-ayah-pin-button${isPinned ? " is-pinned" : ""}`,
-    isPinned ? "quran.compare.removePin" : "quran.compare.addPin",
-    () => onTogglePin(verse.key)
-  );
-  pinButton.setAttribute("aria-pressed", String(isPinned));
-
-  menuToggle.addEventListener("click", () => {
-    menu.hidden = !menu.hidden;
-    menuToggle.setAttribute("aria-expanded", String(!menu.hidden));
-  });
-
-  block.append(menu);
-
-  if (preferences.mode !== "translation") {
-    const arabic = createElement(document, "p", "quran-ayah-arabic", verse.arabic);
-    arabic.setAttribute("lang", "ar");
-    arabic.setAttribute("dir", "rtl");
-    arabic.setAttribute("translate", "no");
-    const marker = createElement(
-      document,
-      "span",
-      "quran-ayah-marker",
-      `﴿${toArabicDigits(verse.ayah)}﴾`
-    );
-    marker.setAttribute("aria-hidden", "true");
-    arabic.append(marker);
-    block.append(arabic);
-  }
-
-  if (preferences.mode !== "arabic" && preferences.showTranslation) {
-    for (const translation of verse.translations) {
-      block.append(makeTranslationBlock(document, translation, {
-        translate,
-        onFootnote,
-        showSource: showTranslationSource || verse.translations.length > 1
-      }));
-    }
+  for (const translation of verse.translations) {
+    block.append(makeTranslationBlock(document, translation, {
+      translate,
+      onFootnote,
+      showSource: showTranslationSource || verse.translations.length > 1
+    }));
   }
 
   return block;
 }
 
 const QURAN_PAGE_SIZE = 20;
-const STUDY_TABS = ["ayat", "tafsir", "note"];
-const STUDY_TAB_KEYS = {
-  ayat: "quran.study.tab.ayat",
-  tafsir: "quran.study.tab.tafsir",
-  note: "quran.study.tab.note"
-};
 
 export function mountQuranReader({
   root,
@@ -484,9 +325,6 @@ export function mountQuranReader({
   basmalah = "",
   hasMore = false,
   juzs = [],
-  bookmarkedKeys = new Set(),
-  pinnedKeys = new Set(),
-  notes = {},
   translate = (key, values = {}) => {
     let text = key;
     for (const [k, v] of Object.entries(values)) {
@@ -498,12 +336,7 @@ export function mountQuranReader({
   onLoadMore = () => {},
   onRetry = () => {},
   onSettingsChange = () => {},
-  onVisibleVerse = () => {},
-  onToggleBookmark = () => {},
-  onTogglePin = () => {},
-  onSaveNote = () => {},
-  onCopy = () => {},
-  onShare = () => {}
+  onVisibleVerse = () => {}
 } = {}) {
   if (!root?.ownerDocument) {
     throw new TypeError("Elemen pembaca Al-Qur’an tidak tersedia.");
@@ -514,11 +347,8 @@ export function mountQuranReader({
     verses: Array.isArray(verses) ? verses.slice() : [],
     hasMore,
     pageIndex: 1,
-    footnote: null,
-    bookmarkedKeys: new Set(bookmarkedKeys),
-    pinnedKeys: new Set(pinnedKeys),
-    notes: { ...(notes && typeof notes === "object" ? notes : {}) },
-    study: { verseKey: null, tab: "ayat" }
+    currentVisibleAyah: Number.isInteger(routeAyah) ? routeAyah : null,
+    footnote: null
   };
 
   const section = createElement(document, "section", "quran-reader");
@@ -528,7 +358,7 @@ export function mountQuranReader({
     document,
     "h1",
     "quran-reader-title",
-    chapter?.name_latin ?? ""
+    `${Number.isInteger(chapter?.id) ? `${formatNumber(chapter.id)}. ` : ""}${chapter?.name_latin ?? ""}`
   );
   heading.append(title);
   if (chapter?.name_arabic) {
@@ -588,23 +418,6 @@ export function mountQuranReader({
 
   const toolbarActions = createElement(document, "div", "quran-reader-toolbar-actions");
 
-  const bookmarksLink = createElement(
-    document,
-    "a",
-    "quran-reader-bookmarks-link quran-btn quran-btn-secondary"
-  );
-  bookmarksLink.setAttribute("href", "/quran/bookmarks");
-  bookmarksLink.setAttribute("aria-label", translate("quran.bookmarks.title"));
-  bookmarksLink.setAttribute("title", translate("quran.bookmarks.title"));
-  appendReaderIcon(document, bookmarksLink, READER_ICONS.bookmark);
-  const bookmarksLabel = createElement(
-    document,
-    "span",
-    "quran-btn-label",
-    translate("quran.bookmarks.title")
-  );
-  bookmarksLink.append(bookmarksLabel);
-
   const tafsirLink = createElement(
     document,
     "a",
@@ -659,7 +472,7 @@ export function mountQuranReader({
   settingsSummary.setAttribute("aria-hidden", "true");
   settingsButton.append(settingsLabel, settingsSummary);
 
-  toolbarActions.append(mushafLink, bookmarksLink, tafsirLink, settingsButton);
+  toolbarActions.append(mushafLink, tafsirLink, settingsButton);
   toolbar.append(backLink, toolbarActions);
 
   const settingsPanel = createElement(document, "div", "quran-reader-settings");
@@ -680,38 +493,6 @@ export function mountQuranReader({
     settingsButton.setAttribute("aria-expanded", "false");
     settingsLabel.textContent = translate("quran.settings.open");
   });
-
-  // Reading mode (verse / Arabic only / translation only) as a segmented control.
-  const modeGroup = createElement(document, "div", "quran-reader-setting quran-reader-mode");
-  modeGroup.append(createElement(
-    document,
-    "span",
-    "quran-reader-setting-label",
-    translate("quran.settings.mode")
-  ));
-  const modeTrack = createElement(document, "div", "quran-segmented quran-mode-track");
-  const MODE_ICONS = {
-    verse: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="6.6" rx="2"></rect><rect x="4" y="13.4" width="16" height="6.6" rx="2"></rect></svg>',
-    arabic: '<span class="quran-mode-glyph" lang="ar" aria-hidden="true">ع</span>',
-    translation: '<span class="quran-mode-glyph" aria-hidden="true">A</span>'
-  };
-  const modeButtons = READER_MODES.map((mode) => {
-    const button = createElement(document, "button", "quran-mode-button");
-    button.type = "button";
-    button.dataset.mode = mode;
-    button.setAttribute("aria-pressed", "false");
-    appendReaderIcon(document, button, MODE_ICONS[mode]);
-    button.append(createElement(
-      document,
-      "span",
-      "quran-mode-label",
-      translate(`quran.mode.${mode}`)
-    ));
-    button.addEventListener("click", () => updatePreference("mode", mode));
-    modeTrack.append(button);
-    return button;
-  });
-  modeGroup.append(modeTrack);
 
   // Sizes use compact steppers (A- / value / A+) instead of a wide row of
   // S/M/L/XL pills, so the panel stays on one line per setting.
@@ -769,41 +550,10 @@ export function mountQuranReader({
     translate("quran.settings.transSize")
   );
 
-  const translationSetting = createElement(
-    document,
-    "div",
-    "quran-reader-setting quran-translation-setting"
-  );
-  translationSetting.append(createElement(
-    document,
-    "span",
-    "quran-reader-setting-label",
-    translate("quran.settings.showTranslation")
-  ));
-  const translationToggle = createElement(
-    document,
-    "button",
-    "quran-reader-translation-toggle quran-switch"
-  );
-  translationToggle.type = "button";
-  translationToggle.setAttribute("role", "switch");
-  translationToggle.setAttribute("aria-checked", "true");
-  const translationSwitchLabel = createElement(document, "span", "quran-switch-label");
-  const translationTrack = createElement(document, "span", "quran-switch-track");
-  translationTrack.setAttribute("aria-hidden", "true");
-  translationTrack.append(createElement(document, "span", "quran-switch-thumb"));
-  translationToggle.append(translationSwitchLabel, translationTrack);
-  translationToggle.addEventListener("click", () =>
-    updatePreference("showTranslation", !state.preferences.showTranslation)
-  );
-  translationSetting.append(translationToggle);
-
   settingsPanel.append(
     settingsClose,
-    modeGroup,
     arabSizeGroup,
-    transSizeGroup,
-    translationSetting
+    transSizeGroup
   );
 
   const content = createElement(document, "div", "quran-reader-content");
@@ -857,6 +607,22 @@ export function mountQuranReader({
   pageNext.setAttribute("title", translate("quran.reader.pageNext"));
   pageNav.append(pagePrevious, pageStatus, pageNext);
 
+  const sectionActions = createElement(document, "div", "quran-reader-section-actions");
+  const readingStart = createElement(
+    document,
+    "a",
+    "quran-reader-start quran-btn quran-btn-secondary",
+    translate("quran.reader.start")
+  );
+  readingStart.setAttribute("href", `/quran/surah/${chapter.id}/1`);
+  const previousVerseLink = createElement(
+    document,
+    "a",
+    "quran-reader-prev-verse quran-btn quran-btn-primary",
+    translate("quran.reader.previousVerse")
+  );
+  sectionActions.append(readingStart, previousVerseLink);
+
   const footnotePanel = createElement(document, "div", "quran-footnote-panel");
   footnotePanel.hidden = true;
   footnotePanel.setAttribute("role", "dialog");
@@ -875,154 +641,6 @@ export function mountQuranReader({
     footnoteClose.blur?.();
   });
   footnotePanel.append(footnoteText, footnoteClose);
-
-  // Study Mode drawer (Fase 3): all content comes from the API response that
-  // is already on screen. Tafsir is never invented; it stays explicitly empty.
-  const study = createElement(document, "aside", "quran-study");
-  study.hidden = true;
-  study.setAttribute("role", "dialog");
-  study.setAttribute("aria-modal", "false");
-  study.setAttribute("aria-label", translate("quran.study.title"));
-
-  const studyHeader = createElement(document, "div", "quran-study-header");
-  const studyTitle = createElement(
-    document,
-    "h2",
-    "quran-study-title",
-    translate("quran.study.title")
-  );
-  const studyClose = createElement(
-    document,
-    "button",
-    "quran-study-close",
-    translate("quran.close")
-  );
-  studyClose.type = "button";
-
-  let studyTrigger = null;
-
-  function closeStudy() {
-    if (study.hidden) return;
-    study.hidden = true;
-    state.study.verseKey = null;
-    studyTrigger?.focus?.();
-    studyTrigger = null;
-  }
-
-  studyClose.addEventListener("click", closeStudy);
-  study.addEventListener("keydown", (event) => {
-    if (event?.key !== "Escape") return;
-    event.preventDefault?.();
-    closeStudy();
-  });
-  studyHeader.append(studyTitle, studyClose);
-
-  const studyTabs = createElement(document, "div", "quran-study-tabs");
-  studyTabs.setAttribute("role", "tablist");
-  const studyTabButtons = STUDY_TABS.map((tab) => {
-    const button = createElement(
-      document,
-      "button",
-      "quran-study-tab",
-      translate(STUDY_TAB_KEYS[tab])
-    );
-    button.type = "button";
-    button.dataset.tab = tab;
-    button.setAttribute("role", "tab");
-    button.setAttribute("aria-selected", "false");
-    button.addEventListener("click", () => setStudyTab(tab));
-    studyTabs.append(button);
-    return button;
-  });
-
-  const studyBody = createElement(document, "div", "quran-study-body");
-  const studyReference = createElement(document, "p", "quran-study-reference");
-  const studyArabic = createElement(document, "p", "quran-study-arabic");
-  studyArabic.setAttribute("lang", "ar");
-  studyArabic.setAttribute("dir", "rtl");
-  studyArabic.setAttribute("translate", "no");
-  const studyTranslations = createElement(document, "div", "quran-study-translations");
-  const studySource = createElement(document, "p", "quran-study-source");
-
-  const studyAyatPanel = createElement(document, "div", "quran-study-panel");
-  studyAyatPanel.dataset.panel = "ayat";
-  studyAyatPanel.append(studyReference, studyArabic, studyTranslations, studySource);
-
-  const studyTafsirPanel = createElement(document, "div", "quran-study-panel");
-  studyTafsirPanel.dataset.panel = "tafsir";
-  studyTafsirPanel.append(
-    createElement(
-      document,
-      "p",
-      "quran-study-tafsir-status",
-      translate("quran.study.tafsirPageDescription")
-    )
-  );
-  const studyTafsirLink = createElement(
-    document,
-    "a",
-    "quran-study-tafsir-link",
-    translate("quran.tafsir.open")
-  );
-  studyTafsirLink.setAttribute("href", "/quran/tafsir");
-  studyTafsirPanel.append(studyTafsirLink);
-
-  const studyNotePanel = createElement(document, "div", "quran-study-panel");
-  studyNotePanel.dataset.panel = "note";
-  const noteLabel = createElement(
-    document,
-    "label",
-    "quran-study-note-label",
-    translate("quran.study.noteLabel")
-  );
-  const noteInput = createElement(document, "textarea", "quran-study-note-input");
-  noteInput.setAttribute("rows", "4");
-  noteLabel.append(noteInput);
-  const noteSave = createElement(
-    document,
-    "button",
-    "quran-study-note-save",
-    translate("quran.study.noteSave")
-  );
-  noteSave.type = "button";
-  const noteStatus = createElement(document, "p", "quran-study-note-status");
-  noteStatus.setAttribute("role", "status");
-  noteStatus.setAttribute("aria-live", "polite");
-  noteSave.addEventListener("click", () => {
-    if (!state.study.verseKey) return;
-    try {
-      onSaveNote(state.study.verseKey, noteInput.value);
-      state.notes[state.study.verseKey] = noteInput.value.trim();
-      noteStatus.textContent = translate("quran.study.noteSaved");
-      renderVerses();
-    } catch {
-      noteStatus.textContent = translate("quran.study.noteError");
-    }
-  });
-  studyNotePanel.append(noteLabel, noteSave, noteStatus);
-
-  studyBody.append(studyAyatPanel, studyTafsirPanel, studyNotePanel);
-
-  const studyFooter = createElement(document, "div", "quran-study-footer");
-  const studyPrevious = createElement(
-    document,
-    "button",
-    "quran-study-previous",
-    translate("quran.reader.previous")
-  );
-  studyPrevious.type = "button";
-  const studyNext = createElement(
-    document,
-    "button",
-    "quran-study-next",
-    translate("quran.reader.next")
-  );
-  studyNext.type = "button";
-  studyPrevious.addEventListener("click", () => stepStudy(-1));
-  studyNext.addEventListener("click", () => stepStudy(1));
-  studyFooter.append(studyPrevious, studyNext);
-
-  study.append(studyHeader, studyTabs, studyBody, studyFooter);
 
   const navigation = createElement(document, "nav", "quran-reader-navigation");
   const previous = createElement(
@@ -1066,9 +684,9 @@ export function mountQuranReader({
     toolbar,
     settingsPanel,
     content,
+    sectionActions,
     pageNav,
     footnotePanel,
-    study,
     navigation,
     attribution
   );
@@ -1076,42 +694,76 @@ export function mountQuranReader({
 
   let announcementTimer = null;
   let scrolledToRoute = false;
+  let verseObserver = null;
 
   function prefersReducedMotion() {
     return document.defaultView?.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
   }
 
+  function updateSectionActions() {
+    const firstPageVerse = state.verses[(state.pageIndex - 1) * QURAN_PAGE_SIZE];
+    const ayah = Number.isInteger(state.currentVisibleAyah)
+      ? state.currentVisibleAyah
+      : firstPageVerse?.ayah;
+    previousVerseLink.hidden = !Number.isInteger(ayah) || ayah <= 1;
+    if (!previousVerseLink.hidden) {
+      previousVerseLink.setAttribute("href", `/quran/surah/${chapter.id}/${ayah - 1}`);
+    }
+  }
+
+  function observeVisibleVerses() {
+    verseObserver?.disconnect?.();
+    verseObserver = null;
+    if (typeof IntersectionObserver !== "function" || !list.children?.length) return;
+
+    verseObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => {
+        const verseKey = entry.target?.getAttribute?.("data-verse-key");
+        const [, ayahText] = String(verseKey || "").split(":");
+        return entry.isIntersecting && Number.isInteger(Number(ayahText));
+      });
+      if (!visible.length) return;
+
+      const viewportCenter = (document.defaultView?.innerHeight ?? 0) / 2;
+      const current = visible.reduce((closest, entry) => {
+        const bounds = entry.boundingClientRect;
+        const center = bounds ? bounds.top + bounds.height / 2 : viewportCenter;
+        const distance = Math.abs(center - viewportCenter);
+        return !closest || distance < closest.distance
+          ? { entry, distance }
+          : closest;
+      }, null)?.entry;
+      const verseKey = current?.target?.getAttribute?.("data-verse-key");
+      const [, ayahText] = String(verseKey || "").split(":");
+      if (Number.isInteger(Number(ayahText))) {
+        state.currentVisibleAyah = Number(ayahText);
+        updateSectionActions();
+      }
+
+      for (const entry of visible) {
+        const key = entry.target?.getAttribute?.("data-verse-key");
+        const [, number] = String(key || "").split(":");
+        onVisibleVerse({ surah: chapter.id, ayah: Number(number) });
+      }
+    }, { rootMargin: "-40% 0px -55% 0px" });
+
+    for (const child of list.children) {
+      verseObserver.observe?.(child);
+    }
+    section.quranObserver = verseObserver;
+  }
+
   function applyPreferenceState() {
     section.className =
       `quran-reader quran-arab-${state.preferences.arabSize} ` +
-      `quran-trans-${state.preferences.transSize} quran-mode-${state.preferences.mode}`;
+      `quran-trans-${state.preferences.transSize}`;
     for (const stepper of steppers) {
       const index = stepper.sizes.indexOf(state.preferences[stepper.sizeKey]);
       stepper.value.textContent = state.preferences[stepper.sizeKey];
       stepper.decrease.disabled = index <= 0;
       stepper.increase.disabled = index >= stepper.sizes.length - 1;
     }
-    for (const button of modeButtons) {
-      button.setAttribute(
-        "aria-pressed",
-        String(button.dataset.mode === state.preferences.mode)
-      );
-    }
-    translationToggle.setAttribute(
-      "aria-checked",
-      String(state.preferences.showTranslation)
-    );
-    translationToggle.setAttribute(
-      "aria-pressed",
-      String(state.preferences.showTranslation)
-    );
-    translationSwitchLabel.textContent = translate(
-      state.preferences.showTranslation
-        ? "quran.settings.hideTranslation"
-        : "quran.settings.showTranslation"
-    );
-    settingsSummary.textContent =
-      `${translate(`quran.mode.${state.preferences.mode}`)} · ${state.preferences.arabSize}`;
+    settingsSummary.textContent = `${state.preferences.arabSize} · ${state.preferences.transSize}`;
   }
 
   function updatePreference(key, value) {
@@ -1122,10 +774,6 @@ export function mountQuranReader({
     }
     state.preferences = next;
     applyPreferenceState();
-    if (previous.mode !== next.mode ||
-        previous.showTranslation !== next.showTranslation) {
-      renderVerses();
-    }
     onSettingsChange({ ...next });
   }
 
@@ -1140,91 +788,17 @@ export function mountQuranReader({
     }, 4_000) ?? null;
   }
 
-  function setStudyTab(tab) {
-    if (!STUDY_TABS.includes(tab)) return;
-    state.study.tab = tab;
-    for (const button of studyTabButtons) {
-      const active = button.dataset.tab === tab;
-      button.setAttribute("aria-selected", String(active));
-      button.classList?.toggle?.("is-active", active);
-    }
-    for (const panel of [studyAyatPanel, studyTafsirPanel, studyNotePanel]) {
-      panel.hidden = panel.dataset.panel !== tab;
-    }
-  }
-
-  function currentStudyVerse() {
-    if (!state.study.verseKey) return null;
-    return state.verses.find((verse) => verse.key === state.study.verseKey) || null;
-  }
-
-  function renderStudy() {
-    const verse = currentStudyVerse();
-    if (!verse) {
-      study.hidden = true;
-      return;
-    }
-    studyTitle.textContent = translate("quran.study.titleFor", { verseKey: verse.key });
-    studyReference.textContent = `${chapter?.name_latin ?? ""} ${verse.key}`.trim();
-    studyArabic.textContent = verse.arabic;
-    studyTranslations.replaceChildren();
-    for (const translation of verse.translations) {
-      const block = createElement(
-        document,
-        "p",
-        "quran-study-translation",
-        translation.text
-      );
-      block.setAttribute("dir", "ltr");
-      block.setAttribute("translate", "no");
-      studyTranslations.append(block);
-    }
-    studySource.textContent = translate("quran.study.source");
-    noteInput.value = state.notes[verse.key] ?? "";
-    noteStatus.textContent = "";
-    const index = state.verses.findIndex((item) => item.key === verse.key);
-    studyPrevious.disabled = index <= 0;
-    studyNext.disabled = index < 0 || index >= state.verses.length - 1;
-    setStudyTab(state.study.tab);
-  }
-
-  function openStudy(verse, tab = "ayat") {
-    if (!verse) return;
-    state.study.verseKey = verse.key;
-    state.study.tab = STUDY_TABS.includes(tab) ? tab : "ayat";
-    renderStudy();
-    studyTrigger = document.activeElement ?? null;
-    study.hidden = false;
-    studyClose.focus?.();
-  }
-
-  function stepStudy(direction) {
-    const verse = currentStudyVerse();
-    if (!verse) return;
-    const index = state.verses.findIndex((item) => item.key === verse.key);
-    const target = state.verses[index + direction];
-    if (target) {
-      state.study.verseKey = target.key;
-      renderStudy();
-    }
-  }
-
   function renderVerses() {
     list.replaceChildren();
     const pageStart = (state.pageIndex - 1) * QURAN_PAGE_SIZE;
     const pageVerses = state.verses.slice(pageStart, pageStart + QURAN_PAGE_SIZE);
+    if (!pageVerses.some((verse) => verse.ayah === state.currentVisibleAyah)) {
+      state.currentVisibleAyah = pageVerses[0]?.ayah ?? null;
+    }
     for (const verse of pageVerses) {
       list.append(makeAyahBlock(document, verse, state.preferences, {
         translate,
         showTranslationSource: true,
-        isBookmarked: state.bookmarkedKeys.has(verse.key),
-        isPinned: state.pinnedKeys.has(verse.key),
-        hasNote: Boolean(state.notes[verse.key]),
-        onToggleBookmark,
-        onTogglePin,
-        onOpenStudy: openStudy,
-        onCopy,
-        onShare,
         onFootnote(footnote) {
           state.footnote = footnote;
           footnoteText.textContent = footnote.text || translate("quran.footnote.missing");
@@ -1261,6 +835,8 @@ export function mountQuranReader({
       state.pageIndex >= loadedPageCount && !state.hasMore;
     pageNav.hidden =
       state.verses.length <= QURAN_PAGE_SIZE && !state.hasMore;
+    updateSectionActions();
+    observeVisibleVerses();
 
     if (Number.isInteger(routeAyah) && !scrolledToRoute) {
       const target = list.querySelector?.(`#quran-ayah-${chapter?.id}-${routeAyah}`);
@@ -1369,29 +945,10 @@ export function mountQuranReader({
 
   applyPreferenceState();
   renderVerses();
-  setStudyTab("ayat");
-
-  if (typeof IntersectionObserver === "function" && list.children?.length) {
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const verseKey = entry.target?.getAttribute?.("data-verse-key");
-        const [, ayahText] = String(verseKey || "").split(":");
-        if (Number.isInteger(Number(ayahText))) {
-          onVisibleVerse({ surah: chapter.id, ayah: Number(ayahText) });
-        }
-      }
-    }, { rootMargin: "-40% 0px -55% 0px" });
-    for (const child of list.children) {
-      observer.observe?.(child);
-    }
-    section.quranObserver = observer;
-  }
 
   return {
     element: section,
     announce: setAnnouncement,
-    openStudy,
     refresh(next = {}) {
       if (next.chapter) chapter = next.chapter;
       if (Array.isArray(next.verses)) state.verses = next.verses.slice();
@@ -1401,12 +958,8 @@ export function mountQuranReader({
       if (next.hasMore !== undefined) state.hasMore = Boolean(next.hasMore);
       if (next.status !== undefined) status = next.status;
       if (next.error !== undefined) error = next.error;
-      if (next.bookmarkedKeys !== undefined) state.bookmarkedKeys = new Set(next.bookmarkedKeys);
-      if (next.pinnedKeys !== undefined) state.pinnedKeys = new Set(next.pinnedKeys);
-      if (next.notes !== undefined) state.notes = { ...next.notes };
       applyPreferenceState();
       renderVerses();
-      if (state.study.verseKey) renderStudy();
     },
     appendVerses(nextVerses, nextHasMore) {
       state.verses = mergeVersePages(state.verses, nextVerses);
@@ -1425,7 +978,7 @@ export function mountQuranReader({
         globalThis.clearTimeout?.(announcementTimer);
         announcementTimer = null;
       }
-      section.quranObserver?.disconnect?.();
+      verseObserver?.disconnect?.();
     }
   };
 }

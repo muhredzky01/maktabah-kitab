@@ -87,12 +87,21 @@ test("Dersler collection and toolbar controls meet 44px touch targets", () => {
 });
 
 test("Dersler search control does not grow to the toolbar height on mobile", () => {
-  const mobileStyles = redesignStyles.match(
-    /@media \(max-width:\s*720px\)\s*\{([\s\S]*?)\n\}/u
-  )?.[1];
+  assert.match(
+    redesignStyles,
+    /@media \(max-width:\s*720px\)\s*\{(?:(?!\n\}).)*?\.lesson-search\s*\{[^}]*flex:\s*0 1 auto;/su
+  );
+});
 
-  assert.ok(mobileStyles, "expected narrow-screen Dersler styles");
-  assert.match(mobileStyles, /\.lesson-search\s*\{[^}]*flex:\s*0 1 auto;/u);
+test("Dersler hero artwork stays compact and centered at tablet widths", () => {
+  const tabletHeroRule = redesignStyles.match(
+    /@media \(min-width:\s*721px\)\s*and\s*\(max-width:\s*980px\)\s*\{\s*\.dersler-hero \.catalog-hero-art\s*\{([^}]*)\}\s*\}/u
+  );
+
+  assert.ok(tabletHeroRule, "expected a tablet-specific study hero layout");
+  assert.match(tabletHeroRule[1], /width:\s*min\(100%,\s*420px\)/u);
+  assert.match(tabletHeroRule[1], /flex:\s*none/u);
+  assert.match(tabletHeroRule[1], /align-self:\s*center/u);
 });
 
 test("video collections retain accessible controls and lazy rendering", () => {
@@ -192,6 +201,24 @@ test("Emsile lesson titles use the active interface language", () => {
   assert.match(script, /function isEmsileLesson\(video\)\s*\{\s*return video\?\.courseId === "emsile" \|\| video\?\.id\?\.startsWith\("emsile-"\);/);
   assert.match(script, /function setLessonTitle\([\s\S]*?setTranslatedText\(element,\s*"dersler\.label\.emsileLesson"/);
   assert.doesNotMatch(renderer, /title\.textContent\s*=\s*displayTitle/);
+});
+
+test("unverified Emsile lessons show an unavailable state and disable playback", async () => {
+  const renderer = script.match(/function createVideoCard\(video\)\s*\{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(renderer, "expected the Emsile video-card renderer");
+  assert.match(renderer, /isEmsileVideoAvailable\(video,\s*sourceUrl\)/);
+  assert.match(renderer, /availabilityLabel\.hidden = sourceAvailable \|\| saved/);
+  assert.match(renderer, /thumbnail\.setUnavailable\(!playable\)/);
+  assert.match(renderer, /playButton\.disabled = !playable/);
+  assert.match(script, /video-thumb-overlay-unavailable/);
+  assert.match(script, /overlay\.replaceChildren\(unavailableIcon\)/);
+  assert.match(script, /aria-disabled", "true"/);
+
+  const styles = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
+  const unavailableOverlay = styles.match(/\.video-thumb-overlay-unavailable\s*\{([^}]+)\}/)?.[1];
+  assert.ok(unavailableOverlay, "expected the unavailable thumbnail overlay styles");
+  assert.match(unavailableOverlay, /background:\s*transparent/u);
+  assert.match(unavailableOverlay, /pointer-events:\s*none/u);
 });
 
 test("closed Emsile collections defer video-card rendering until expanded", () => {

@@ -103,23 +103,86 @@ export function mountQuranMushaf({
   }
 
   const controls = createElement(document, "div", "quran-mushaf-controls");
+  controls.dataset.mode = "page";
+  const controlTabs = createElement(document, "div", "quran-mushaf-tabs");
+  controlTabs.setAttribute("role", "tablist");
+  controlTabs.setAttribute("aria-label", translate("quran.mushaf.title"));
+  const controlModes = [
+    ["surah", translate("quran.mushaf.surah")],
+    ["juz", translate("quran.mushaf.juz")],
+    ["page", translate("quran.mushaf.page")]
+  ];
+  const controlTabButtons = new Map();
+  for (const [mode, label] of controlModes) {
+    const tab = createElement(document, "button", "quran-mushaf-tab", label);
+    tab.id = `quran-mushaf-${mode}-tab`;
+    tab.type = "button";
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", mode === "page" ? "true" : "false");
+    tab.setAttribute("aria-controls", `quran-mushaf-${mode}-control`);
+    tab.tabIndex = mode === "page" ? 0 : -1;
+    tab.addEventListener("click", () => {
+      controls.dataset.mode = mode;
+      for (const [tabMode, tabButton] of controlTabButtons) {
+        const selected = tabMode === mode;
+        tabButton.setAttribute("aria-selected", String(selected));
+        tabButton.tabIndex = selected ? 0 : -1;
+      }
+    });
+    tab.addEventListener("keydown", (event) => {
+      const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      const tabs = [...controlTabButtons.values()];
+      const nextIndex = (tabs.indexOf(tab) + direction + tabs.length) % tabs.length;
+      tabs[nextIndex].focus();
+      tabs[nextIndex].click();
+    });
+    controlTabButtons.set(mode, tab);
+    controlTabs.append(tab);
+  }
 
   // Page input
-  const pageGroup = createElement(document, "label", "quran-mushaf-jump");
-  pageGroup.append(createElement(document, "span", "", translate("quran.mushaf.page")));
+  const pageGroup = createElement(document, "div", "quran-mushaf-jump");
+  pageGroup.id = "quran-mushaf-page-control";
+  pageGroup.dataset.controlMode = "page";
+  pageGroup.setAttribute("role", "tabpanel");
+  pageGroup.setAttribute("aria-labelledby", "quran-mushaf-page-tab");
   const pageInput = createElement(document, "input", "quran-mushaf-page-input");
+  pageInput.id = "quran-mushaf-page-input";
   pageInput.type = "number";
   pageInput.min = "1";
   pageInput.max = String(MUSHAF_PAGE_COUNT);
   pageInput.inputMode = "numeric";
   pageInput.value = String(currentPage);
   pageInput.setAttribute("aria-label", translate("quran.mushaf.page"));
-  pageGroup.append(pageInput);
+  const pageLabel = createElement(document, "label", "", translate("quran.mushaf.page"));
+  pageLabel.setAttribute("for", pageInput.id);
+  const pageControl = createElement(document, "div", "quran-mushaf-page-control");
+  const pagePrevious = createElement(document, "button", "quran-mushaf-page-step");
+  pagePrevious.type = "button";
+  pagePrevious.setAttribute("aria-label", translate("quran.reader.pagePrevious"));
+  pagePrevious.setAttribute("title", translate("quran.reader.pagePrevious"));
+  pagePrevious.textContent = "−";
+  const pageNext = createElement(document, "button", "quran-mushaf-page-step");
+  pageNext.type = "button";
+  pageNext.setAttribute("aria-label", translate("quran.reader.pageNext"));
+  pageNext.setAttribute("title", translate("quran.reader.pageNext"));
+  pageNext.textContent = "+";
+  pageControl.append(pagePrevious, pageInput, pageNext);
+  pageGroup.append(pageLabel, pageControl);
 
   // Surah select
-  const surahGroup = createElement(document, "label", "quran-mushaf-jump");
-  surahGroup.append(createElement(document, "span", "", translate("quran.mushaf.surah")));
+  const surahGroup = createElement(document, "div", "quran-mushaf-jump");
+  surahGroup.id = "quran-mushaf-surah-control";
+  surahGroup.dataset.controlMode = "surah";
+  surahGroup.setAttribute("role", "tabpanel");
+  surahGroup.setAttribute("aria-labelledby", "quran-mushaf-surah-tab");
   const surahSelect = createElement(document, "select", "quran-mushaf-select");
+  surahSelect.id = "quran-mushaf-surah-select";
+  surahSelect.setAttribute("aria-label", translate("quran.mushaf.surah"));
+  const surahLabel = createElement(document, "label", "", translate("quran.mushaf.surah"));
+  surahLabel.setAttribute("for", surahSelect.id);
   const isArabicLocale = document.documentElement?.lang === "ar" || document.documentElement?.getAttribute("dir") === "rtl";
   for (const chapter of chapters) {
     const chapterName = isArabicLocale
@@ -134,19 +197,26 @@ export function mountQuranMushaf({
     option.value = String(chapter.id);
     surahSelect.append(option);
   }
-  surahGroup.append(surahSelect);
+  surahGroup.append(surahLabel, surahSelect);
 
   // Juz select
-  const juzGroup = createElement(document, "label", "quran-mushaf-jump");
-  juzGroup.append(createElement(document, "span", "", translate("quran.mushaf.juz")));
+  const juzGroup = createElement(document, "div", "quran-mushaf-jump");
+  juzGroup.id = "quran-mushaf-juz-control";
+  juzGroup.dataset.controlMode = "juz";
+  juzGroup.setAttribute("role", "tabpanel");
+  juzGroup.setAttribute("aria-labelledby", "quran-mushaf-juz-tab");
   const juzSelect = createElement(document, "select", "quran-mushaf-select");
+  juzSelect.id = "quran-mushaf-juz-select";
+  juzSelect.setAttribute("aria-label", translate("quran.mushaf.juz"));
+  const juzLabel = createElement(document, "label", "", translate("quran.mushaf.juz"));
+  juzLabel.setAttribute("for", juzSelect.id);
   for (let juz = 1; juz <= 30; juz += 1) {
     const option = createElement(document, "option", "", `${formatNumber(juz)}`);
     option.value = String(juz);
     juzSelect.append(option);
   }
-  juzGroup.append(juzSelect);
-  controls.append(pageGroup, surahGroup, juzGroup);
+  juzGroup.append(juzLabel, juzSelect);
+  controls.append(controlTabs, pageGroup, surahGroup, juzGroup);
   toolbar.append(back, controls);
 
   // Mushaf stage & viewer (book-like authentic container)
@@ -352,6 +422,8 @@ export function mountQuranMushaf({
   function renderPage(nextPage, direction = 0) {
     currentPage = clampMushafPage(nextPage);
     pageInput.value = String(currentPage);
+    pagePrevious.disabled = currentPage <= 1;
+    pageNext.disabled = currentPage >= MUSHAF_PAGE_COUNT;
     previous.disabled = currentPage <= 1;
     next.disabled = currentPage >= MUSHAF_PAGE_COUNT;
     navLeft.disabled = currentPage <= 1;
@@ -436,6 +508,8 @@ export function mountQuranMushaf({
   next.addEventListener("click", goNext);
   navLeft.addEventListener("click", goPrev);
   navRight.addEventListener("click", goNext);
+  pagePrevious.addEventListener("click", goPrev);
+  pageNext.addEventListener("click", goNext);
 
   pageInput.addEventListener("change", () => {
     const val = Number(pageInput.value);

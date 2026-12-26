@@ -91,6 +91,7 @@
   --mk-radius-lg: var(--r-lg);
   --mk-radius-md: var(--r-md);
   --mk-radius-sm: 12px;
+  --kitab-cover-thumbnail-width: clamp(72px, 8vw, 96px);
 
   /* Type */
   --mk-font-display: "Bricolage Grotesque", "Fredoka", "Segoe UI", sans-serif;
@@ -110,14 +111,14 @@
 }
 
 .book-grid.is-list article.book-card {
-  grid-template-columns: 132px minmax(0, 1fr);
+  grid-template-columns: var(--kitab-cover-thumbnail-width) minmax(0, 1fr);
 }
 
 .book-grid.is-list .catalog-book-cover {
   grid-column: 1;
   grid-row: 1 / span 2;
-  width: 132px;
-  min-height: 198px;
+  width: var(--kitab-cover-thumbnail-width);
+  min-height: 0;
   margin: 0;
 }
 
@@ -345,7 +346,8 @@ button, input, select, textarea {
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, transform 120ms ease;
 }
 
@@ -781,7 +783,8 @@ html.catalog-route .quran-entry-section {
 }
 
 .quran-entry-cta {
-  flex: none;
+  flex: 0 1 auto;
+  max-width: 100%;
   padding: 12px 18px;
   border: 2px solid var(--mk-sky);
   border-bottom: 4px solid var(--mk-sky-lip);
@@ -790,7 +793,8 @@ html.catalog-route .quran-entry-section {
   color: var(--mk-on-sky);
   font-size: 14px;
   font-weight: 700;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* ==========================================================================
@@ -952,7 +956,7 @@ html.catalog-route .quran-entry-section {
 .quick-filter-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--mk-space-2, 8px);
 }
 
 .quick-filter-button {
@@ -1189,7 +1193,7 @@ html.catalog-route .quran-entry-section {
   --cover-color: #17613D;
   --cover-edge: #D7B862;
   position: relative;
-  width: min(148px, 42%);
+  width: var(--kitab-cover-thumbnail-width);
   aspect-ratio: 2 / 3;
   container-type: inline-size;
   display: block;
@@ -1200,28 +1204,6 @@ html.catalog-route .quran-entry-section {
   border-radius: 4px 8px 8px 4px;
   background: repeating-linear-gradient(90deg, #F8F2DF 0 2px, #E6DABD 2px 3px);
   box-shadow: 3px 4px 0 rgba(30, 43, 31, .18), 0 8px 14px -10px rgba(20, 36, 24, .45);
-}
-
-.cover-button {
-  width: min(148px, 42%);
-  aspect-ratio: 2 / 3;
-  min-height: 44px;
-  margin-inline: auto;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.cover-button .catalog-book-cover {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-
-.cover-button:active {
-  transform: translateY(2px);
 }
 
 .catalog-book-cover-face {
@@ -1272,12 +1254,12 @@ html.catalog-route .quran-entry-section {
 .catalog-book-cover-content {
   position: absolute;
   z-index: 3;
-  inset: 10% 8%;
+  inset: 4% 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  gap: 5%;
+  gap: 2px;
   text-align: center;
 }
 
@@ -1297,20 +1279,27 @@ html.catalog-route .quran-entry-section {
 }
 
 .catalog-book-cover-title {
-  display: -webkit-box;
+  display: block;
   width: 100%;
-  max-height: 48%;
+  flex: 0 0 auto;
   overflow-wrap: anywhere;
-  overflow: hidden;
+  overflow: visible;
   color: #FFF9E9;
   font-family: "Noto Serif", Georgia, serif;
   font-size: clamp(7px, 8cqw, 11px);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.05;
   text-align: center;
   text-wrap: balance;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+}
+
+.catalog-book-cover.has-long-title .catalog-book-cover-content {
+  justify-content: flex-start;
+}
+
+.catalog-book-cover.has-long-title .catalog-book-cover-title {
+  font-size: 6px;
+  line-height: 1.02;
 }
 
 .catalog-book-cover-arabic-title {
@@ -1319,18 +1308,21 @@ html.catalog-route .quran-entry-section {
 
 .catalog-book-cover-tag {
   max-width: 100%;
+  flex: 0 0 auto;
   padding-top: 3px;
-  overflow: hidden;
+  overflow-wrap: anywhere;
   border-top: 1px solid rgba(255, 249, 233, .5);
   color: #FFF3D1;
   font-family: var(--mk-font-mono);
   font-size: clamp(5px, 5.5cqw, 7px);
   font-weight: 700;
-  letter-spacing: .06em;
-  line-height: 1.2;
-  text-overflow: ellipsis;
+  letter-spacing: .02em;
+  line-height: 1.05;
   text-transform: uppercase;
-  white-space: nowrap;
+}
+
+.catalog-book-cover.has-long-title .catalog-book-cover-tag {
+  font-size: clamp(5px, 5cqw, 6px);
 }
 
 .catalog-book-cover[data-palette="emerald"] {
@@ -1391,18 +1383,17 @@ html.catalog-route .quran-entry-section {
 }
 
 .subject-book-cover {
-  width: 96px;
-  height: 144px;
-  min-height: 144px;
-  flex: 0 0 96px;
+  width: var(--kitab-cover-thumbnail-width);
+  aspect-ratio: 2 / 3;
+  flex: 0 0 var(--kitab-cover-thumbnail-width);
   margin-inline: 0;
 }
 
-@media (max-width: 680px) {
-  .subject-book-item {
+@media (max-width: 720px) {
+  .book-grid.is-subject-list .subject-book-item {
     display: grid;
-    grid-template-columns: 72px minmax(0, 1fr) 44px;
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: var(--kitab-cover-thumbnail-width) minmax(0, 1fr) 44px;
+    grid-template-rows: auto auto;
     grid-template-areas:
       "cover title favorite"
       "cover open favorite";
@@ -1411,10 +1402,8 @@ html.catalog-route .quran-entry-section {
   }
 
   .subject-book-cover {
-    width: 72px;
-    height: 108px;
-    min-height: 108px;
-    flex-basis: 72px;
+    width: var(--kitab-cover-thumbnail-width);
+    flex-basis: var(--kitab-cover-thumbnail-width);
     grid-area: cover;
   }
 
@@ -1437,8 +1426,8 @@ html.catalog-route .quran-entry-section {
   z-index: 0;
   top: 50%;
   left: 50%;
-  width: 86px;
-  min-height: 129px;
+  width: var(--kitab-cover-thumbnail-width);
+  aspect-ratio: 2 / 3;
   border-radius: 10px;
   box-shadow: 0 4px 0 rgba(23, 56, 32, .22);
   transform: translate(-50%, -50%) rotate(-5deg);
@@ -1446,13 +1435,13 @@ html.catalog-route .quran-entry-section {
 }
 
 .video-card-thumb .video-thumb-book-cover::before {
-  width: 66px;
-  height: 101px;
+  width: 78%;
+  height: 78%;
 }
 
 .video-card-thumb .video-thumb-book-cover::after {
-  width: 68px;
-  height: 99px;
+  width: 79%;
+  height: 77%;
 }
 
 .video-card-thumb .video-thumb-book-cover .catalog-book-cover-title {
@@ -1601,11 +1590,8 @@ html.catalog-route .quran-entry-section {
   font-weight: 600;
   line-height: 1.32;
   letter-spacing: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .book-actions {
@@ -1703,7 +1689,7 @@ html.catalog-route .quran-entry-section {
 .book-grid.is-list .book-title {
   grid-column: 1;
   margin: 0;
-  -webkit-line-clamp: 2;
+  min-height: 0;
 }
 
 .book-grid.is-list .book-actions {
@@ -1749,11 +1735,10 @@ html.catalog-route .quran-entry-section {
 
 .subject-book-title {
   min-width: 0;
-  min-height: 44px;
+  min-height: 0;
   flex: 1;
+  margin: 0;
   padding: 8px 4px;
-  border: 0;
-  background: transparent;
   color: var(--mk-ink);
   font-family: var(--mk-font-body);
   font-size: 15px;
@@ -1761,7 +1746,6 @@ html.catalog-route .quran-entry-section {
   line-height: 1.4;
   text-align: start;
   overflow-wrap: anywhere;
-  cursor: pointer;
 }
 
 .subject-book-open {
@@ -1778,18 +1762,13 @@ html.catalog-route .quran-entry-section {
   line-height: 1.2;
   text-align: center;
   white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .subject-book-open:active {
   transform: translateY(2px);
-}
-
-.subject-book-title:hover {
-  color: var(--mk-primary);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* Discovery, hadith and Qur'an subject helpers --------------------------- */
@@ -1959,7 +1938,7 @@ html.catalog-route .quran-entry-section {
 }
 
 .recent-reading-cover {
-  width: 42px;
+  width: var(--kitab-cover-thumbnail-width);
   aspect-ratio: 2 / 3;
   flex: none;
   margin: 0;
@@ -1976,16 +1955,14 @@ html.catalog-route .quran-entry-section {
 }
 
 .recent-reading-title {
-  display: -webkit-box;
+  display: block;
   min-width: 0;
-  overflow: hidden;
+  overflow: visible;
   color: var(--mk-ink);
   font-size: 14px;
   line-height: 1.35;
   overflow-wrap: anywhere;
   text-wrap: balance;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
 }
 
 .recent-reading-actions {
@@ -2006,7 +1983,8 @@ html.catalog-route .quran-entry-section {
   color: #fff;
   font-size: 14px;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -2466,7 +2444,8 @@ html.catalog-route .quran-entry-section {
   color: var(--mk-ink-soft);
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   cursor: pointer;
   touch-action: manipulation;
   transition: transform 120ms cubic-bezier(.34, 1.56, .64, 1), background-color 120ms ease;
@@ -2705,7 +2684,7 @@ html.catalog-route .quran-entry-section {
   min-height: 104px;
   padding: 12px 16px;
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) 12px;
+  grid-template-columns: var(--kitab-cover-thumbnail-width) minmax(0, 1fr) 12px;
   grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
   gap: 4px 14px;
@@ -2740,7 +2719,7 @@ html.catalog-route .quran-entry-section {
 }
 
 .drive-video-course-cover {
-  width: 64px;
+  width: var(--kitab-cover-thumbnail-width);
   aspect-ratio: 2 / 3;
   grid-column: 1;
   grid-row: 1 / span 2;
@@ -3100,12 +3079,20 @@ html.catalog-route .quran-entry-section {
   .quick-filter-list {
     flex-wrap: nowrap;
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: var(--mk-space-1, 4px);
     scrollbar-width: thin;
   }
 
   .quick-filter-button {
     flex: none;
+  }
+}
+
+@media (min-width: 721px) and (max-width: 980px) {
+  .dersler-hero .catalog-hero-art {
+    width: min(100%, 420px);
+    flex: none;
+    align-self: center;
   }
 }
 
@@ -3243,14 +3230,14 @@ html.catalog-route .quran-entry-section {
   }
 
   .drive-video-course-summary {
-    grid-template-columns: 52px minmax(0, 1fr) 12px;
+    grid-template-columns: var(--kitab-cover-thumbnail-width) minmax(0, 1fr) 12px;
     grid-template-rows: auto auto;
     gap: 4px 10px;
     padding: 10px 12px;
   }
 
   .drive-video-course-cover {
-    width: 52px;
+    width: var(--kitab-cover-thumbnail-width);
   }
 
   .drive-video-course-copy {
@@ -3811,11 +3798,11 @@ html[data-theme="dark"].dersler-route .lesson-pill.is-active {
 
 @media (max-width: 420px) {
   html.dersler-route .drive-video-course-summary {
-    grid-template-columns: 48px minmax(0, 1fr) 12px;
+    grid-template-columns: var(--kitab-cover-thumbnail-width) minmax(0, 1fr) 12px;
   }
 
   html.dersler-route .drive-video-course-cover {
-    width: 48px;
+    width: var(--kitab-cover-thumbnail-width);
   }
 }
 

@@ -43,19 +43,15 @@ test("the catalog exposes the twelve approved study subjects in the requested or
 
 test("Indonesian display titles are polished without changing source titles or other languages", () => {
   const sourceTitle = "104-Al-Lamsu Hukum Sentuhan dalam Fiqih";
-  const indonesianBook = books.find((book) => book.title === sourceTitle);
-  const awkwardTitle = books.find((book) => book.title === "101-Madzhabmu Rasulullah?");
-  const turkishBook = books.find((book) => book.title === "Büyük Şafii Fıkhı 1");
-  const arabicBook = books.find((book) => book.title === "15- كبرى اليقينيات الكونية");
+  const indonesianBook = { title: sourceTitle, language: "id" };
+  const awkwardTitle = { title: "101-Madzhabmu Rasulullah?", language: "id" };
+  const turkishBook = { title: "Büyük Şafii Fıkhı 1", language: "tr" };
+  const arabicBook = { title: "15- كبرى اليقينيات الكونية", language: "ar" };
 
-  assert.ok(indonesianBook);
   assert.equal(getDisplayTitle(indonesianBook), "Hukum Sentuhan dalam Fikih (Al-Lamsu)");
   assert.equal(indonesianBook.title, sourceTitle);
-  assert.ok(awkwardTitle);
   assert.equal(getDisplayTitle(awkwardTitle), "Apakah Rasulullah Menjadi Mazhabmu?");
-  assert.ok(turkishBook);
   assert.equal(getDisplayTitle(turkishBook), turkishBook.title);
-  assert.ok(arabicBook);
   assert.equal(getDisplayTitle(arabicBook), arabicBook.title);
   assert.equal(
     getDisplayTitle({ title: "12-Shalat Orang Sakit", language: "tr" }),
@@ -182,6 +178,19 @@ test("subject filter returns only books assigned to the selected study field", (
   );
 });
 
+test("needs-review subject filter includes only books without a verified subject", () => {
+  const books = [
+    { id: "tafsir", title: "Tafsir", category: "Koleksi", subjectId: "tafsir" },
+    { id: "review", title: "Unclear title", category: "Koleksi", subjectId: null },
+    { id: "missing", title: "Unclassified", category: "Koleksi" }
+  ];
+
+  assert.deepEqual(
+    filterBooks(books, { subjectId: "needs-review" }).map((book) => book.id),
+    ["missing", "review"]
+  );
+});
+
 test("review filter shows only books awaiting subject confirmation", () => {
   const books = [
     { id: "assigned", title: "Tafsir", category: "Koleksi", subjectId: "tafsir", curationStatus: "classified" },
@@ -196,12 +205,20 @@ test("review filter shows only books awaiting subject confirmation", () => {
 
 test("selected subject results are paginated without removing any matching titles", () => {
   const tafsirBooks = filterBooks(books, { subjectId: "tafsir" });
-  assert.equal(tafsirBooks.length, 281);
+  assert.ok(tafsirBooks.length > 0);
   assert.equal(
     getVisibleBooks(tafsirBooks, { subjectId: "tafsir", page: 4, pageSize: 48 }).length,
     48
   );
-  assert.equal(getVisibleBooks(tafsirBooks, { subjectId: "tafsir", page: 6, pageSize: 48 }).length, 41);
+  const pageCount = Math.ceil(tafsirBooks.length / 48);
+  const lastPage = getVisibleBooks(tafsirBooks, { subjectId: "tafsir", page: pageCount, pageSize: 48 });
+  assert.equal(lastPage.length, tafsirBooks.length - (pageCount - 1) * 48);
+  assert.equal(
+    Array.from({ length: pageCount }, (_, index) =>
+      getVisibleBooks(tafsirBooks, { subjectId: "tafsir", page: index + 1, pageSize: 48 }).length
+    ).reduce((total, count) => total + count, 0),
+    tafsirBooks.length
+  );
   assert.equal(getVisibleBooks(books, { page: 1, pageSize: 48 }).length, 48);
 });
 
@@ -225,40 +242,27 @@ test("catalog excludes prohibited subjects and assigns retained books to approve
   assert.ok(books.some((book) => book.subjectId === "sejarah-tarikh"));
 });
 
-test("catalog includes locally hosted Mevarid as an Arabic-language kitab", () => {
-  const book = books.find(({ title }) => title === "Mevarid");
+test("catalog retains exactly 99 locally hosted books from the reference collection", () => {
+  const localBooks = books.filter(({ id }) => id.startsWith("local-"));
+  const book = localBooks.find(({ title }) => title === "Büyük İslam Tarihi (İbni Kesir) Cilt 1");
 
+  assert.equal(localBooks.length, 99);
   assert.ok(book);
-  assert.equal(book.subjectId, "bahasa-arab");
+  assert.equal(book.subjectId, "sejarah-tarikh");
   assert.equal(book.curationStatus, "classified");
   assert.equal(
     book.previewUrl,
-    "https://maktabah-kitab-media-third.maktabahkitab.workers.dev/kumpulan-kitab/4ef7fb34c5c9cea51245.pdf"
+    "https://maktabah-kitab-media-third.maktabahkitab.workers.dev/kumpulan-kitab/a442a82e8b48bf09fb5c.pdf"
   );
 });
 
-test("the 170 reviewed Drive titles are either assigned to an approved subject or excluded", () => {
-  const booksByTitle = new Map(books.map((book) => [book.title, book]));
-  const included = [
-    ["15- كبرى اليقينيات الكونية", "aqidah-kalam"],
-    ["Ar Rahiq Al Makhtum", "sejarah-tarikh"],
-    ["Maqoshid Syari'ah Islamiyah", "usul-fikih"],
-    ["Memahami Alfiyyah Malik juz 1", "bahasa-arab"],
-    ["Rumus Haidh", "fikih-hukum-islam"],
-    ["الكفاية في معرفة أصول علم الرواية 1", "usul-hadis"],
-    ["مراح لبيد ج 1", "tafsir"]
-  ];
+test("catalog preserves the reference review status instead of inventing subject assignments", () => {
+  const needsReview = books.filter(({ curationStatus }) => curationStatus === "needs-review");
 
-  for (const [title, subjectId] of included) {
-    assert.equal(booksByTitle.get(title)?.subjectId, subjectId, title);
-  }
-  assert.ok(!books.some((book) => book.curationStatus === "needs-review"));
-  assert.ok(!books.some((book) => [
-    "152 Kata-Kata Bijak Gandhi",
-    "Kamus Linguistik",
-    "الورقات في علم المقولات",
-    "كتاب النفس لابن باجه"
-  ].includes(book.title)));
+  assert.equal(books.filter(({ curationStatus }) => curationStatus === "classified").length, 1444);
+  assert.equal(needsReview.length, 100);
+  assert.ok(needsReview.every((book) => book.subjectId === null));
+  assert.ok(needsReview.every((book) => book.previewUrl.startsWith("https://drive.google.com/")));
 });
 
 test("excludes every newly prohibited field, including Islam-labeled psychology and education", () => {
@@ -428,8 +432,20 @@ test("curates books with subject status while preserving source metadata and dup
 });
 
 test("checked-in catalog excludes every prohibited field", () => {
+  assert.equal(books.length, 1544);
   assert.ok(books.every((book) => !isExcludedCatalogBook(book)));
   assert.ok(!books.some((book) => book.title === "Metodologi Penelitian Hukum Keluarga"));
+});
+
+test("restored native catalog volumes open their mapped Drive PDFs", () => {
+  const nativeBooks = books.filter(({ id }) => id.startsWith("kitab_"));
+  assert.equal(nativeBooks.length, 88);
+
+  const tabari = nativeBooks.find(({ id }) => id === "kitab_192");
+  assert.ok(tabari);
+  assert.match(tabari.sourceUrl, /^https:\/\/drive\.google\.com\/file\/d\/[^/]+\/view$/u);
+  assert.match(tabari.previewUrl, /^https:\/\/drive\.google\.com\/file\/d\/[^/]+\/preview$/u);
+  assert.match(tabari.downloadUrl, /^https:\/\/drive\.google\.com\/uc\?export=download&id=/u);
 });
 
 test("each listed book has a unique ID and source-appropriate preview/download URLs", () => {

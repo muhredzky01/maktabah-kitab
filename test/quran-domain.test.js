@@ -38,6 +38,10 @@ test("Quran routes recognize the catalog, canonical reader, aliases, and invalid
     type: "redirect",
     url: "/quran/surah/2/255"
   });
+  assert.deepEqual(parseQuranRoute("/quran/bookmarks"), {
+    type: "redirect",
+    url: "/quran"
+  });
   assert.deepEqual(parseQuranRoute("/quran/surah/115"), { type: "not-found" });
   assert.deepEqual(parseQuranRoute("/quran/2/0"), { type: "not-found" });
 });

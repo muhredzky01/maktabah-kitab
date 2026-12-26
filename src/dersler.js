@@ -1,7 +1,8 @@
 import {
   emsileVideos,
   filterEmsileVideos,
-  getEmsileVideoUrl
+  getEmsileVideoUrl,
+  isEmsileVideoAvailable
 } from "./emsileVideos.js";
 import {
   filterVideoLessons,
@@ -874,14 +875,16 @@ function createDownloadIcon() {
   return svg;
 }
 
-function createCardThumbnail({ kitabTitle, arabicTitle, lessonNumber, titleText, onPlay }) {
+function createCardThumbnail({
+  kitabTitle,
+  arabicTitle,
+  lessonNumber,
+  titleText,
+  onPlay,
+  unavailable = false
+}) {
   const thumb = document.createElement("div");
   thumb.className = "video-card-thumb";
-  thumb.setAttribute("role", "button");
-  thumb.setAttribute("tabindex", "0");
-  setTranslatedAttribute(thumb, "aria-label", "dersler.accessible.play", {
-    title: titleText
-  });
 
   const pattern = document.createElement("div");
   pattern.className = "video-thumb-pattern";
@@ -906,20 +909,49 @@ function createCardThumbnail({ kitabTitle, arabicTitle, lessonNumber, titleText,
   const playBtn = document.createElement("span");
   playBtn.className = "video-thumb-play-btn";
   playBtn.append(createPlayIcon());
-  overlay.append(playBtn);
+  const unavailableIcon = document.createElement("span");
+  unavailableIcon.className = "video-thumb-unavailable-icon";
+  unavailableIcon.setAttribute("aria-hidden", "true");
+  unavailableIcon.textContent = "!";
+
+  const setUnavailable = (isUnavailable) => {
+    thumb.classList.toggle("is-unavailable", isUnavailable);
+    if (isUnavailable) {
+      thumb.setAttribute("role", "img");
+      thumb.setAttribute("tabindex", "-1");
+      thumb.setAttribute("aria-disabled", "true");
+      thumb.setAttribute(
+        "aria-label",
+        `${titleText}: ${translate("dersler.status.sourceUnavailable")}`
+      );
+      overlay.className = "video-thumb-overlay video-thumb-overlay-unavailable";
+      overlay.replaceChildren(unavailableIcon);
+      return;
+    }
+    thumb.setAttribute("role", "button");
+    thumb.setAttribute("tabindex", "0");
+    thumb.removeAttribute("aria-disabled");
+    setTranslatedAttribute(thumb, "aria-label", "dersler.accessible.play", {
+      title: titleText
+    });
+    overlay.className = "video-thumb-overlay";
+    overlay.replaceChildren(playBtn);
+  };
 
   thumb.append(pattern, cover, badgeKitab, durationBadge, overlay);
+  setUnavailable(unavailable);
 
   const handleTrigger = (e) => {
     if (e.type === "click" || (e.type === "keydown" && (e.key === "Enter" || e.key === " "))) {
       e.preventDefault();
+      if (thumb.getAttribute("aria-disabled") === "true") return;
       onPlay();
     }
   };
   thumb.addEventListener("click", handleTrigger);
   thumb.addEventListener("keydown", handleTrigger);
 
-  return thumb;
+  return { element: thumb, setUnavailable };
 }
 
 function createVideoCard(video) {
@@ -950,6 +982,7 @@ function createVideoCard(video) {
   playerWrapper.append(closePlayerButton, player);
 
   const sourceUrl = getEmsileVideoUrl(video.id, MEDIA_BASE_URL);
+  const sourceAvailable = isEmsileVideoAvailable(video, sourceUrl);
 
   const header = document.createElement("div");
   header.className = "emsile-video-card-heading";
@@ -964,7 +997,17 @@ function createVideoCard(video) {
     savedLabel,
     savedVideoIds.has(video.id) ? "dersler.label.savedOffline" : "dersler.label.video"
   );
-  header.append(number, savedLabel);
+  const availabilityLabel = document.createElement("span");
+  availabilityLabel.className = "emsile-availability-label";
+  availabilityLabel.setAttribute("role", "status");
+  const availabilityIcon = document.createElement("span");
+  availabilityIcon.className = "emsile-unavailable-icon";
+  availabilityIcon.setAttribute("aria-hidden", "true");
+  availabilityIcon.textContent = "!";
+  const availabilityText = document.createElement("span");
+  setTranslatedText(availabilityText, "dersler.status.sourceUnavailable");
+  availabilityLabel.append(availabilityIcon, availabilityText);
+  header.append(number, savedLabel, availabilityLabel);
 
   const title = document.createElement("h3");
   title.className = "emsile-video-title";
@@ -1003,6 +1046,7 @@ function createVideoCard(video) {
 
   const syncButtons = () => {
     const saved = savedVideoIds.has(video.id);
+    const playable = saved || sourceAvailable;
     card.classList.toggle("is-saved", saved);
     setTranslatedText(
       savedLabel,
@@ -1018,8 +1062,11 @@ function createVideoCard(video) {
       saved ? "dersler.accessible.removeOffline" : "dersler.accessible.saveOffline",
       { title: contextTitle }
     );
-    saveButton.disabled = !offlineStore || !offlineReady || (!saved && !sourceUrl);
-    playButton.disabled = !saved && !sourceUrl;
+    savedLabel.hidden = !sourceAvailable && !saved;
+    availabilityLabel.hidden = sourceAvailable || saved;
+    thumbnail.setUnavailable(!playable);
+    saveButton.disabled = !offlineStore || !offlineReady || (!saved && !sourceAvailable);
+    playButton.disabled = !playable;
   };
 
   async function playVideo() {
@@ -1038,6 +1085,10 @@ function createVideoCard(video) {
 
     if (!record && navigator.onLine === false) {
       setVideoStatus(status, "dersler.status.connectAndSave");
+      return;
+    }
+    if (!record && !sourceAvailable) {
+      setVideoStatus(status, "dersler.status.sourceUnavailable");
       return;
     }
 
@@ -1072,13 +1123,15 @@ function createVideoCard(video) {
     }
   }
 
-  const thumb = createCardThumbnail({
+  const thumbnail = createCardThumbnail({
     kitabTitle: "Amsilah",
     arabicTitle: "الأمثلة",
     lessonNumber,
     titleText: contextTitle,
-    onPlay: playVideo
+    onPlay: playVideo,
+    unavailable: !sourceAvailable && !savedVideoIds.has(video.id)
   });
+  const thumb = thumbnail.element;
 
   async function toggleOfflineSave() {
     if (!offlineStore) {
@@ -1355,7 +1408,7 @@ function createCourseLessonCard(lesson, course) {
     }
   };
 
-  const thumb = createCardThumbnail({
+  const { element: thumb } = createCardThumbnail({
     kitabTitle: course.title,
     arabicTitle: course.arabicTitle,
     lessonNumber: lessonNumStr,

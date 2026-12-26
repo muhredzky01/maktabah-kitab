@@ -61,7 +61,7 @@ test("shared catalog controls meet 44px touch targets", async () => {
   assert.match(styles, /\.sort-control select\s*\{[^}]*min-height:\s*44px/u);
 });
 
-test("book cards show title-aware covers and keep reading and saved actions", async () => {
+test("book cards show title-aware covers and keep one visible reading action", async () => {
   const styles = await readFile(new URL("../src/redesign.css", import.meta.url), "utf8");
   const cardBuilder = page.match(/function makeBookCard\(book\)\s*\{([\s\S]*?)\n\}/u)?.[1];
   const listBuilder = page.match(/function makeBookListItem\(book\)\s*\{([\s\S]*?)\n\}/u)?.[1];
@@ -70,8 +70,8 @@ test("book cards show title-aware covers and keep reading and saved actions", as
   assert.ok(listBuilder, "expected the existing subject list builder");
   assert.ok(page.match(/createCatalogHeroArt\(document,\s*"kitab"\)/u), "expected Kitab-specific hero artwork");
   assert.match(cardBuilder, /createBookCover/u);
-  assert.match(cardBuilder, /element\("button",\s*"cover-button"/u);
-  assert.match(cardBuilder, /coverButton\.addEventListener\("click",\s*\(\)\s*=>\s*openReader\(book\)\)/u);
+  assert.doesNotMatch(cardBuilder, /coverButton|cover-button/u);
+  assert.match(cardBuilder, /article\.append\(cover,\s*meta,\s*cardBody\)/u);
   assert.match(listBuilder, /createBookCover/u);
   assert.match(cardBuilder, /element\("button", "read-button"/u);
   assert.match(cardBuilder, /makeFavoriteButton\(book,\s*displayTitle\)/u);
@@ -95,12 +95,39 @@ test("Kitab exposes local reading history with reopen and remove actions", () =>
   assert.match(page, /readingHistoryStore\.list\(\)\s*\.slice\(0,\s*3\)/u);
 });
 
-test("subject list cards keep a visible, translated open-book action", () => {
+test("book reader omits its retired outline, original-link, and offline-save controls", () => {
+  for (const retiredControl of [
+    'id="reader-toc"',
+    'id="reader-toc-toggle"',
+    'id="reader-original-link"',
+    'id="reader-file-link"',
+    'id="reader-offline-toggle"',
+    'class="offline-pdf-control"'
+  ]) {
+    assert.equal(page.includes(retiredControl), false, `${retiredControl} is removed`);
+  }
+  assert.match(page, /function loadReaderOfflineRecord\(book\)/u);
+});
+
+test("subject list cards keep one visible, translated open-book action", () => {
   const listBuilder = page.match(/function makeBookListItem\(book\)\s*\{([\s\S]*?)\n\}/u)?.[1];
   assert.ok(listBuilder, "expected the existing subject list builder");
-  assert.match(listBuilder, /subject-book-open/u);
+  assert.match(listBuilder, /element\("h3",\s*"subject-book-title"/u);
+  assert.match(listBuilder, /element\("button",\s*"subject-book-open"/u);
   assert.match(listBuilder, /translate\("book\.read"\)/u);
   assert.match(listBuilder, /openButton\.addEventListener\("click",\s*\(\)\s*=>\s*openReader\(book\)\)/u);
+  assert.doesNotMatch(listBuilder, /titleHeading\.addEventListener/u);
+});
+
+test("mobile subject rows retain a readable title column after catalog overrides", async () => {
+  const styles = await readFile(new URL("../src/redesign.css", import.meta.url), "utf8");
+  const mobileRuleStart = styles.indexOf("@media (max-width: 720px)");
+  const listRuleStart = styles.indexOf(".book-grid.is-subject-list .subject-book-item", mobileRuleStart);
+  const listRuleEnd = styles.indexOf("}", listRuleStart);
+
+  assert.ok(mobileRuleStart >= 0, "expected the mobile catalog rules");
+  assert.ok(listRuleStart > mobileRuleStart, "expected a sufficiently specific mobile subject-row rule");
+  assert.match(styles.slice(listRuleStart, listRuleEnd), /display:\s*grid/u);
 });
 
 test("reading history uses a contained cover and full-size, wrapping actions", async () => {
@@ -116,7 +143,11 @@ test("reading history uses a contained cover and full-size, wrapping actions", a
     assert.ok(i18n.includes(`"history.continue": "${label}"`), `${label} should be localized`);
   }
   assert.match(styles, /\.recent-reading-item\s*\{[^}]*flex-wrap:\s*wrap/su);
-  assert.match(styles, /\.recent-reading-title\s*\{[^}]*-webkit-line-clamp:\s*2/su);
+  assert.match(styles, /\.recent-reading-cover\s*\{[^}]*width:\s*var\(--kitab-cover-thumbnail-width\)/su);
+  assert.match(styles, /\.recent-reading-cover\s*\{[^}]*aspect-ratio:\s*2\s*\/\s*3/su);
+  const historyTitle = styles.match(/\.recent-reading-title\s*\{([^}]+)\}/u)?.[1];
+  assert.ok(historyTitle, "expected a visible reading-history title");
+  assert.doesNotMatch(historyTitle, /line-clamp|overflow:\s*hidden/u);
   assert.match(styles, /\.recent-reading-actions\s*\{[^}]*flex-wrap:\s*wrap/su);
   assert.match(styles, /\.recent-reading-remove\s*\{[^}]*min-width:\s*44px/su);
   assert.match(styles, /\.recent-reading-remove\s*\{[^}]*white-space:\s*nowrap/su);
@@ -160,11 +191,29 @@ test("catalog and lesson surfaces share the specified dark-green palette", async
   assert.match(styles, /--mk-grape:\s*#14532D/u);
 });
 
-test("book covers use balanced two-line title wrapping", async () => {
+test("book cover artwork preserves full titles in normalized portrait covers", async () => {
   const styles = await readFile(new URL("../src/redesign.css", import.meta.url), "utf8");
   assert.match(styles, /\.catalog-book-cover\s*\{[^}]*aspect-ratio:\s*2\s*\/\s*3/su);
   assert.match(styles, /\.catalog-book-cover\s*\{[^}]*container-type:\s*inline-size/su);
-  assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*-webkit-line-clamp:\s*2/su);
+  const titleStyles = styles.match(/\.catalog-book-cover-title\s*\{([^}]+)\}/u)?.[1];
+  assert.ok(titleStyles, "expected visible cover title styles");
+  assert.doesNotMatch(titleStyles, /line-clamp|max-height:\s*\d|overflow:\s*hidden|text-overflow/u);
   assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*overflow-wrap:\s*anywhere/su);
   assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*text-wrap:\s*balance/su);
+  assert.doesNotMatch(styles, /\.catalog-book-cover\.has-long-title \.catalog-book-cover-tag\s*\{\s*display:\s*none;\s*\}/u);
+});
+
+test("live kitab and history titles wrap without line clamping or clipped labels", async () => {
+  const styles = await readFile(new URL("../src/redesign.css", import.meta.url), "utf8");
+  const baseStyles = await readFile(new URL("../src/style.css", import.meta.url), "utf8");
+  const bookTitle = styles.match(/\.book-title\s*\{([^}]+)\}/u)?.[1];
+  const historyTitle = styles.match(/\.recent-reading-title\s*\{([^}]+)\}/u)?.[1];
+  const historyButton = baseStyles.match(/\.recent-reading-open\s*\{([^}]+)\}/u)?.[1];
+
+  assert.ok(bookTitle && historyTitle && historyButton, "expected visible live title styles");
+  for (const titleStyles of [bookTitle, historyTitle]) {
+    assert.doesNotMatch(titleStyles, /line-clamp|overflow:\s*hidden/u);
+  }
+  assert.match(historyButton, /white-space:\s*normal/u);
+  assert.doesNotMatch(historyButton, /text-overflow:\s*ellipsis|overflow:\s*hidden/u);
 });

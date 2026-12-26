@@ -1,5 +1,3 @@
-import { curateCatalogBooks } from "./catalogTaxonomy.js";
-
 async function fetchJson(fetchImpl, url) {
   const response = await fetchImpl(url);
   if (!response.ok) {
@@ -8,22 +6,13 @@ async function fetchJson(fetchImpl, url) {
   return response.json();
 }
 
-export async function loadCatalogBooksFromUrls({
+export async function loadCatalogBooksFromUrl({
   catalogUrl,
-  localKitapUrl,
   fetchImpl = fetch
 }) {
-  const [catalog, localKitapCatalog] = await Promise.all([
-    fetchJson(fetchImpl, catalogUrl),
-    fetchJson(fetchImpl, localKitapUrl)
-  ]);
-  const localBooks = localKitapCatalog.map((book) => {
-    const { outline, outlineSource, ...metadata } = book;
-    return {
-      ...metadata,
-      ...(Array.isArray(outline) && outline.length ? { outlineAvailable: true } : {})
-    };
-  });
-
-  return [...curateCatalogBooks(catalog), ...localBooks];
+  const catalog = await fetchJson(fetchImpl, catalogUrl);
+  if (!Array.isArray(catalog)) {
+    throw new TypeError("Katalog kitab tidak valid.");
+  }
+  return catalog;
 }

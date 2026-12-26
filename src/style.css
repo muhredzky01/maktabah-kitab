@@ -1,5 +1,10 @@
 :root {
   color-scheme: light;
+  --mk-space-1: 4px;
+  --mk-space-2: 8px;
+  --mk-space-3: 12px;
+  --mk-space-4: 16px;
+  --mk-space-6: 24px;
   --paper: #EEF4E8;
   --paper-deep: #DCEAD2;
   --surface: #FFFFFF;
@@ -454,13 +459,13 @@ svg.nav-icon {
   min-width: 0;
   flex: 1;
   padding: 7px;
-  overflow: hidden;
+  overflow: visible;
   font-family: var(--serif);
   font-size: 15px;
   font-weight: 600;
   text-align: start;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .recent-reading-open:hover { color: var(--green-accent); }
 .recent-reading-remove {
@@ -547,8 +552,7 @@ svg.nav-icon {
 .book-grid.is-subject-list { display: block; }
 .subject-book-list { margin: 0; padding: 0; border-top: 1px solid var(--line); list-style: none; }
 .subject-book-item { min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 5px 8px; border-bottom: 1px solid var(--line); }
-.subject-book-title { min-width: 0; min-height: 44px; flex: 1; padding: 7px 4px; border: 0; background: transparent; color: var(--ink); font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.35; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
-.subject-book-title:hover { color: var(--green-accent); text-decoration: underline; text-underline-offset: 3px; }
+.subject-book-title { min-width: 0; min-height: 0; flex: 1; margin: 0; padding: 7px 4px; color: var(--ink); font-family: var(--serif); font-size: 16px; font-weight: 600; line-height: 1.35; text-align: start; overflow-wrap: anywhere; }
 
 .empty-state { grid-column: 1 / -1; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; border: 1px dashed #c5cec4; text-align: center; }
 .empty-state h3 { margin: 0; color: var(--green-deep); font-family: var(--serif); font-size: 24px; }
@@ -1413,6 +1417,52 @@ html[dir="rtl"] .subject-filter-button,
   place-items: center;
   background: rgba(0, 0, 0, 0.15);
   transition: background .18s ease;
+}
+
+.video-thumb-overlay-unavailable {
+  display: flex;
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.video-thumb-unavailable-icon,
+.emsile-unavailable-icon {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.video-thumb-overlay-unavailable .video-thumb-unavailable-icon {
+  width: 28px;
+  height: 28px;
+  align-self: center;
+  border-color: #fff;
+  background: rgba(10, 24, 19, .9);
+  color: #fff;
+}
+
+.video-card-thumb.is-unavailable {
+  cursor: default;
+}
+
+.video-card-thumb.is-unavailable:hover .video-thumb-overlay {
+  background: transparent;
+}
+
+.emsile-availability-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #7c4b12;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .video-thumb-play-btn {

@@ -39,21 +39,34 @@ function findByClass(root, className) {
 
 test("book covers preserve long Arabic titles and are decorative", () => {
   assert.ok(artwork, "expected the shared catalog artwork module");
-  const title = "تفسير الطبري: جامع البيان عن تأويل آي القرآن";
+  const title = "تفسير الطبري: جامع البيان عن تأويل آي القرآن مع شرح الأسانيد";
   const cover = artwork.createBookCover(createDocument(), {
     title,
     subjectId: "tafsir",
     label: "TAFSIR"
   });
-  const titleLayer = findByClass(cover, "title");
+  const titleLayer = findByClass(cover, "catalog-book-cover-title");
 
   assert.equal(cover.getAttribute("aria-hidden"), "true");
+  assert.match(cover.className, /has-long-title/u);
   assert.equal(titleLayer?.textContent, title);
   assert.equal(findByClass(cover, "catalog-book-cover-icon")?.textContent, "ت");
   assert.equal(findByClass(cover, "catalog-book-cover-tag")?.textContent, "TAFSIR");
   for (const layer of ["spine", "frame", "sheen", "content"]) {
     assert.ok(findByClass(cover, `catalog-book-cover-${layer}`), `missing cover ${layer}`);
   }
+});
+
+test("short cover titles retain their original artwork treatment", () => {
+  const cover = artwork.createBookCover(createDocument(), {
+    title: "مختصر القدوري",
+    subjectId: "fikih-hukum-islam",
+    label: "FIQH"
+  });
+
+  assert.doesNotMatch(cover.className, /has-long-title/u);
+  assert.equal(findByClass(cover, "catalog-book-cover-icon")?.textContent, "ف");
+  assert.equal(findByClass(cover, "catalog-book-cover-tag")?.textContent, "FIQH");
 });
 
 test("kitab and ders covers use portrait 2:3 faces with exact dynamic titles", () => {
@@ -70,9 +83,9 @@ test("kitab and ders covers use portrait 2:3 faces with exact dynamic titles", (
 
   assert.equal(kitab.getAttribute("data-ratio"), "2 / 3");
   assert.equal(ders.getAttribute("data-ratio"), "2 / 3");
-  assert.equal(findByClass(kitab, "title")?.textContent,
+  assert.equal(findByClass(kitab, "catalog-book-cover-title")?.textContent,
     "5 Masalah Penting Seputar Salat");
-  assert.equal(findByClass(ders, "title")?.textContent,
+  assert.equal(findByClass(ders, "catalog-book-cover-title")?.textContent,
     "Nahwu — Pelajaran 12");
 });
 

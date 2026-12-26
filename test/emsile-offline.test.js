@@ -2,7 +2,13 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 test("Emsile video catalog maps eight supplied recordings to stable media keys", async () => {
-  const { EMESILE_TOTAL_BYTES, emsileVideos, filterEmsileVideos, getEmsileVideoUrl } =
+  const {
+    EMESILE_TOTAL_BYTES,
+    emsileVideos,
+    filterEmsileVideos,
+    getEmsileVideoUrl,
+    isEmsileVideoAvailable
+  } =
     await import("../src/emsileVideos.js");
 
   assert.equal(emsileVideos.length, 8);
@@ -28,6 +34,16 @@ test("Emsile video catalog maps eight supplied recordings to stable media keys",
     contentStatus === "unverified" &&
     /^videos\/emsile-0[1-8]\.mp4$/.test(mediaKey)
   ));
+  assert.ok(emsileVideos.every((video) =>
+    !isEmsileVideoAvailable(video, getEmsileVideoUrl(video.id, "https://media.example"))
+  ));
+  assert.equal(
+    isEmsileVideoAvailable(
+      { ...emsileVideos[0], contentStatus: "available" },
+      "https://media.example/videos/emsile-02.mp4"
+    ),
+    true
+  );
   assert.equal(
     getEmsileVideoUrl("emsile-1", "https://media.example"),
     "https://media.example/videos/emsile-02.mp4"

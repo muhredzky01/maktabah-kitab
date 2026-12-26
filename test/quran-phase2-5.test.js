@@ -1,14 +1,12 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { mountQuranBookmarks } from "../src/quran/bookmarksView.js";
 import { mountQuranCompare } from "../src/quran/compareView.js";
 import { parseQuranRoute } from "../src/quran/domain.js";
 import { getJuzSurahEntries, mountQuranJuz } from "../src/quran/juzView.js";
 import {
   changeReaderPreference,
   findJuzForSurah,
-  formatAyahCopyText,
   getReaderPreferences
 } from "../src/quran/reader.js";
 import { mountQuranSearch } from "../src/quran/searchView.js";
@@ -139,10 +137,7 @@ const chapters = [
   { id: 3, name_latin: "Ali 'Imran", name_arabic: "آل عمران" }
 ];
 
-test("reader preferences cover reading modes and ignore retired audio settings", () => {
-  assert.equal(getReaderPreferences({ mode: "translation" }).mode, "translation");
-  assert.equal(getReaderPreferences({ mode: "translation" }).showTranslation, true);
-  assert.equal(getReaderPreferences({ mode: "unknown" }).mode, "verse");
+test("reader preferences retain only text sizes and ignore retired settings", () => {
   assert.deepEqual(getReaderPreferences({
     autoScroll: true,
     speed: 1.5,
@@ -150,36 +145,12 @@ test("reader preferences cover reading modes and ignore retired audio settings",
     reciterId: 7
   }), {
     arabSize: "M",
-    transSize: "M",
-    showTranslation: true,
-    mode: "verse"
+    transSize: "M"
   });
 
-  const arabic = changeReaderPreference(getReaderPreferences({}), "mode", "arabic");
-  assert.equal(arabic.mode, "arabic");
-  assert.equal(arabic.showTranslation, false);
-
-  assert.deepEqual(changeReaderPreference(arabic, "speed", 1.5), arabic);
-});
-
-test("copy text only ever uses text already provided for the verse", () => {
-  const verse = {
-    key: "2:255",
-    chapterId: 2,
-    ayah: 255,
-    arabic: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ",
-    translations: [{ text: "Allah, tidak ada tuhan selain Dia." }]
-  };
-  const chapter = { id: 2, name_latin: "Al-Baqarah" };
-
-  assert.equal(formatAyahCopyText(verse, chapter, "arabic"), verse.arabic);
-  assert.equal(
-    formatAyahCopyText(verse, chapter, "translation"),
-    `Allah, tidak ada tuhan selain Dia.\n\nQS. Al-Baqarah 2:255`
-  );
-  assert.match(formatAyahCopyText(verse, chapter, "full"), /QS\. Al-Baqarah 2:255/u);
-  assert.equal(formatAyahCopyText({ ...verse, arabic: undefined }, chapter, "full"), "");
-  assert.equal(formatAyahCopyText(verse, chapter, "html"), "");
+  const sizes = changeReaderPreference(getReaderPreferences({}), "arabSize", "L");
+  assert.deepEqual(sizes, { arabSize: "L", transSize: "M" });
+  assert.deepEqual(changeReaderPreference(sizes, "speed", 1.5), sizes);
 });
 
 test("juz helpers read provider verse mappings verbatim", () => {
@@ -263,67 +234,6 @@ test("guest storage rejects malformed local extensions without throwing", () => 
   assert.equal(store.readTarget(), null);
   // Invalid target data is reported; per-entry filtering is silent by design.
   assert.ok(errors.length >= 1);
-});
-
-test("bookmarks view lists stored references, links to the reader and never renders verse text", async () => {
-  const document = createTestDocument();
-  const root = document.createElement("main");
-  const removed = [];
-  const renamed = [];
-  const targets = [];
-
-  mountQuranBookmarks({
-    root,
-    chapters,
-    bookmarks: [
-      { key: "2:255", ts: "t", label: "Ayat Kursi" },
-      { key: "3:7", ts: "t" }
-    ],
-    target: { dailyVerses: 10 },
-    progress: { verses: 4 },
-    pinnedKeys: ["2:255", "3:7", "bad"],
-    translate,
-    formatNumber: String,
-    onRemove: (key) => removed.push(key),
-    onRename: (key, label) => renamed.push([key, label]),
-    onSetTarget: (value) => targets.push(value),
-    loadSnippet: async (key) => (key === "2:255" ? "Snippet from API" : "")
-  });
-  await new Promise((resolve) => setImmediate(resolve));
-
-  const links = collectByClass(root, "quran-bookmark-link");
-  assert.equal(links.length, 2);
-  assert.equal(links[0].attributes.href, "/quran/surah/2/255");
-  assert.equal(links[0].textContent, "Al-Baqarah · 2:255");
-  assert.equal(findByClass(root, "quran-target-progress").textContent, "4 of 10 verses");
-  assert.equal(findByClass(root, "quran-bookmark-snippet").textContent, "Snippet from API");
-  assert.equal(
-    findByClass(root, "quran-bookmarks-compare-link")?.attributes.href,
-    "/quran/compare?a=2%3A255&b=3%3A7"
-  );
-
-  const label = findByClass(root, "quran-bookmark-label");
-  label.value = "Baru";
-  label.dispatch("change");
-  assert.deepEqual(renamed, [["2:255", "Baru"]]);
-
-  const targetInput = findByClass(root, "quran-target-input");
-  assert.equal(targetInput.value, "10");
-  targetInput.value = "25";
-  findByClass(root, "quran-target-form").dispatch("submit");
-  assert.deepEqual(targets, [25]);
-
-  collectByClass(root, "quran-bookmark-remove")[0].dispatch("click");
-  assert.deepEqual(removed, ["2:255"]);
-});
-
-test("bookmarks view reports an honest empty state", () => {
-  const document = createTestDocument();
-  const root = document.createElement("main");
-  mountQuranBookmarks({ root, chapters, bookmarks: [], translate, formatNumber: String });
-  assert.equal(findByClass(root, "quran-bookmarks-empty").textContent, "No bookmarks yet");
-  assert.equal(findByClass(root, "quran-bookmark-item"), null);
-  assert.equal(findByClass(root, "quran-bookmarks-compare-link"), null);
 });
 
 test("juz view renders provider ranges and links to the first verse", () => {

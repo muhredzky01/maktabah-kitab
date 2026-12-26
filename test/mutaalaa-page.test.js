@@ -65,6 +65,7 @@ test("Mutaalaa bridge adds one catalog menu and encodes search handoff", async (
   assert.ok(existsSync(bridgeStyleUrl), "Mutaalaa catalog menu styles are missing");
   const bridge = await readFile(bridgeUrl, "utf8");
   const observers = [];
+  const documentListeners = [];
   let headerTools = null;
   const assignedUrls = [];
 
@@ -101,6 +102,9 @@ test("Mutaalaa bridge adds one catalog menu and encodes search handoff", async (
 
   const document = {
     documentElement: {},
+    addEventListener(type, handler, options) {
+      documentListeners.push({ type, handler, options });
+    },
     querySelectorAll() {
       return [];
     },
@@ -137,6 +141,9 @@ test("Mutaalaa bridge adds one catalog menu and encodes search handoff", async (
     }
   });
   assert.equal(observers.length, 1);
+  assert.equal(documentListeners.length, 1);
+  assert.equal(documentListeners[0].type, "click");
+  assert.equal(documentListeners[0].options, true);
   assert.equal(headerTools, null);
 
   headerTools = {

@@ -1,13 +1,3 @@
-import catalog from "./books.json" with { type: "json" };
-import localKitapCatalog from "./kumpulanKitap.json" with { type: "json" };
-import { curateCatalogBooks } from "./catalogTaxonomy.js";
+import books from "./catalogReference.json" with { type: "json" };
 
-const localBooks = localKitapCatalog.map((book) => {
-  const { outline, outlineSource, ...metadata } = book;
-  return {
-    ...metadata,
-    ...(Array.isArray(outline) && outline.length ? { outlineAvailable: true } : {})
-  };
-});
-
-export const books = [...curateCatalogBooks(catalog), ...localBooks];
+export { books };

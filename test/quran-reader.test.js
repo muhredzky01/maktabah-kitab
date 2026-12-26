@@ -10,6 +10,7 @@ import {
   mergeVersePages,
   normalizeVerse,
   normalizeVersePage,
+  shouldRenderBasmalah,
   shouldShowBasmalah,
   mountQuranReader
 } from "../src/quran/reader.js";
@@ -80,12 +81,40 @@ test("Basmalah is a header line except for Al-Fatihah and At-Tawbah", () => {
   assert.equal(shouldShowBasmalah(null), false);
 });
 
-test("reader preferences normalize to supported sizes and modes", () => {
+test("a rendered surah header adds one basmalah only when the first verse lacks it", () => {
+  const basmalah = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+  for (let id = 2; id <= 114; id += 1) {
+    const chapter = { id, bismillah_pre: id !== 9 };
+    const firstVerse = {
+      chapterId: id,
+      ayah: 1,
+      arabic: "الم"
+    };
+    assert.equal(
+      shouldRenderBasmalah(chapter, basmalah, [firstVerse]),
+      id !== 9,
+      `surah ${id}`
+    );
+  }
+
+  assert.equal(shouldRenderBasmalah({ id: 1, bismillah_pre: true }, basmalah, [
+    { chapterId: 1, ayah: 1, arabic: basmalah }
+  ]), false);
+  assert.equal(shouldRenderBasmalah({ id: 9, bismillah_pre: true }, basmalah, [
+    { chapterId: 9, ayah: 1, arabic: "التوبة" }
+  ]), false);
+  assert.equal(shouldRenderBasmalah({ id: 2, bismillah_pre: true }, basmalah, [
+    { chapterId: 2, ayah: 1, arabic: `${basmalah} الم` }
+  ]), false);
+  assert.equal(shouldRenderBasmalah({ id: 2, bismillah_pre: true }, basmalah, [
+    { chapterId: 2, ayah: 21, arabic: "يَا أَيُّهَا النَّاسُ" }
+  ]), false);
+});
+
+test("reader preferences expose only Arabic and translation text sizes", () => {
   assert.deepEqual(getReaderPreferences({}), {
     arabSize: "M",
-    transSize: "M",
-    showTranslation: true,
-    mode: "verse"
+    transSize: "M"
   });
   assert.deepEqual(getReaderPreferences({
     arabSize: "XL",
@@ -94,18 +123,17 @@ test("reader preferences normalize to supported sizes and modes", () => {
     mode: "arabic"
   }), {
     arabSize: "XL",
-    transSize: "L",
-    showTranslation: false,
-    mode: "arabic"
+    transSize: "L"
   });
   assert.equal(getReaderPreferences({ arabSize: "XXL" }).arabSize, "M");
-
-  const arabicOnly = changeReaderPreference(getReaderPreferences({}), "showTranslation", false);
-  assert.equal(arabicOnly.showTranslation, false);
-  assert.equal(arabicOnly.mode, "arabic");
-
-  const restored = changeReaderPreference(arabicOnly, "mode", "verse");
-  assert.equal(restored.showTranslation, true);
+  assert.deepEqual(
+    changeReaderPreference(getReaderPreferences({}), "arabSize", "XL"),
+    { arabSize: "XL", transSize: "M" }
+  );
+  assert.deepEqual(
+    changeReaderPreference(getReaderPreferences({}), "mode", "arabic"),
+    { arabSize: "M", transSize: "M" }
+  );
 });
 
 test("last-read persistence is debounced and keeps only stable references", () => {
@@ -164,8 +192,7 @@ test("storage failures do not break reading and are reported once", () => {
   assert.deepEqual(errors, ["blocked"]);
 });
 
-test("reader UI supports bookmark toggling and Study Mode", () => {
-  const listeners = {};
+test("reader omits retired verse actions and keeps page navigation and settings", () => {
   function createElement(tagName) {
     const elListeners = {};
     return {
@@ -221,48 +248,42 @@ test("reader UI supports bookmark toggling and Study Mode", () => {
     }
   };
   const root = createElement("div");
-
-  let toggledBookmarkKey = null;
-
   const reader = mountQuranReader({
     root,
-    chapter: { id: 1, name_latin: "Al-Fatihah", verses_count: 7 },
-    verses: [
-      {
-        key: "1:1",
-        chapterId: 1,
-        ayah: 1,
-        arabic: "بِسْمِ اللَّهِ",
-        translations: [{ text: "Dengan nama Allah" }]
-      }
-    ],
-    status: "ready",
-    bookmarkedKeys: new Set(["1:1"]),
-    onToggleBookmark: (key) => { toggledBookmarkKey = key; }
+    chapter: { id: 2, name_latin: "Al-Baqarah", verses_count: 286 },
+    routeAyah: 3,
+    verses: Array.from({ length: 21 }, (_, index) => ({
+      key: `2:${index + 1}`,
+      chapterId: 2,
+      ayah: index + 1,
+      arabic: index === 0 ? "بِسْمِ اللَّهِ" : `text-${index + 1}`,
+      translations: [{ text: `translation-${index + 1}` }]
+    })),
+    status: "ready"
   });
 
   assert.ok(reader);
 
-  // Study Mode opens from the ayah reference and closes with Escape.
   function collect(node, className, out = []) {
     if (node.className?.split(/\s+/u).includes(className)) out.push(node);
     for (const child of node.children || []) collect(child, className, out);
     return out;
   }
-  const study = collect(root, "quran-study")[0];
-  const reference = collect(root, "quran-ayah-reference")[0];
-  assert.ok(study);
-  assert.ok(reference);
-  assert.equal(study.hidden, true);
-  reference.dispatch("click");
-  assert.equal(study.hidden, false);
-  const tafsirTab = collect(root, "quran-study-tab")
-    .find((button) => button.dataset.tab === "tafsir");
-  tafsirTab.dispatch("click");
-  const tafsirLink = collect(root, "quran-study-tafsir-link")[0];
-  assert.equal(tafsirLink?.getAttribute("href"), "/quran/tafsir");
-  study.dispatch("keydown", { key: "Escape", preventDefault() {} });
-  assert.equal(study.hidden, true);
+  for (const retiredClass of [
+    "quran-study",
+    "quran-ayah-menu",
+    "quran-ayah-bookmark-button",
+    "quran-ayah-pin-button",
+    "quran-ayah-copy-arabic",
+    "quran-ayah-copy-translation",
+    "quran-ayah-copy-full",
+    "quran-ayah-share",
+    "quran-ayah-note-button"
+  ]) {
+    assert.equal(collect(root, retiredClass).length, 0, `${retiredClass} is retired`);
+  }
+  assert.equal(collect(root, "quran-ayah-arabic").length, 20);
+  assert.equal(collect(root, "quran-ayah-translation").length, 20);
 
   const settings = collect(root, "quran-reader-settings")[0];
   const settingsClose = collect(root, "quran-reader-settings-close")[0];
@@ -274,10 +295,24 @@ test("reader UI supports bookmark toggling and Study Mode", () => {
   settingsClose.dispatch("click");
   assert.equal(settings.hidden, true);
   assert.equal(settingsTrigger.getAttribute("aria-expanded"), "false");
+  assert.equal(collect(root, "quran-reader-mode").length, 0);
+  assert.equal(collect(root, "quran-reader-translation-toggle").length, 0);
+  assert.equal(collect(root, "quran-size-stepper").length, 2);
+
+  const readingStart = collect(root, "quran-reader-start")[0];
+  const previousVerse = collect(root, "quran-reader-prev-verse")[0];
+  const pageNext = collect(root, "quran-reader-page-next")[0];
+  let firstVerse = collect(root, "quran-ayah")[0];
+  assert.equal(readingStart.textContent, "quran.reader.start");
+  assert.equal(readingStart.getAttribute("href"), "/quran/surah/2/1");
+  assert.equal(previousVerse.getAttribute("href"), "/quran/surah/2/2");
+  pageNext.dispatch("click");
+  firstVerse = collect(root, "quran-ayah")[0];
+  assert.equal(firstVerse.getAttribute("data-verse-key"), "2:21");
+  assert.equal(previousVerse.getAttribute("href"), "/quran/surah/2/20");
 
   const pageNav = collect(root, "quran-reader-page-nav")[0];
   const pagePrevious = collect(root, "quran-reader-page-previous")[0];
-  const pageNext = collect(root, "quran-reader-page-next")[0];
   assert.ok(pageNav, "reader needs explicit page navigation");
   assert.ok(pagePrevious);
   assert.ok(pageNext);

@@ -68,7 +68,7 @@ export function parseQuranRoute(path) {
     return { type: "mushaf", page: rawPage };
   }
   if (parts.length === 2 && parts[1] === "bookmarks") {
-    return { type: "bookmarks" };
+    return { type: "redirect", url: "/quran" };
   }
   if (parts.length === 2 && parts[1] === "tafsir") {
     const sourceId = url.searchParams.get("source") ?? "ibn-kathir";

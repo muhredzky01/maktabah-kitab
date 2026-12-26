@@ -1,10 +1,6 @@
-import catalogUrl from "./books.json?url";
-import localKitapCatalogUrl from "./kumpulanKitap.json?url";
-import { loadCatalogBooksFromUrls } from "./catalogLoader.js";
+import catalogUrl from "./catalogReference.json?url";
+import { loadCatalogBooksFromUrl } from "./catalogLoader.js";
 
 export function loadCatalogBooks() {
-  return loadCatalogBooksFromUrls({
-    catalogUrl,
-    localKitapUrl: localKitapCatalogUrl
-  });
+  return loadCatalogBooksFromUrl({ catalogUrl });
 }

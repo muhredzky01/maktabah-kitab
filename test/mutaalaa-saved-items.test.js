@@ -18,16 +18,31 @@ test("Mutaalaa bridge saves a kitab and opens it from its saved-item hash", asyn
     })
   );
   const card = createNode("article");
+  card.className = "book-card neu-card-interactive";
   card.setAttribute("data-book-id", "quduri");
-  card.click = () => {
-    card.clicked = true;
+  card.setAttribute("role", "button");
+  card.setAttribute("tabindex", "0");
+  card.setAttribute("aria-label", "Muhtasarü'l-Kudûrî");
+  const cardBody = createNode("span");
+  const bookTitle = createNode("h3");
+  bookTitle.className = "book-title";
+  bookTitle.textContent = "Muhtasarü'l-Kudûrî";
+  const startButton = createNode("button");
+  startButton.className = "neu-button-primary";
+  startButton.click = () => {
+    startButton.clicked = true;
   };
+  card.append(cardBody, bookTitle, startButton);
   const cards = [card];
   const grid = createNode("div");
   grid.append(card);
   const headerTools = createNode("div");
+  const documentListeners = new Map();
   const document = {
     documentElement: { lang: "tr" },
+    addEventListener(type, handler, options) {
+      documentListeners.set(type, { handler, options });
+    },
     querySelector(selector) {
       if (selector === "#header-bar .header-tools") return headerTools;
       if (selector === '.book-card[data-book-id="quduri"]') return card;
@@ -65,12 +80,47 @@ test("Mutaalaa bridge saves a kitab and opens it from its saved-item hash", asyn
 
   vm.runInNewContext(bridge, {
     document,
+    WeakSet,
     MutationObserver,
     URL,
     URLSearchParams,
     window,
     console
   });
+
+  assert.equal(card.attributes.role, undefined);
+  assert.equal(card.attributes.tabindex, undefined);
+  assert.equal(card.attributes["aria-label"], undefined);
+  assert.equal(card.classList.contains("neu-card-interactive"), false);
+  const clickGuard = documentListeners.get("click");
+  assert.equal(clickGuard.options, true);
+  const backgroundClick = {
+    target: cardBody,
+    stopped: false,
+    stopPropagation() {
+      this.stopped = true;
+    }
+  };
+  clickGuard.handler(backgroundClick);
+  assert.equal(backgroundClick.stopped, true);
+  const actionClick = {
+    target: startButton,
+    stopped: false,
+    stopPropagation() {
+      this.stopped = true;
+    }
+  };
+  clickGuard.handler(actionClick);
+  assert.equal(actionClick.stopped, false);
+  const enterKey = {
+    key: "Enter",
+    stopped: false,
+    stopPropagation() {
+      this.stopped = true;
+    }
+  };
+  startButton.listeners.keydown(enterKey);
+  assert.equal(enterKey.stopped, true);
 
   const saveButton = findNode(grid, "maktabah-saved-book-toggle");
   assert.ok(saveButton, "expected a save control on the Quduri book card");
@@ -91,13 +141,13 @@ test("Mutaalaa bridge saves a kitab and opens it from its saved-item hash", asyn
 
   window.location.hash = "#quduri";
   observers[0].callback();
-  assert.equal(card.clicked, true);
+  assert.equal(startButton.clicked, true);
   assert.equal(window.location.hash, "");
 });
 
 function createNode(tagName) {
   const node = {
-    tagName,
+    tagName: tagName.toUpperCase(),
     children: [],
     attributes: {},
     listeners: {},
@@ -106,10 +156,19 @@ function createNode(tagName) {
       contains(className) {
         return this.owner.className?.split(/\s+/u).includes(className) ?? false;
       },
+      remove(className) {
+        this.owner.className = (this.owner.className || "")
+          .split(/\s+/u)
+          .filter((value) => value && value !== className)
+          .join(" ");
+      },
       owner: null
     },
     setAttribute(name, value) {
       this.attributes[name] = value;
+    },
+    removeAttribute(name) {
+      delete this.attributes[name];
     },
     getAttribute(name) {
       return this.attributes[name] ?? null;
@@ -143,6 +202,17 @@ function createNode(tagName) {
     querySelector(selector) {
       const className = selector.slice(1);
       return findNode(this, className);
+    },
+    closest(selector) {
+      if (selector === ".book-card[data-book-id]") {
+        if (this.classList.contains("book-card")) return this;
+        return this.parentElement?.closest(selector) ?? null;
+      }
+      if (selector === "button, a, input, select, textarea") {
+        if (["BUTTON", "A", "INPUT", "SELECT", "TEXTAREA"].includes(this.tagName)) return this;
+        return this.parentElement?.closest(selector) ?? null;
+      }
+      return null;
     }
   };
   node.classList.owner = node;

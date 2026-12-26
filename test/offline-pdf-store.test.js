@@ -49,19 +49,17 @@ test("offline PDF registry includes supported cloud books and Mektubat, never Dr
     mektubatMediaBaseUrl: "https://media.example"
   });
 
-  assert.equal(sources.length, 787);
-  assert.equal(sources.filter(({ id }) => id.startsWith("local-")).length, 308);
+  assert.equal(sources.length, 578);
+  assert.equal(sources.filter(({ id }) => id.startsWith("local-")).length, 99);
   assert.equal(sources.filter(({ id }) => id.startsWith("mektubat:")).length, 479);
   assert.equal(new Set(sources.map(({ id }) => id)).size, sources.length);
   assert.ok(sources.every(({ url }) => url.startsWith("https://")));
   assert.ok(sources.every(({ url }) => !url.includes("drive.google.com")));
 
-  const catalogBook = sources.find(({ id }) => id === "local-fc794bda0c02214aa811");
-  assert.equal(
-    catalogBook.url,
-    "https://maktabah-kitab-media-third.maktabahkitab.workers.dev/kumpulan-kitab/fc794bda0c02214aa811.pdf"
-  );
-  assert.equal(catalogBook.fileName, "Ahter-i Kebir.pdf");
+  const firstCatalogBook = books.find(({ mediaKey }) => mediaKey);
+  const catalogBook = sources.find(({ id }) => id === firstCatalogBook.id);
+  assert.equal(catalogBook.url, firstCatalogBook.previewUrl);
+  assert.equal(catalogBook.fileName, firstCatalogBook.fileName);
 
   const mektubatPdf = sources.find(({ id }) =>
     id === "mektubat:mektubat-kirk-mana/cilt-1/0001.pdf"
@@ -90,7 +88,7 @@ test("offline PDF registry rejects catalog URLs that do not match their media ke
   });
 
   assert.equal(sources.some(({ id }) => id === firstCloudBook.id), false);
-  assert.equal(sources.length, 786);
+  assert.equal(sources.length, 577);
 });
 
 test("offline PDF store persists a complete response and reports progress", async () => {

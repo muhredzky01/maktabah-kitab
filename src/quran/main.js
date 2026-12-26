@@ -3,18 +3,17 @@ import {
   translate as defaultTranslate
 } from "../i18n.js";
 import { createQuranDataClient } from "./data.js";
-import { mountQuranBookmarks } from "./bookmarksView.js";
 import { mountQuranCatalog } from "./catalogView.js";
 import { mountQuranCompare } from "./compareView.js";
 import { mountQuranJuz } from "./juzView.js";
 import { parseQuranReference, parseQuranRoute } from "./domain.js";
 import {
   createLastReadRecorder,
-  formatAyahCopyText,
   limitInitialVerses,
   MAX_VERSE_PAGES,
   mergeVersePages,
   mountQuranReader,
+  shouldRenderBasmalah,
   shouldShowBasmalah,
   VERSE_PAGE_SIZE
 } from "./reader.js";
@@ -183,28 +182,8 @@ export function mountQuran({
     content.replaceChildren();
   }
 
-  function readBookmarks() {
-    return safeCall(() => store.readBookmarks?.(), []);
-  }
-
   function readSettings() {
     return safeCall(() => store.readSettings?.(), {});
-  }
-
-  function readNotes() {
-    return safeCall(() => store.readNotes?.(), {});
-  }
-
-  function readPinned() {
-    return safeCall(() => store.readPinned?.(), []);
-  }
-
-  function readProgress() {
-    return safeCall(() => store.readProgress?.(), { date: "", verses: 0 });
-  }
-
-  function readTarget() {
-    return safeCall(() => store.readTarget?.(), null);
   }
 
   function readSearchHistory() {
@@ -481,59 +460,6 @@ export function mountQuran({
     content.append(section);
   }
 
-  function renderBookmarks() {
-    setDocumentMeta(
-      `${translate("quran.bookmarks.title")} — Maktabah Kitab`,
-      translate("quran.bookmarks.description")
-    );
-    renderLoading();
-    const bookmarks = readBookmarks();
-    const target = readTarget();
-    const progress = readProgress();
-
-    const build = (chapters) => {
-      clearRoot();
-      currentController = mountQuranBookmarks({
-        root: content,
-        chapters,
-        bookmarks,
-        pinnedKeys: readPinned(),
-        target,
-        progress,
-        translate,
-        formatNumber,
-        onRemove(key) {
-          safeCall(() => store.removeBookmark?.(key), false);
-        },
-        onRename(key, label) {
-          safeCall(() => store.renameBookmark?.(key, label), false);
-        },
-        onSetTarget(value) {
-          try {
-            store.writeTarget?.(value);
-          } catch {
-            return;
-          }
-          renderBookmarks();
-        },
-        loadSnippet: fetchVerseSnippet
-      });
-    };
-
-    ensureChapters()
-      .then(build)
-      .catch(() => build([]));
-  }
-
-  async function fetchVerseSnippet(key) {
-    const reference = parseQuranReference(String(key).replace(":", ":"));
-    if (!reference?.ayah) return "";
-    const page = Math.floor((reference.ayah - 1) / VERSE_PAGE_SIZE) + 1;
-    const verses = await cachedVersePage(reference.surah, page);
-    const verse = verses.find((entry) => entry.key === key);
-    return verse?.translations?.[0]?.text ?? "";
-  }
-
   function renderJuzView(route) {
     setDocumentMeta(
       `${translate("quran.juz.title", { number: formatNumber(route.juz) })} — Maktabah Kitab`,
@@ -722,12 +648,6 @@ export function mountQuran({
     content.append(section);
   }
 
-  async function copyText(text) {
-    const clipboard = globalThis.navigator?.clipboard;
-    if (!clipboard?.writeText) throw new Error("Clipboard unavailable");
-    await clipboard.writeText(text);
-  }
-
   async function renderMushafView(route) {
     setDocumentMeta(
       `${translate("quran.mushaf.title")} — Maktabah Kitab`,
@@ -793,13 +713,15 @@ export function mountQuran({
       const maxPage = total === null
         ? MAX_VERSE_PAGES
         : Math.min(Math.ceil(total / VERSE_PAGE_SIZE), MAX_VERSE_PAGES);
-      // Deep links (bookmarks, QUR-012) open the page that actually contains the
-      // verse instead of silently landing on verse 1 of the surah.
+      // Deep links open the page that actually contains the requested verse.
       const startPage = Number.isInteger(ayah)
         ? Math.min(Math.floor((ayah - 1) / VERSE_PAGE_SIZE) + 1, maxPage)
         : 1;
-      const basmalah = await resolveBasmalah(chapter);
       verses = limitInitialVerses(await cachedVersePage(surah, startPage));
+      const basmalahText = await resolveBasmalah(chapter);
+      const basmalah = shouldRenderBasmalah(chapter, basmalahText, verses)
+        ? basmalahText
+        : "";
       let page = startPage;
       let hasMore = page < maxPage;
 
@@ -818,43 +740,9 @@ export function mountQuran({
         basmalah,
         hasMore,
         juzs,
-        bookmarkedKeys: new Set(readBookmarks().map((bookmark) => bookmark.key)),
-        pinnedKeys: new Set(readPinned()),
-        notes: readNotes(),
         translate,
         formatNumber,
         onRetry: () => renderReader({ surah, ayah }),
-        onToggleBookmark(key) {
-          if (safeCall(() => store.isBookmarked?.(key), false)) {
-            safeCall(() => store.removeBookmark?.(key), false);
-          } else {
-            safeCall(() => store.addBookmark?.(key), false);
-          }
-          reader.refresh({
-            bookmarkedKeys: new Set(readBookmarks().map((bookmark) => bookmark.key))
-          });
-        },
-        onTogglePin(key) {
-          safeCall(() => store.togglePin?.(key), false);
-          reader.refresh({ pinnedKeys: new Set(readPinned()) });
-        },
-        onSaveNote(key, body) {
-          store.saveNote?.(key, body);
-          reader.refresh({ notes: readNotes() });
-        },
-        onCopy(verse, kind) {
-          const text = formatAyahCopyText(verse, chapter, kind);
-          copyText(text)
-            .then(() => reader.announce?.(translate("quran.copy.done")))
-            .catch(() => reader.announce?.(translate("quran.copy.failed")));
-        },
-        onShare(verse) {
-          shareVerse(verse, chapter)
-            .then((result) => {
-              if (result === "copied") reader.announce?.(translate("quran.share.copied"));
-            })
-            .catch(() => reader.announce?.(translate("quran.copy.failed")));
-        },
         onSettingsChange(updatedPrefs) {
           safeCall(() => store.writeSettings?.(updatedPrefs), false);
         },
@@ -933,28 +821,6 @@ export function mountQuran({
     }
   }
 
-  async function shareVerse(verse, chapter) {
-    const reference = formatAyahCopyText(verse, chapter, "translation");
-    const origin = globalThis.location?.origin ?? "";
-    const url = `${origin}/quran/surah/${verse.chapterId}/${verse.ayah}`;
-    const navigatorImpl = globalThis.navigator;
-    if (typeof navigatorImpl?.share === "function") {
-      try {
-        await navigatorImpl.share({
-          title: `${chapter?.name_latin ?? ""} ${verse.key}`.trim(),
-          text: reference,
-          url
-        });
-        return "shared";
-      } catch (error) {
-        if (error?.name === "AbortError") return "cancelled";
-        throw error;
-      }
-    }
-    await copyText(url);
-    return "copied";
-  }
-
   async function renderRoute() {
     const route = parseQuranRoute(currentPath);
     if (route.type === "redirect") {
@@ -965,10 +831,6 @@ export function mountQuran({
     }
     if (route.type === "catalog") {
       renderCatalog();
-      return;
-    }
-    if (route.type === "bookmarks") {
-      renderBookmarks();
       return;
     }
     if (route.type === "search") {

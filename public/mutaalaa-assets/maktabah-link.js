@@ -1,6 +1,14 @@
 (() => {
   const savedItemsKey = "maktabah-saved-items-v1";
   const kitapIds = new Set(["quduri", "talhis", "kafiye", "menar", "akaid", "maksud"]);
+  const preparedStartButtons = new WeakSet();
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    const card = target?.closest?.(".book-card[data-book-id]");
+    if (!card || target.closest?.("button, a, input, select, textarea")) return;
+    event.stopPropagation();
+  }, true);
 
   function readSavedItems() {
     const saved = window.localStorage.getItem(savedItemsKey);
@@ -57,6 +65,18 @@
       const bookId = card.getAttribute("data-book-id");
       if (!kitapIds.has(bookId) || !card.parentElement) continue;
 
+      card.removeAttribute("role");
+      card.removeAttribute("tabindex");
+      card.removeAttribute("aria-label");
+      card.classList.remove("neu-card-interactive");
+      const startButton = card.querySelector(".neu-button-primary");
+      if (startButton && !preparedStartButtons.has(startButton)) {
+        startButton.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") event.stopPropagation();
+        });
+        preparedStartButtons.add(startButton);
+      }
+
       let wrapper = card.parentElement;
       if (!wrapper.classList.contains("maktabah-book-card-wrap")) {
         const parent = wrapper;
@@ -80,7 +100,9 @@
         continue;
       }
 
-      const title = card.getAttribute("aria-label") || bookId;
+      const title = card.querySelector(".book-title")?.textContent.trim() ||
+        card.getAttribute("aria-label") ||
+        bookId;
       const button = document.createElement("button");
       button.className = "neu-button maktabah-saved-book-toggle";
       button.type = "button";
@@ -125,7 +147,9 @@
 
     const card = document.querySelector(`.book-card[data-book-id="${bookId}"]`);
     if (!card) return;
-    card.click();
+    const startButton = card.querySelector(".neu-button-primary");
+    if (!startButton) return;
+    startButton.click();
     window.history.replaceState(
       null,
       "",

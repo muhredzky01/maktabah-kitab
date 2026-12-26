@@ -1,52 +1,47 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { loadCatalogBooksFromUrls } from "../src/catalogLoader.js";
+import { loadCatalogBooksFromUrl } from "../src/catalogLoader.js";
 
-test("catalog loader fetches both catalogs and preserves reviewed local outlines", async () => {
-  const requestedUrls = [];
-  const books = await loadCatalogBooksFromUrls({
-    catalogUrl: "/books.json",
-    localKitapUrl: "/local-kitap.json",
+test("catalog loader fetches the curated catalog", async () => {
+  let requestedUrl;
+  const books = await loadCatalogBooksFromUrl({
+    catalogUrl: "/catalog.json",
     fetchImpl: async (url) => {
-      requestedUrls.push(url);
+      requestedUrl = url;
       return {
         ok: true,
-        async json() {
-          return url === "/books.json"
-            ? [{ id: "drive-book", title: "Tafsir Ibnu Katsir", category: "Tafsir", path: ["Tafsir"] }]
-            : [{
-              id: "local-book",
-              title: "Tafsir pilihan",
-              category: "Tafsir",
-              outline: [{ title: "Bab pertama", page: 1 }],
-              outlineSource: "pdf-outline"
-            }];
-        }
+        async json() { return [{ id: "book-1", title: "Tafsir Ibnu Katsir" }]; }
       };
     }
   });
 
-  assert.deepEqual(new Set(requestedUrls), new Set(["/books.json", "/local-kitap.json"]));
-  assert.equal(books.length, 2);
-  assert.equal(books[0].id, "drive-book");
-  assert.equal(books[1].outlineAvailable, true);
-  assert.equal("outline" in books[1], false);
-  assert.equal("outlineSource" in books[1], false);
+  assert.equal(requestedUrl, "/catalog.json");
+  assert.deepEqual(books, [{ id: "book-1", title: "Tafsir Ibnu Katsir" }]);
 });
 
 test("catalog loader reports a failed catalog request instead of returning partial data", async () => {
   await assert.rejects(
-    loadCatalogBooksFromUrls({
-      catalogUrl: "/books.json",
-      localKitapUrl: "/local-kitap.json",
-      fetchImpl: async (url) => ({
-        ok: url !== "/local-kitap.json",
+    loadCatalogBooksFromUrl({
+      catalogUrl: "/catalog.json",
+      fetchImpl: async () => ({
+        ok: false,
         status: 503,
-        async json() {
-          return [];
-        }
+        async json() { return []; }
       })
     }),
-    /local-kitap\.json.*503/i
+    /catalog\.json.*503/i
+  );
+});
+
+test("catalog loader rejects a malformed catalog payload", async () => {
+  await assert.rejects(
+    loadCatalogBooksFromUrl({
+      catalogUrl: "/catalog.json",
+      fetchImpl: async () => ({
+        ok: true,
+        async json() { return { books: [] }; }
+      })
+    }),
+    /Katalog kitab tidak valid/
   );
 });

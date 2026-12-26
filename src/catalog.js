@@ -130,7 +130,10 @@ export function filterBooks(books, options = {}) {
   const filtered = books.filter((book) => {
     const matchesQuery = !query || getSearchMetadata(book).normalizedSearchText.includes(query);
     const matchesCategory = !options.category || book.category === options.category;
-    const matchesSubject = !options.subjectId || book.subjectId === options.subjectId;
+    const matchesSubject = !options.subjectId ||
+      (options.subjectId === "needs-review"
+        ? !book.subjectId
+        : book.subjectId === options.subjectId);
     const matchesReviewStatus = !options.needsReviewOnly || book.curationStatus === "needs-review";
     const matchesFavorites = !options.favoritesOnly || favorites.has(book.id);
     return matchesQuery && matchesCategory && matchesSubject && matchesReviewStatus && matchesFavorites;

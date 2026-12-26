@@ -6,8 +6,6 @@ import { mountQuranCatalog, QURAN_MUSHAF_PDF_URL } from "../src/quran/catalogVie
 test("Quran controls meet the shared 44px minimum touch target", async () => {
   const css = await readFile(new URL("../src/quran/quran.css", import.meta.url), "utf8");
   const interactiveSelectors = [
-    ".quran-ayah-menu-button",
-    ".quran-study-tab",
     ".quran-history-chip",
     ".quran-history-clear",
     ".quran-catalog-place-filter",
@@ -31,11 +29,41 @@ test("Quran catalog controls use the shared touch and focus treatment", async ()
   assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.quran-catalog-header-actions\s*\{[^}]*grid-column:\s*1/su);
   assert.match(css, /\.quran-catalog-tab\s*\{[^}]*min-height:\s*44px/su);
   assert.match(css, /\.quran-main :is\(button:not\(:disabled\), a\[href\]\):not\(\.quran-searchbar-clear\)\s*\{[^}]*touch-action:\s*manipulation/su);
-  assert.match(css, /\.quran-main :is\(button:not\(:disabled\), a\[href\]\):not\(\.quran-searchbar-clear\):active\s*\{[^}]*transform:\s*none/su);
-  assert.match(css, /\.quran-main :is\(button, \.quran-btn, \.quran-tafsir-card-btn\)[^}]*min-height:\s*44px/su);
-  assert.match(css, /\.quran-main :is\(button, \.quran-btn, \.quran-tafsir-card-btn\)[^}]*box-shadow:\s*none !important/su);
+  assert.match(css, /:not\(\.quran-searchbar-clear\):active\s*\{[^}]*transform:\s*translateY\(2px\)/su);
+  assert.match(css, /\.quran-main :is\(button, a\.quran-btn, \.quran-tafsir-card-btn\)[^}]*min-height:\s*44px !important/su);
+  assert.match(css, /\.quran-main \.quran-reader-back\.quran-reader-back,[\s\S]*?background:\s*var\(--q-strong\)/su);
+  assert.match(css, /:not\(\.quran-searchbar-clear\)\s*\{[^}]*box-shadow:\s*0 3px 0/su);
   assert.match(css, /\.quran-main :is\(button:not\(:disabled\), a\[href\]\):focus-visible,[\s\S]*?outline:\s*3px\s+solid\s+var\(--focus\)/su);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.quran-main :is\(button:not\(:disabled\), a\[href\]\):active\s*\{[^}]*transform:\s*none/su);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*?\.quran-main :is\(button:not\(:disabled\), a\.quran-btn:not\(\[aria-disabled="true"\]\)\):is\(:hover, :active\)\s*\{[^}]*transform:\s*none/su);
+});
+
+test("Quran catalog titles and the Mushaf back label remain fully visible", async () => {
+  const css = await readFile(new URL("../src/quran/quran.css", import.meta.url), "utf8");
+  const titleRule = css.match(/\.quran-catalog-item-title\s*\{([^}]*white-space:\s*normal[^}]*)\}/u)?.[1];
+  const arabicRules = [...css.matchAll(/\.quran-main \.quran-catalog-cover-arabic\s*\{([^}]+)\}/gu)];
+  const lastArabicRule = arabicRules.at(-1)?.[1];
+
+  assert.ok(titleRule && lastArabicRule, "expected Quran catalog title styles");
+  assert.match(titleRule, /white-space:\s*normal/u);
+  assert.doesNotMatch(titleRule, /text-overflow:\s*ellipsis|overflow:\s*hidden/u);
+  assert.match(lastArabicRule, /white-space:\s*normal/u);
+  assert.doesNotMatch(lastArabicRule, /text-overflow:\s*ellipsis|overflow:\s*hidden/u);
+  assert.doesNotMatch(css, /\.quran-mushaf-back \.quran-btn-label\s*\{[^}]*display:\s*none/u);
+  assert.doesNotMatch(css, /\.quran-catalog-search-submit \.quran-btn-label\s*\{[^}]*display:\s*none/u);
+  assert.doesNotMatch(css, /\.quran-reader-toolbar-actions \.quran-btn-label\s*\{[^}]*display:\s*none/u);
+  assert.doesNotMatch(css, /\.quran-reader-page-(?:previous|next)[^{]*\{[^}]*font-size:\s*0/u);
+  assert.doesNotMatch(css, /\.quran-mushaf-(?:previous|next) \.quran-btn-text\s*\{[^}]*display:\s*none/u);
+  assert.doesNotMatch(css, /\.quran-tafsir-(?:previous|next)\.quran-btn\s*\{[^}]*display:\s*none/u);
+  assert.doesNotMatch(css, /\.quran-settings-summary\s*\{[^}]*display:\s*none/u);
+  assert.doesNotMatch(css, /\.quran-main\s*\{[^}]*overflow-x:\s*(?:clip|hidden)/u);
+  assert.doesNotMatch(css, /\.quran-tafsir-cards-grid\s*\{[^}]*overflow:\s*hidden/u);
+  assert.match(css, /\.quran-catalog-tabs\.quran-segmented\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/su);
+  const saveButtonRule = css.match(/\.quran-main \.quran-catalog-save\.quran-btn\.quran-btn\s*\{([^}]+)\}/u)?.[1];
+  assert.ok(saveButtonRule, "expected Quran catalog save button styles");
+  assert.doesNotMatch(saveButtonRule, /font-size:\s*0/u);
+  assert.match(saveButtonRule, /min-width:\s*max-content\s*!important/u);
+  assert.match(saveButtonRule, /flex-shrink:\s*0/u);
+  assert.match(saveButtonRule, /white-space:\s*nowrap/u);
 });
 
 function createTestDocument() {
@@ -133,7 +161,6 @@ test("Quran continue card exposes a clear-reading-history action", () => {
       "quran.continue.title": "Continue",
       "quran.continue.action": "Continue",
       "quran.continue.clear": "Clear history",
-      "quran.continue.clearConfirm": "Clear?",
       "quran.openSurah": "Read",
       "quran.noResults": "No results"
     })[key] ?? key,
@@ -143,8 +170,17 @@ test("Quran continue card exposes a clear-reading-history action", () => {
 
   const clear = findByClass(root, "quran-continue-clear");
   assert.ok(clear);
-  clear.dispatch("click");
-  assert.equal(cleared, typeof globalThis.confirm === "function" ? 0 : 1);
+  const originalConfirm = globalThis.confirm;
+  globalThis.confirm = () => {
+    throw new Error("History clearing must not request confirmation.");
+  };
+  try {
+    clear.dispatch("click");
+  } finally {
+    if (originalConfirm === undefined) delete globalThis.confirm;
+    else globalThis.confirm = originalConfirm;
+  }
+  assert.equal(cleared, 1);
 });
 
 test("Quran catalog view renders provider names as text and omits absent metadata", () => {
@@ -390,4 +426,93 @@ test("Quran catalog juz entries link to the provider-backed juz overview", () =>
   assert.equal(link.attributes.href, "/quran/juz/1");
   // The juz metadata stays visible.
   assert.equal(findByClass(items[0], "quran-catalog-juz-range").textContent, "1:1-7 · 2:1-141");
+});
+
+test("Quran catalog saved-only filter updates results after an item is unsaved", () => {
+  const document = createTestDocument();
+  const root = document.createElement("main");
+  let saved = true;
+
+  mountQuranCatalog({
+    root,
+    chapters: [
+      { id: 2, name_latin: "Al-Baqarah" },
+      { id: 3, name_latin: "Aal-i-Imraan" }
+    ],
+    status: "ready",
+    promotedSurahIds: [],
+    translate: (key) => ({
+      "saved.empty": "Nothing saved yet."
+    })[key] ?? key,
+    formatNumber: String,
+    isSavedItem: (_type, id) => id === "2" && saved,
+    onToggleSaved: (_identity, nextSaved) => {
+      saved = nextSaved;
+      return true;
+    }
+  });
+
+  const savedToggle = findByClass(root, "quran-catalog-saved-toggle");
+  savedToggle.dispatch("click");
+  assert.equal(savedToggle.attributes["aria-pressed"], "true");
+  assert.deepEqual(
+    collectByClass(root, "quran-catalog-item").map((item) => item.attributes["data-surah-id"]),
+    ["2"]
+  );
+
+  findByClass(root, "quran-catalog-save").dispatch("click");
+  assert.equal(saved, false);
+  assert.equal(collectByClass(root, "quran-catalog-item").length, 0);
+  assert.equal(findByClass(root, "quran-catalog-message").textContent, "Nothing saved yet.");
+});
+
+test("Quran catalog reset restores the default catalog filters", () => {
+  const document = createTestDocument();
+  const root = document.createElement("main");
+  const view = mountQuranCatalog({
+    root,
+    chapters: [
+      { id: 2, name_latin: "Al-Baqarah", revelation_place: "madinah" },
+      { id: 3, name_latin: "Aal-i-Imraan", revelation_place: "madinah" }
+    ],
+    status: "ready",
+    tab: "revelation",
+    query: "Baqarah",
+    revelationPlace: "madinah",
+    sortDirection: "desc",
+    savedOnly: true,
+    promotedSurahIds: [],
+    translate: (key) => key,
+    formatNumber: String
+  });
+
+  findByClass(root, "quran-catalog-reset").dispatch("click");
+
+  assert.deepEqual(view.state, {
+    tab: "surah",
+    query: "",
+    revelationPlace: "all",
+    sortDirection: "asc",
+    savedOnly: false
+  });
+  assert.equal(findByClass(root, "quran-catalog-search").value, "");
+  assert.equal(findByClass(root, "quran-catalog-saved-toggle").attributes["aria-pressed"], "false");
+  assert.equal(collectByClass(root, "quran-catalog-item").length, 2);
+});
+
+test("Quran catalog shows an empty-results state when active filters match nothing", () => {
+  const document = createTestDocument();
+  const root = document.createElement("main");
+
+  mountQuranCatalog({
+    root,
+    chapters: [{ id: 2, name_latin: "Al-Baqarah" }],
+    status: "ready",
+    query: "not-a-surah",
+    promotedSurahIds: [],
+    translate: (key) => key,
+    formatNumber: String
+  });
+
+  assert.equal(findByClass(root, "quran-catalog-message").textContent, "quran.noResults");
 });
