@@ -58,6 +58,7 @@ test("Quran catalog titles and the Mushaf back label remain fully visible", asyn
   assert.doesNotMatch(css, /\.quran-main\s*\{[^}]*overflow-x:\s*(?:clip|hidden)/u);
   assert.doesNotMatch(css, /\.quran-tafsir-cards-grid\s*\{[^}]*overflow:\s*hidden/u);
   assert.match(css, /\.quran-catalog-tabs\.quran-segmented\s*\{[^}]*display:\s*grid[^}]*grid-template-columns:\s*repeat\(2, minmax\(0, 1fr\)\)/su);
+  assert.match(css, /@media \(max-width:\s*480px\)[\s\S]*\.quran-main \.quran-mushaf-previous,[\s\S]*\.quran-main \.quran-mushaf-next\s*\{[^}]*min-height:\s*44px[^}]*white-space:\s*normal[^}]*overflow-wrap:\s*anywhere/su);
   const saveButtonRule = css.match(/\.quran-main \.quran-catalog-save\.quran-btn\.quran-btn\s*\{([^}]+)\}/u)?.[1];
   assert.ok(saveButtonRule, "expected Quran catalog save button styles");
   assert.doesNotMatch(saveButtonRule, /font-size:\s*0/u);
