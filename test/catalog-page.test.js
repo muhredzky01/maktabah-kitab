@@ -197,7 +197,8 @@ test("book cover artwork preserves full titles in normalized portrait covers", a
   assert.match(styles, /\.catalog-book-cover\s*\{[^}]*container-type:\s*inline-size/su);
   const titleStyles = styles.match(/\.catalog-book-cover-title\s*\{([^}]+)\}/u)?.[1];
   assert.ok(titleStyles, "expected visible cover title styles");
-  assert.doesNotMatch(titleStyles, /line-clamp|max-height:\s*\d|overflow:\s*hidden|text-overflow/u);
+  assert.match(titleStyles, /(?:-webkit-line-clamp:\s*3|line-clamp:\s*3)/u);
+  assert.match(titleStyles, /overflow:\s*hidden/u);
   assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*overflow-wrap:\s*anywhere/su);
   assert.match(styles, /\.catalog-book-cover-title\s*\{[^}]*text-wrap:\s*balance/su);
   assert.doesNotMatch(styles, /\.catalog-book-cover\.has-long-title \.catalog-book-cover-tag\s*\{\s*display:\s*none;\s*\}/u);

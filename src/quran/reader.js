@@ -3,6 +3,7 @@ import {
   footnoteForIndex,
   splitTranslationFootnotes
 } from "./footnotes.js";
+import { getMushafSurahPage } from "./mushafPage.js";
 
 export const VERSE_PAGE_SIZE = 20;
 export const MAX_VERSE_PAGES = 15;
@@ -440,7 +441,15 @@ export function mountQuranReader({
     "a",
     "quran-reader-mushaf-link quran-btn quran-btn-primary quran-btn-lite"
   );
-  mushafLink.setAttribute("href", "/quran/mushaf");
+  mushafLink.setAttribute(
+    "href",
+    `/quran/mushaf?page=${getMushafSurahPage([], chapter?.id)}&mode=mushaf`
+  );
+  mushafLink.addEventListener("click", () => {
+    try {
+      globalThis.localStorage?.setItem("quranViewMode", "MUSHAF");
+    } catch {}
+  });
   mushafLink.setAttribute("aria-label", translate("quran.mushaf.openPage"));
   mushafLink.setAttribute("title", translate("quran.mushaf.openPage"));
   appendReaderIcon(document, mushafLink, READER_ICONS.book);
@@ -510,7 +519,7 @@ export function mountQuranReader({
       document,
       "button",
       "quran-size-step quran-size-step-down",
-      "A-"
+      "−"
     );
     decrease.type = "button";
     decrease.setAttribute("aria-label", translate("quran.settings.decrease"));
@@ -521,7 +530,7 @@ export function mountQuranReader({
       document,
       "button",
       "quran-size-step quran-size-step-up",
-      "A+"
+      "+"
     );
     increase.type = "button";
     increase.setAttribute("aria-label", translate("quran.settings.increase"));

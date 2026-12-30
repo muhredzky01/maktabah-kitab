@@ -37,7 +37,7 @@ for ($index = 0; $index -lt $files.Count; $index++) {
   $lessonNumber = $index + 1
   $objectKey = "videos/emsile-{0:D2}.mp4" -f $lessonNumber
   Write-Output "Mengunggah Pelajaran $lessonNumber ke $objectKey"
-  & npx.cmd --yes wrangler@latest r2 object put "maktabah-emsile-videos/$objectKey" --file $files[$index].FullName --content-type "video/mp4" --remote
+  & npx.cmd --yes wrangler@latest r2 object put "maktabah-course-videos/$objectKey" --file $files[$index].FullName --content-type "video/mp4" --remote
   if ($LASTEXITCODE -ne 0) {
     throw "Unggah gagal untuk $($files[$index].Name)."
   }

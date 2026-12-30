@@ -359,9 +359,9 @@ test("Quran catalog promoted entries can target a verified verse reference", () 
   assert.ok(promoted);
   const items = promoted.children[1].children;
   assert.equal(items.length, 2);
-  assert.equal(findByClass(items[0], "quran-catalog-open").attributes.href, "/quran/surah/2/255");
+  assert.equal(findByClass(items[0], "quran-catalog-open").attributes.href, "/quran/mushaf?page=2&mode=mushaf");
   assert.equal(findByClass(items[0], "quran-catalog-ayah").textContent, "2:255");
-  assert.equal(findByClass(items[1], "quran-catalog-open").attributes.href, "/quran/surah/36");
+  assert.equal(findByClass(items[1], "quran-catalog-open").attributes.href, "/quran/mushaf?page=440&mode=mushaf");
   assert.equal(findByClass(items[1], "quran-catalog-ayah"), null);
 });
 
@@ -420,10 +420,10 @@ test("Quran catalog juz entries link to the provider-backed juz overview", () =>
 
   const items = collectByClass(root, "quran-catalog-item");
   assert.equal(items.length, 1);
-  // Fase 3 adds /quran/juz/{n}, so juz metadata now points at a real route.
+  // Juz entries open the scanned Mushaf at the first page of the Juz.
   const link = collectByClass(items[0], "quran-catalog-open")[0];
   assert.ok(link);
-  assert.equal(link.attributes.href, "/quran/juz/1");
+  assert.equal(link.attributes.href, "/quran/mushaf?page=1&mode=mushaf");
   // The juz metadata stays visible.
   assert.equal(findByClass(items[0], "quran-catalog-juz-range").textContent, "1:1-7 · 2:1-141");
 });

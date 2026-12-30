@@ -46,7 +46,7 @@ test("Mutaalaa uses Stitch hero art and portrait study covers without changing n
   );
   assert.match(styles, /\.neu-button\s*\{[^}]*border:\s*1px\s+solid\s+var\(--border-subtle\)/su);
   assert.match(styles, /\.neu-button:hover:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(-1px\)/su);
-  assert.match(styles, /\.neu-button:active:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(1px\)/su);
+  assert.match(styles, /\.neu-button:active:not\(:disabled\)\s*\{[^}]*transform:\s*translateY\(3px\)/su);
   assert.match(styles, /\.neu-button:focus-visible\s*\{[^}]*outline:\s*3px\s+solid\s+var\(--mk-focus\)/su);
   assert.match(styles, /\.neu-button\[aria-pressed="true"\]\s*\{/u);
   assert.match(styles, /\.neu-button:disabled,[\s\S]*?opacity:\s*\.6/su);

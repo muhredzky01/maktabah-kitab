@@ -31,11 +31,11 @@ test("Emsile video catalog maps eight supplied recordings to stable media keys",
     ]
   );
   assert.ok(emsileVideos.every(({ contentStatus, mediaKey }) =>
-    contentStatus === "unverified" &&
+    contentStatus === "available" &&
     /^videos\/emsile-0[1-8]\.mp4$/.test(mediaKey)
   ));
   assert.ok(emsileVideos.every((video) =>
-    !isEmsileVideoAvailable(video, getEmsileVideoUrl(video.id, "https://media.example"))
+    isEmsileVideoAvailable(video, getEmsileVideoUrl(video.id, "https://media.example"))
   ));
   assert.equal(
     isEmsileVideoAvailable(

@@ -12,7 +12,7 @@ export const emsileVideos = Object.freeze(
       title: `Emsile — Pelajaran ${number}`,
       category: "Emsile",
       mediaKey: `videos/emsile-${String(mediaNumber).padStart(2, "0")}.mp4`,
-      contentStatus: "unverified"
+      contentStatus: "available"
     });
   })
 );

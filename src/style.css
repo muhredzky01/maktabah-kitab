@@ -39,6 +39,17 @@
   color: var(--ink);
 }
 
+html.catalog-route,
+html.dersler-route {
+  --paper: #E8F6E3;
+  --paper-deep: #DCEFD6;
+}
+
+html.catalog-route body,
+html.dersler-route body {
+  background: #E8F6E3;
+}
+
 .mektubat-pdf-volume {
   flex: none;
   padding: 3px 8px;
@@ -595,12 +606,12 @@ svg.nav-icon {
 .saved-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .saved-dialog-header h2 { margin: 0; color: var(--green-deep); font-family: var(--serif); font-size: 24px; }
 .saved-list { max-height: min(60dvh, 520px); margin: 16px 0 0; padding: 0; overflow-y: auto; list-style: none; }
-.saved-list-item { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); }
-.saved-list-title { min-width: 0; padding: 8px 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 650; text-align: start; text-decoration: none; overflow-wrap: anywhere; cursor: pointer; }
+.saved-list-item { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; overflow: hidden; border-top: 1px solid var(--line); }
+.saved-list-title { min-width: 0; flex: 1 1 auto; padding: 8px 0; border: 0; background: none; color: var(--ink); font: inherit; font-weight: 650; text-align: start; text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
 .saved-list-title:hover { color: var(--green-accent); text-decoration: underline; text-underline-offset: 3px; }
 .saved-list-title.is-unavailable { color: var(--muted); cursor: default; }
 .saved-list-title.is-unavailable:hover { color: var(--muted); text-decoration: none; }
-.saved-list-remove { min-width: 72px; min-height: 44px; flex: none; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--green-deep); font: inherit; cursor: pointer; }
+.saved-list-remove { max-width: 116px; min-width: 72px; min-height: 44px; flex: 0 0 auto; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--green-deep); font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; cursor: pointer; }
 .saved-list-remove:hover { border-color: var(--green); background: var(--green-soft); }
 .saved-empty { margin: 18px 0 4px; color: var(--muted); line-height: 1.6; }
 .saved-empty[hidden] { display: none; }

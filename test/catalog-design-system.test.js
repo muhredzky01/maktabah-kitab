@@ -168,7 +168,7 @@ test("shared catalog buttons and Mutaalaa controls preserve their tactile styles
   assert.match(mutaalaaStyles, /\.neu-button\s*\{[^}]*white-space:\s*normal/su);
   assert.doesNotMatch(mutaalaaStyles, /\.neu-button\s*\{[^}]*border-bottom-width:\s*4px/su);
   assert.match(mutaalaaStyles, /\.neu-button:hover:not\(:disabled\)\s*\{[^}]*translateY\(-1px\)/su);
-  assert.match(mutaalaaStyles, /\.neu-button:active:not\(:disabled\)\s*\{[^}]*translateY\(1px\)/su);
+  assert.match(mutaalaaStyles, /\.neu-button:active:not\(:disabled\)\s*\{[^}]*translateY\(3px\)/su);
 });
 
 test("catalog filters and Mutaalaa icon actions meet 44px touch targets", () => {

@@ -3,6 +3,7 @@ import {
   selectQuranCatalog
 } from "./catalog.js";
 import { createCatalogHeroArt } from "../catalogArtwork.js";
+import { getMushafJuzPage, getMushafSurahPage } from "./mushafPage.js";
 
 const CATALOG_TABS = ["surah", "juz", "revelation"];
 const REVELATION_PLACES = ["all", "makkah", "madinah"];
@@ -184,14 +185,12 @@ function makeCatalogItem(document, item, state, {
 
   const actions = createElement(document, "div", "quran-catalog-actions");
 
-  // Surah entries open the reader; juz entries open the provider-backed juz
-  // overview (Fase 3). Both routes exist, so the links are honest.
+  // Surah and Juz entries open the scanned Mushaf as the primary reading mode.
+  // The verse-and-translation reader remains available from the Mushaf toolbar.
   if (Number.isFinite(number)) {
     const target = isJuz
-      ? `/quran/juz/${number}`
-      : Number.isInteger(targetAyah)
-        ? `/quran/surah/${surahId}/${targetAyah}`
-        : `/quran/surah/${surahId}`;
+      ? `/quran/mushaf?page=${getMushafJuzPage(number)}&mode=mushaf`
+      : `/quran/mushaf?page=${getMushafSurahPage([], surahId)}&mode=mushaf`;
     const label = isJuz ? translate("quran.openJuz") : translate("quran.openSurah");
     const link = createElement(document, "a", "quran-catalog-open quran-btn quran-btn-primary quran-btn-sm", label);
     link.setAttribute("href", target);
@@ -573,8 +572,8 @@ export function mountQuranCatalog({
   backToTop.type = "button";
   backToTop.setAttribute("aria-label", translate("quran.backToTop"));
   backToTop.setAttribute("title", translate("quran.backToTop"));
+  backToTop.setAttribute("aria-hidden", "true");
   backToTop.innerHTML = ICONS.arrowUp;
-  backToTop.hidden = true;
   backToTop.addEventListener("click", () => {
     const view = document.defaultView ?? globalThis;
     view.scrollTo?.({ top: 0, behavior: "smooth" });
@@ -582,8 +581,20 @@ export function mountQuranCatalog({
   section.append(backToTop);
   const scrollView = document.defaultView;
   if (scrollView && typeof scrollView.addEventListener === "function") {
+    let scrollFrame = null;
     const syncBackToTop = () => {
-      backToTop.hidden = (scrollView.scrollY ?? scrollView.pageYOffset ?? 0) < 360;
+      if (scrollFrame !== null) return;
+      scrollFrame = scrollView.requestAnimationFrame?.(() => {
+        scrollFrame = null;
+        const visible = (scrollView.scrollY ?? scrollView.pageYOffset ?? 0) >= 360;
+        backToTop.classList.toggle("is-visible", visible);
+        backToTop.setAttribute("aria-hidden", String(!visible));
+      }) ?? null;
+      if (scrollFrame === null) {
+        const visible = (scrollView.scrollY ?? scrollView.pageYOffset ?? 0) >= 360;
+        backToTop.classList.toggle("is-visible", visible);
+        backToTop.setAttribute("aria-hidden", String(!visible));
+      }
     };
     scrollView.addEventListener("scroll", syncBackToTop, { passive: true });
     syncBackToTop();

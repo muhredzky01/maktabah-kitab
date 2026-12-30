@@ -66,6 +66,9 @@ export function mountQuranMushaf({
   let currentPage = clampMushafPage(
     Number.isInteger(urlPage) && urlPage >= 1 ? urlPage : page
   );
+  try {
+    globalThis.localStorage?.setItem("quranViewMode", "MUSHAF");
+  } catch {}
   const verseCache = new Map();
   let destroyed = false;
   let renderFrame = null;
@@ -101,6 +104,21 @@ export function mountQuranMushaf({
       onNavigate("/quran");
     });
   }
+
+  const textMode = createElement(
+    document,
+    "a",
+    "quran-mushaf-text-mode quran-mode-button quran-btn quran-btn-primary",
+    translate("quran.mode.verse")
+  );
+  textMode.setAttribute("href", "/quran/surah/1");
+  textMode.setAttribute("aria-label", translate("quran.mode.verse"));
+  textMode.setAttribute("title", translate("quran.mode.verse"));
+  textMode.addEventListener("click", (event) => {
+    try {
+      globalThis.localStorage?.setItem("quranViewMode", "TEXT");
+    } catch {}
+  });
 
   const controls = createElement(document, "div", "quran-mushaf-controls");
   controls.dataset.mode = "page";
@@ -217,7 +235,7 @@ export function mountQuranMushaf({
   }
   juzGroup.append(juzLabel, juzSelect);
   controls.append(controlTabs, pageGroup, surahGroup, juzGroup);
-  toolbar.append(back, controls);
+  toolbar.append(back, textMode, controls);
 
   // Mushaf stage & viewer (book-like authentic container)
   const stage = createElement(document, "div", "quran-mushaf-stage");
@@ -341,6 +359,9 @@ export function mountQuranMushaf({
     const ayatText = meta.totalVerses ? ` • ${translate("quran.verses", { count: meta.totalVerses })}` : "";
     sheetJuz.textContent = `${juzText}${hizbText}${ayatText}`;
     sheetPageNum.textContent = formatNumber(pageNumber);
+    if (typeof textMode?.setAttribute === "function") {
+      textMode.setAttribute("href", `/quran/surah/${meta.surah}`);
+    }
 
     if (surahSelect.value !== String(meta.surah)) {
       surahSelect.value = String(meta.surah);

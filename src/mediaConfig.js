@@ -2,7 +2,7 @@ const viteEnv = import.meta.env ?? {};
 
 export const MEDIA_BASE_URL =
   viteEnv.VITE_MEDIA_BASE_URL ||
-  (viteEnv.DEV ? "http://127.0.0.1:8787" : "");
+  (viteEnv.DEV ? "http://127.0.0.1:8787" : "https://maktabah-emsile-media.maktabahkitab.workers.dev");
 
 export const COURSE_MEDIA_BASE_URL =
   viteEnv.VITE_COURSE_MEDIA_BASE_URL ||
